@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useAuth } from "../../components/AuthContext";
 import { LearningHeader } from "../../components/LearningHeader";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, PASSWORD_HINT } from "../../lib/password-policy";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -70,16 +71,16 @@ export default function RegisterPage() {
             {ageGroup && <label><span>{ageGroup === "under16" ? "Adres e-mail rodzica lub opiekuna" : "Twój adres e-mail"}</span><input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} required autoFocus /><small>{ageGroup === "under16" ? "Wyślemy na ten adres link ze zgodą. Nie podawaj własnego e-maila." : "Wyślemy na ten adres link aktywacyjny."}</small></label>}
             <label><span>Nick</span><input type="text" autoComplete="username" value={nickname} onChange={(event) => setNickname(event.target.value)} minLength={3} maxLength={32} pattern="[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9._-]+" required /></label>
             <div className="edu-auth-form-row">
-              <label><span>Hasło</span><input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={8} maxLength={64} required /></label>
+              <label><span>Hasło</span><input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={MIN_PASSWORD_LENGTH} maxLength={MAX_PASSWORD_LENGTH} required /></label>
               <label><span>Obecna klasa</span><select value={gradeNumber} onChange={(event) => setGradeNumber(Number(event.target.value))}>{Array.from({ length: 8 }, (_, index) => index + 1).map((grade) => <option key={grade} value={grade}>Klasa {grade}</option>)}</select></label>
             </div>
-            <small className="edu-password-note">Hasło powinno mieć co najmniej 8 znaków. Nie używaj hasła z poczty ani innych stron.</small>
+            <small className="edu-password-note">{PASSWORD_HINT}</small>
             <div className="edu-consent-checks">
               <label><input type="checkbox" checked={termsAccepted} onChange={(event) => setTermsAccepted(event.target.checked)} required /><span>{ageGroup === "under16" ? "Zapoznałem(-am) się z " : "Akceptuję "}<Link href="/regulamin" target="_blank">regulaminem</Link>{ageGroup === "under16" ? ". Opiekun zaakceptuje go przy aktywacji." : "."}</span></label>
               <label><input type="checkbox" checked={privacyAccepted} onChange={(event) => setPrivacyAccepted(event.target.checked)} required /><span>Zapoznałem(-am) się z <Link href="/polityka-prywatnosci" target="_blank">polityką prywatności</Link>.</span></label>
             </div>
             {error && <div className="edu-form-error" role="alert"><span>!</span><p>{error}</p></div>}
-            <button type="submit" disabled={submitting || !ageGroup || !email.trim() || !nickname.trim() || password.length < 8 || !termsAccepted || !privacyAccepted}>{submitting ? "Tworzę konto…" : ageGroup === "under16" ? "Wyślij prośbę do opiekuna" : "Utwórz konto"}<span>→</span></button>
+            <button type="submit" disabled={submitting || !ageGroup || !email.trim() || !nickname.trim() || password.length < MIN_PASSWORD_LENGTH || !termsAccepted || !privacyAccepted}>{submitting ? "Tworzę konto…" : ageGroup === "under16" ? "Wyślij prośbę do opiekuna" : "Utwórz konto"}<span>→</span></button>
           </form>
           <div className="edu-auth-switch edu-existing-account-help">
             <p>Masz już konto? <Link href="/logowanie">Zaloguj się</Link></p>

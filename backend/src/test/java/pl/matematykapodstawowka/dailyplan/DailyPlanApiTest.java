@@ -69,7 +69,7 @@ class DailyPlanApiTest {
         MvcResult login = mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "plan_uczen")
-                        .param("password", "Bezpieczne123!"))
+                        .param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk())
                 .andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);
@@ -123,7 +123,7 @@ class DailyPlanApiTest {
         MvcResult login = mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "plan_uczen")
-                        .param("password", "Bezpieczne123!"))
+                        .param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk())
                 .andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);
@@ -156,7 +156,7 @@ class DailyPlanApiTest {
                                 {
                                   "email": "plan@example.pl",
                                   "nickname": "plan_uczen",
-                                  "password": "Bezpieczne123!",
+                                  "password": "Bezpieczne123!!",
                                   "gradeNumber": 4
                                 }
                                 """))

@@ -5,6 +5,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useAuth } from "../../components/AuthContext";
 import { LearningHeader } from "../../components/LearningHeader";
 import { AchievementCollection, api, PointSummary, ProfileProgress } from "../../lib/api";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, PASSWORD_HINT } from "../../lib/password-policy";
 
 const MODE_LABELS: Record<string, string> = { ADAPTIVE: "Pełna ścieżka", EASY: "Łatwe", MEDIUM: "Średnie", HARD: "Trudne" };
 const MEDAL_LABELS: Record<string, string> = { GOLD: "Złoty", SILVER: "Srebrny", BRONZE: "Brązowy", NONE: "Bez medalu" };
@@ -231,9 +232,9 @@ export default function ProfilePage() {
               {passwordMessage && <div className="edu-profile-message edu-password-message">✓ {passwordMessage}</div>}
               {passwordError && <div className="edu-form-error" role="alert"><span>!</span><p>{passwordError}</p></div>}
               <label><span>Obecne hasło</span><input type="password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} autoComplete="current-password" required /></label>
-              <label><span>Nowe hasło</span><input type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" minLength={8} maxLength={64} required /></label>
-              <label><span>Powtórz nowe hasło</span><input type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} autoComplete="new-password" minLength={8} maxLength={64} required /></label>
-              <small>Nowe hasło musi mieć co najmniej 8 znaków.</small>
+              <label><span>Nowe hasło</span><input type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} maxLength={MAX_PASSWORD_LENGTH} required /></label>
+              <label><span>Powtórz nowe hasło</span><input type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} maxLength={MAX_PASSWORD_LENGTH} required /></label>
+              <small>{PASSWORD_HINT}</small>
               <button type="submit" disabled={passwordSaving}>{passwordSaving ? "Zmieniam…" : "Zmień hasło"}</button>
             </form>
           </section>

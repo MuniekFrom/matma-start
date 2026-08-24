@@ -16,22 +16,19 @@ import pl.matematykapodstawowka.common.error.InvalidSecurityTokenException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Base64;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class AccountSecurityService {
 
-    private static final Duration SEND_COOLDOWN = Duration.ofMinutes(1);
     private static final Duration VERIFICATION_LIFETIME = Duration.ofHours(24);
-    private static final Duration RESET_LIFETIME = Duration.ofMinutes(30);
     private static final Duration ADMIN_CODE_LIFETIME = Duration.ofMinutes(10);
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final UserAccountRepository userRepository;
     private final AccountSecurityTokenRepository tokenRepository;
+    private final AccountSecurityLinkTokenIssuer tokenIssuer;
     private final PasswordEncoder passwordEncoder;
     private final AccountSecurityMailService mailService;
     private final SessionRegistry sessionRegistry;
@@ -39,12 +36,14 @@ public class AccountSecurityService {
     public AccountSecurityService(
             UserAccountRepository userRepository,
             AccountSecurityTokenRepository tokenRepository,
+            AccountSecurityLinkTokenIssuer tokenIssuer,
             PasswordEncoder passwordEncoder,
             AccountSecurityMailService mailService,
             SessionRegistry sessionRegistry
     ) {
         this.userRepository = userRepository;
         this.tokenRepository = tokenRepository;
+        this.tokenIssuer = tokenIssuer;
         this.passwordEncoder = passwordEncoder;
         this.mailService = mailService;
         this.sessionRegistry = sessionRegistry;
@@ -55,7 +54,7 @@ public class AccountSecurityService {
         SecurityTokenType type = user.isRequiresParentalConsent()
                 ? SecurityTokenType.PARENTAL_CONSENT
                 : SecurityTokenType.EMAIL_VERIFICATION;
-        issueLinkToken(user, type, VERIFICATION_LIFETIME, false)
+        tokenIssuer.issue(user, type, VERIFICATION_LIFETIME, false)
                 .ifPresent(token -> sendRegistrationMessage(user, type, token));
     }
 
@@ -69,20 +68,9 @@ public class AccountSecurityService {
                     SecurityTokenType type = user.isRequiresParentalConsent()
                             ? SecurityTokenType.PARENTAL_CONSENT
                             : SecurityTokenType.EMAIL_VERIFICATION;
-                    issueLinkToken(user, type, VERIFICATION_LIFETIME, true)
+                    tokenIssuer.issue(user, type, VERIFICATION_LIFETIME, true)
                             .ifPresent(token -> sendRegistrationMessage(user, type, token));
                 });
-    }
-
-    @Transactional
-    public void requestPasswordReset(String rawEmail) {
-        String email = normalizeEmail(rawEmail);
-        userRepository.findAllByEmailIgnoreCaseOrGuardianEmailIgnoreCase(email, email).stream()
-                .filter(UserAccountEntity::isEnabled)
-                .filter(UserAccountEntity::isRegistrationApproved)
-                .filter(UserAccountEntity::isEmailVerified)
-                .forEach(user -> issueLinkToken(user, SecurityTokenType.PASSWORD_RESET, RESET_LIFETIME, true)
-                        .ifPresent(token -> mailService.sendPasswordReset(user, token)));
     }
 
     @Transactional
@@ -150,17 +138,6 @@ public class AccountSecurityService {
                 .orElse(challengeId);
     }
 
-    private Optional<String> issueLinkToken(UserAccountEntity user, SecurityTokenType type, Duration lifetime, boolean enforceCooldown) {
-        if (enforceCooldown) {
-            Optional<AccountSecurityTokenEntity> latest = tokenRepository.findTopByUser_IdAndTokenTypeOrderByCreatedAtDesc(user.getId(), type);
-            if (latest.isPresent() && latest.get().getCreatedAt().isAfter(Instant.now().minus(SEND_COOLDOWN))) return Optional.empty();
-        }
-        tokenRepository.consumeActiveTokens(user.getId(), type, Instant.now());
-        String rawToken = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes(32));
-        tokenRepository.save(new AccountSecurityTokenEntity(UUID.randomUUID().toString(), user, type, SecurityHash.sha256(rawToken), Instant.now().plus(lifetime)));
-        return Optional.of(rawToken);
-    }
-
     private void sendRegistrationMessage(UserAccountEntity user, SecurityTokenType type, String token) {
         if (type == SecurityTokenType.PARENTAL_CONSENT) {
             mailService.sendGuardianConsent(user, token);
@@ -189,12 +166,6 @@ public class AccountSecurityService {
 
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
-    }
-
-    private byte[] randomBytes(int length) {
-        byte[] bytes = new byte[length];
-        RANDOM.nextBytes(bytes);
-        return bytes;
     }
 
 }

@@ -65,7 +65,7 @@ class AccountApiTest {
                 {
                   "email": "uczen1@example.pl",
                   "nickname": "uczen_test_1",
-                  "password": "Bezpieczne123!",
+                  "password": "Bezpieczne123!!",
                   "gradeNumber": 4
                 }
                 """;
@@ -82,8 +82,8 @@ class AccountApiTest {
 
         UserAccountEntity savedUser = userAccountRepository.findByEmailIgnoreCase("uczen1@example.pl")
                 .orElseThrow();
-        assertNotEquals("Bezpieczne123!", savedUser.getPasswordHash());
-        assertTrue(passwordEncoder.matches("Bezpieczne123!", savedUser.getPasswordHash()));
+        assertNotEquals("Bezpieczne123!!", savedUser.getPasswordHash());
+        assertTrue(passwordEncoder.matches("Bezpieczne123!!", savedUser.getPasswordHash()));
 
         mockMvc.perform(post("/api/auth/register")
                         .with(csrf())
@@ -91,6 +91,25 @@ class AccountApiTest {
                         .content(request))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("CONFLICT"));
+    }
+
+    @Test
+    void shouldRejectPasswordShorterThanFifteenCharacters() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "email": "short-password@example.pl",
+                                  "nickname": "short_password",
+                                  "password": "ZaKrotkie123!",
+                                  "gradeNumber": 4
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+
+        assertTrue(userAccountRepository.findByEmailIgnoreCase("short-password@example.pl").isEmpty());
     }
 
     @Test
@@ -110,7 +129,7 @@ class AccountApiTest {
         MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "uczen_test_2")
-                        .param("password", "Bezpieczne123!"))
+                        .param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk())
                 .andReturn();
         MockHttpSession session = (MockHttpSession) loginResult.getRequest().getSession(false);
@@ -133,7 +152,7 @@ class AccountApiTest {
         MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "uczen_test_2")
-                        .param("password", "Bezpieczne123!"))
+                        .param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.authenticated").value(true))
                 .andReturn();
@@ -274,7 +293,7 @@ class AccountApiTest {
                         .content("""
                                 {
                                   "currentPassword": "błędne-hasło",
-                                  "newPassword": "NoweHaslo123!"
+                                  "newPassword": "NoweBezpieczneHaslo123!"
                                 }
                                 """))
                 .andExpect(status().isBadRequest())
@@ -286,8 +305,8 @@ class AccountApiTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "currentPassword": "Bezpieczne123!",
-                                  "newPassword": "NoweHaslo123!"
+                                  "currentPassword": "Bezpieczne123!!",
+                                  "newPassword": "NoweBezpieczneHaslo123!"
                                 }
                                 """))
                 .andExpect(status().isNoContent());
@@ -295,7 +314,7 @@ class AccountApiTest {
         mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "nowy_nick")
-                        .param("password", "NoweHaslo123!"))
+                        .param("password", "NoweBezpieczneHaslo123!"))
                 .andExpect(status().isOk());
     }
 
@@ -307,7 +326,7 @@ class AccountApiTest {
                                 {
                                   "email": "uczen2@example.pl",
                                   "nickname": "uczen_test_2",
-                                  "password": "Bezpieczne123!",
+                                  "password": "Bezpieczne123!!",
                                   "gradeNumber": 5
                                 }
                                 """))

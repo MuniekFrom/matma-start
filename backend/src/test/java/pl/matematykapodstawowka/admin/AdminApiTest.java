@@ -48,7 +48,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class AdminApiTest {
 
-    private static final String PASSWORD = "Bezpieczne123!";
+    private static final String PASSWORD = "Bezpieczne123!!";
 
     @Autowired
     private WebApplicationContext applicationContext;

@@ -49,7 +49,7 @@ class MistakeNotebookApiTest {
         MvcResult login = mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "zeszyt_uczen")
-                        .param("password", "Bezpieczne123!"))
+                        .param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk())
                 .andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);
@@ -158,7 +158,7 @@ class MistakeNotebookApiTest {
                                 {
                                   "email": "zeszyt@example.pl",
                                   "nickname": "zeszyt_uczen",
-                                  "password": "Bezpieczne123!",
+                                  "password": "Bezpieczne123!!",
                                   "gradeNumber": 7
                                 }
                                 """))

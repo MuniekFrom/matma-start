@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -107,42 +108,53 @@ class AccountSecurityApiTest {
         SimpleMailMessage verificationMail = lastMail(1);
         String verificationToken = extract(TOKEN_PATTERN, verificationMail.getText());
 
-        login("security_student", "Bezpieczne123!").andExpect(status().isUnauthorized());
+        login("security_student", "Bezpieczne123!!").andExpect(status().isUnauthorized());
 
         mockMvc.perform(post("/api/auth/verify-email").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"token\":\"" + verificationToken + "\"}"))
                 .andExpect(status().isOk());
 
-        MvcResult login = login("security_student", "Bezpieczne123!")
+        MvcResult login = login("security_student", "Bezpieczne123!!")
                 .andExpect(status().isOk())
                 .andReturn();
         MockHttpSession oldSession = (MockHttpSession) login.getRequest().getSession(false);
 
-        mockMvc.perform(post("/api/auth/password/forgot").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+        MvcResult existingAccountResponse = mockMvc.perform(post("/api/auth/password/forgot").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"security-student@example.pl\"}"))
                 .andExpect(status().isAccepted())
-                .andExpect(jsonPath("$.message").exists());
+                .andExpect(jsonPath("$.message").exists())
+                .andReturn();
+        MvcResult missingAccountResponse = mockMvc.perform(post("/api/auth/password/forgot").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"missing-account@example.pl\"}"))
+                .andExpect(status().isAccepted())
+                .andReturn();
+        assertEquals(existingAccountResponse.getResponse().getContentAsString(), missingAccountResponse.getResponse().getContentAsString());
         String resetToken = extract(TOKEN_PATTERN, lastMail(2).getText());
 
         mockMvc.perform(post("/api/auth/password/reset").with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"NoweHaslo123!\"}"))
+                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"ZaKrotkie123!\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+
+        mockMvc.perform(post("/api/auth/password/reset").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"NoweBezpieczneHaslo123!\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(post("/api/auth/password/reset").with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"InneHaslo123!\"}"))
+                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"InneBezpieczneHaslo123!\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_SECURITY_TOKEN"));
 
         mockMvc.perform(get("/api/auth/me").session(oldSession)).andExpect(status().isUnauthorized());
-        login("security_student", "Bezpieczne123!").andExpect(status().isUnauthorized());
-        login("security_student", "NoweHaslo123!").andExpect(status().isOk());
+        login("security_student", "Bezpieczne123!!").andExpect(status().isUnauthorized());
+        login("security_student", "NoweBezpieczneHaslo123!").andExpect(status().isOk());
     }
 
     @Test
     void shouldRequireGuardianConsentForStudentUnder16() throws Exception {
         mockMvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                 {"email":null,"guardianEmail":"guardian@example.pl","under16":true,
-                 "nickname":"guardian_student","password":"Bezpieczne123!","gradeNumber":5,
+                 "nickname":"guardian_student","password":"Bezpieczne123!!","gradeNumber":5,
                  "termsAccepted":true,"privacyNoticeAcknowledged":true}
                 """))
                 .andExpect(status().isCreated())
@@ -154,7 +166,7 @@ class AccountSecurityApiTest {
         assertEquals("guardian@example.pl", consentMail.getTo()[0]);
         String consentToken = extract(TOKEN_PATTERN, consentMail.getText());
 
-        login("guardian_student", "Bezpieczne123!").andExpect(status().isUnauthorized());
+        login("guardian_student", "Bezpieczne123!!").andExpect(status().isUnauthorized());
 
         mockMvc.perform(post("/api/auth/guardian-consent").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -168,11 +180,11 @@ class AccountSecurityApiTest {
         assertEquals("guardian@example.pl", student.getGuardianEmail());
         assertEquals(ParentalConsentStatus.CONSENTED, student.getParentalConsentStatus());
 
-        login("guardian_student", "Bezpieczne123!").andExpect(status().isOk());
+        login("guardian_student", "Bezpieczne123!!").andExpect(status().isOk());
 
         mockMvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                 {"email":null,"guardianEmail":"guardian@example.pl","under16":true,
-                 "nickname":"guardian_sibling","password":"Bezpieczne123!","gradeNumber":3,
+                 "nickname":"guardian_sibling","password":"Bezpieczne123!!","gradeNumber":3,
                  "termsAccepted":true,"privacyNoticeAcknowledged":true}
                 """))
                 .andExpect(status().isCreated());
@@ -185,12 +197,12 @@ class AccountSecurityApiTest {
                     .andExpect(status().is(attempt == 5 ? 429 : 401));
         }
 
-        UserAccountEntity administrator = new UserAccountEntity("secure-admin@example.pl", "secure_admin", passwordEncoder.encode("Bezpieczne123!"), null);
+        UserAccountEntity administrator = new UserAccountEntity("secure-admin@example.pl", "secure_admin", passwordEncoder.encode("Bezpieczne123!!"), null);
         administrator.verifyEmail();
         administrator.updateAdministration(UserRole.ADMIN, null, true);
         userRepository.save(administrator);
 
-        MvcResult firstStep = login("secure_admin", "Bezpieczne123!")
+        MvcResult firstStep = login("secure_admin", "Bezpieczne123!!")
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.requiresAdminCode").value(true))
                 .andReturn();
@@ -212,7 +224,7 @@ class AccountSecurityApiTest {
                         .content("{\"challengeId\":\"" + challengeId + "\",\"code\":\"" + code + "\"}"))
                 .andExpect(status().isBadRequest());
 
-        MvcResult secondStep = login("secure_admin", "Bezpieczne123!")
+        MvcResult secondStep = login("secure_admin", "Bezpieczne123!!")
                 .andExpect(status().isAccepted())
                 .andExpect(jsonPath("$.requiresAdminCode").value(true))
                 .andReturn();
@@ -237,14 +249,14 @@ class AccountSecurityApiTest {
 
     private void register(String email, String nickname) throws Exception {
         mockMvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
-                {"email":"%s","guardianEmail":null,"under16":false,"nickname":"%s","password":"Bezpieczne123!","gradeNumber":5,
+                {"email":"%s","guardianEmail":null,"under16":false,"nickname":"%s","password":"Bezpieczne123!!","gradeNumber":5,
                  "termsAccepted":true,"privacyNoticeAcknowledged":true}
                 """.formatted(email, nickname))).andExpect(status().isCreated());
     }
 
     private SimpleMailMessage lastMail(int expectedCount) {
         var captor = org.mockito.ArgumentCaptor.forClass(SimpleMailMessage.class);
-        verify(mailSender, times(expectedCount)).send(captor.capture());
+        verify(mailSender, timeout(3_000).times(expectedCount)).send(captor.capture());
         return captor.getAllValues().getLast();
     }
 

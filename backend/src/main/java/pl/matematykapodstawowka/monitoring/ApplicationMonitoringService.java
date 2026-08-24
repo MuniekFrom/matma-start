@@ -36,6 +36,19 @@ public class ApplicationMonitoringService {
         SECURITY_AUDIT.warn("event=mail_delivery outcome=skipped message_type={} reason=smtp_disabled", messageType.metricValue());
     }
 
+    public void passwordResetDispatchFailed(Class<?> errorType) {
+        Counter.builder("matmastart.security.dispatch")
+                .description("Błędy asynchronicznego przetwarzania operacji bezpieczeństwa")
+                .tag("flow", "password_reset")
+                .tag("outcome", "failure")
+                .register(meterRegistry)
+                .increment();
+        SECURITY_AUDIT.error(
+                "event=security_dispatch outcome=failure flow=password_reset error_type={}",
+                safeErrorType(errorType)
+        );
+    }
+
     public void authenticationSucceeded() {
         authenticationCounter("success", "password").increment();
         SECURITY_AUDIT.info("event=authentication outcome=success method=password");

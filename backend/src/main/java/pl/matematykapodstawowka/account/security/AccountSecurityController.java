@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.core.task.TaskRejectedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -30,6 +31,7 @@ public class AccountSecurityController {
     private static final String GENERIC_VERIFICATION_MESSAGE = "Jeśli konto istnieje i nie zostało jeszcze aktywowane, wysłaliśmy nowy link. Jeśli konto jest już aktywne, możesz od razu się zalogować.";
 
     private final AccountSecurityService securityService;
+    private final PasswordResetRequestProcessor passwordResetProcessor;
     private final AccountSecurityMailService mailService;
     private final UserDetailsService userDetailsService;
     private final AdminSessionService adminSessionService;
@@ -38,6 +40,7 @@ public class AccountSecurityController {
 
     public AccountSecurityController(
             AccountSecurityService securityService,
+            PasswordResetRequestProcessor passwordResetProcessor,
             AccountSecurityMailService mailService,
             UserDetailsService userDetailsService,
             AdminSessionService adminSessionService,
@@ -45,6 +48,7 @@ public class AccountSecurityController {
             ApplicationMonitoringService monitoring
     ) {
         this.securityService = securityService;
+        this.passwordResetProcessor = passwordResetProcessor;
         this.mailService = mailService;
         this.userDetailsService = userDetailsService;
         this.adminSessionService = adminSessionService;
@@ -63,7 +67,11 @@ public class AccountSecurityController {
             HttpServletRequest servletRequest
     ) {
         rateLimitService.check(RateLimitAction.PASSWORD_RESET, servletRequest, request.email());
-        securityService.requestPasswordReset(request.email());
+        try {
+            passwordResetProcessor.enqueue(request.email());
+        } catch (TaskRejectedException exception) {
+            monitoring.passwordResetDispatchFailed(exception.getClass());
+        }
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(new SecurityMessageResponse(GENERIC_EMAIL_MESSAGE));
     }
 

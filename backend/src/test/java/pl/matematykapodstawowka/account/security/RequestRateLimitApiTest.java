@@ -105,7 +105,7 @@ class RequestRateLimitApiTest {
         UserAccountEntity administrator = new UserAccountEntity(
                 "limited-admin@example.pl",
                 "limited_admin",
-                passwordEncoder.encode("Bezpieczne123!"),
+                passwordEncoder.encode("Bezpieczne123!!"),
                 null
         );
         administrator.verifyEmail();
@@ -137,7 +137,7 @@ class RequestRateLimitApiTest {
     private org.springframework.test.web.servlet.ResultActions register(String email, String nickname, String ip) throws Exception {
         return postJson("/api/auth/register", """
                 {"email":"%s","guardianEmail":null,"under16":false,"nickname":"%s",
-                 "password":"Bezpieczne123!","gradeNumber":5,
+                 "password":"Bezpieczne123!!","gradeNumber":5,
                  "termsAccepted":true,"privacyNoticeAcknowledged":true}
                 """.formatted(email, nickname), ip);
     }
@@ -150,7 +150,7 @@ class RequestRateLimitApiTest {
         return mockMvc.perform(withIp(post("/api/auth/login")
                 .with(csrf())
                 .param("identifier", "limited_admin")
-                .param("password", "Bezpieczne123!"), ip));
+                .param("password", "Bezpieczne123!!"), ip));
     }
 
     private org.springframework.test.web.servlet.ResultActions postJson(String path, String body, String ip) throws Exception {

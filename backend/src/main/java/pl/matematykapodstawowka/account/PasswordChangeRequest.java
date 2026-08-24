@@ -8,7 +8,7 @@ public record PasswordChangeRequest(
         String currentPassword,
 
         @NotBlank(message = "Podaj nowe hasło")
-        @Size(min = 8, max = 64, message = "Nowe hasło musi mieć od 8 do 64 znaków")
+        @Size(min = PasswordPolicy.MIN_LENGTH, max = PasswordPolicy.MAX_LENGTH, message = PasswordPolicy.NEW_PASSWORD_MESSAGE)
         String newPassword
 ) {
 }

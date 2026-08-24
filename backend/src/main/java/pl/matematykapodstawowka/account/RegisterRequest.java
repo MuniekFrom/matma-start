@@ -24,7 +24,7 @@ public record RegisterRequest(
         String nickname,
 
         @NotNull(message = "Podaj hasło")
-        @Size(min = 8, max = 64, message = "Hasło musi mieć od 8 do 64 znaków")
+        @Size(min = PasswordPolicy.MIN_LENGTH, max = PasswordPolicy.MAX_LENGTH, message = PasswordPolicy.MESSAGE)
         String password,
 
         @Min(value = 1, message = "Wybierz klasę od 1 do 8")

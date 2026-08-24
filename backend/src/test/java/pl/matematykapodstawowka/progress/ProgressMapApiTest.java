@@ -55,7 +55,7 @@ class ProgressMapApiTest {
                                 {
                                   "email": "mapa@example.pl",
                                   "nickname": "mapa_uczen",
-                                  "password": "Bezpieczne123!",
+                                  "password": "Bezpieczne123!!",
                                   "gradeNumber": 4
                                 }
                                 """))
@@ -64,7 +64,7 @@ class ProgressMapApiTest {
         MvcResult login = mockMvc.perform(post("/api/auth/login")
                         .with(csrf())
                         .param("identifier", "mapa_uczen")
-                        .param("password", "Bezpieczne123!"))
+                        .param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk())
                 .andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);

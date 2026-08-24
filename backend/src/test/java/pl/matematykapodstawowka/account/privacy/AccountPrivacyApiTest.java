@@ -48,12 +48,12 @@ class AccountPrivacyApiTest {
     @Test
     void shouldExportSafeCopyAndDeleteWholeAccountAfterDoubleConfirmation() throws Exception {
         mockMvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
-                {"email":"privacy@example.pl","nickname":"privacy_student","password":"Bezpieczne123!","gradeNumber":6,
+                {"email":"privacy@example.pl","nickname":"privacy_student","password":"Bezpieczne123!!","gradeNumber":6,
                  "termsAccepted":true,"privacyNoticeAcknowledged":true}
                 """)).andExpect(status().isCreated());
 
         MvcResult login = mockMvc.perform(post("/api/auth/login").with(csrf())
-                        .param("identifier", "privacy_student").param("password", "Bezpieczne123!"))
+                        .param("identifier", "privacy_student").param("password", "Bezpieczne123!!"))
                 .andExpect(status().isOk()).andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);
 
@@ -63,7 +63,7 @@ class AccountPrivacyApiTest {
                 .andExpect(content().string(containsString("privacy@example.pl")))
                 .andExpect(content().string(containsString("exerciseAttempts")))
                 .andExpect(content().string(not(containsString("password_hash"))))
-                .andExpect(content().string(not(containsString("Bezpieczne123!"))))
+                .andExpect(content().string(not(containsString("Bezpieczne123!!"))))
                 .andExpect(content().string(not(containsString("token_hash"))));
 
         mockMvc.perform(delete("/api/profile/account").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON)
@@ -72,7 +72,7 @@ class AccountPrivacyApiTest {
         assertTrue(userRepository.existsByEmailIgnoreCase("privacy@example.pl"));
 
         mockMvc.perform(delete("/api/profile/account").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"currentPassword\":\"Bezpieczne123!\",\"confirmation\":\"USUŃ KONTO\"}"))
+                        .content("{\"currentPassword\":\"Bezpieczne123!!\",\"confirmation\":\"USUŃ KONTO\"}"))
                 .andExpect(status().isNoContent());
         assertTrue(userRepository.findByEmailIgnoreCase("privacy@example.pl").isEmpty());
     }
