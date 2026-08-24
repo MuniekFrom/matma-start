@@ -94,7 +94,7 @@ class AccountApiTest {
     }
 
     @Test
-    void shouldRejectPasswordShorterThanFifteenCharacters() throws Exception {
+    void shouldRejectPasswordShorterThanTwelveCharacters() throws Exception {
         mockMvc.perform(post("/api/auth/register")
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -102,7 +102,7 @@ class AccountApiTest {
                                 {
                                   "email": "short-password@example.pl",
                                   "nickname": "short_password",
-                                  "password": "ZaKrotkie123!",
+                                  "password": "Krotkie12!",
                                   "gradeNumber": 4
                                 }
                                 """))

@@ -132,7 +132,7 @@ class AccountSecurityApiTest {
         String resetToken = extract(TOKEN_PATTERN, lastMail(2).getText());
 
         mockMvc.perform(post("/api/auth/password/reset").with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"ZaKrotkie123!\"}"))
+                        .content("{\"token\":\"" + resetToken + "\",\"newPassword\":\"Krotkie12!\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
 
