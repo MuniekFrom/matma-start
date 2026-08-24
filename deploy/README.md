@@ -159,3 +159,7 @@ Procedura automatycznie:
 Po udanej operacji sprawdź logowanie, konto testowe i najważniejsze dane użytkownika. Co najmniej raz na kwartał wykonuj próbne odtworzenie na osobnej bazie testowej.
 
 Kopie na tym samym VPS chronią przed błędem wdrożenia, ale nie przed utratą całego serwera. Przed publikacją wybierz zewnętrzny magazyn i kopiuj poza VPS zawsze parę plików `.sql.gz` oraz `.sql.gz.sha256`, przez szyfrowane połączenie. Nie wysyłaj kopii jako zwykłego załącznika e-mail.
+
+## 7. Testy po wdrożeniu
+
+Po każdym wdrożeniu wykonaj część krytyczną z [checklisty testów](POST_DEPLOY_CHECKLIST.md). Przed pierwszym publicznym uruchomieniem, po odtworzeniu bazy oraz po zmianach bezpieczeństwa wykonaj również pełną kontrolę i zapisz SHA sprawdzanej wersji oraz wynik `GO` albo `NO-GO`.
