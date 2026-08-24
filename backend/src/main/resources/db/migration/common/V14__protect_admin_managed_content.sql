@@ -1,0 +1,2 @@
+ALTER TABLE exercises
+    ADD COLUMN admin_managed BOOLEAN NOT NULL DEFAULT FALSE;

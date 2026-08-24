@@ -1,0 +1,22 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FormEvent, useEffect, useState } from "react";
+import { LearningHeader } from "../../components/LearningHeader";
+import { useAuth } from "../../components/AuthContext";
+import { downloadAccountData } from "../../lib/api";
+
+export default function PrivacyPage() {
+  const router = useRouter();
+  const { user, loading, deleteAccount } = useAuth();
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { if (!loading && !user) router.replace("/logowanie"); }, [loading, user, router]);
+  const download = async () => { setBusy(true); setError(null); try { const blob = await downloadAccountData(); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "matma-start-moje-dane.json"; anchor.click(); URL.revokeObjectURL(url); } catch (reason) { setError(reason instanceof Error ? reason.message : "Nie udało się pobrać danych."); } finally { setBusy(false); } };
+  const remove = async (event: FormEvent) => { event.preventDefault(); setBusy(true); setError(null); try { await deleteAccount(password, confirmation); router.replace("/?konto=usuniete"); } catch (reason) { setError(reason instanceof Error ? reason.message : "Nie udało się usunąć konta."); } finally { setBusy(false); } };
+  if (loading || !user) return <main className="edu-app"><LearningHeader /><div className="edu-state">Otwieram ustawienia prywatności…</div></main>;
+  return <main className="edu-app edu-privacy-page"><LearningHeader /><header className="edu-privacy-hero"><div><span className="edu-eyebrow">Twoje dane · Twoja decyzja</span><h1>Prywatność i konto</h1><p>Sprawdź ochronę konta, pobierz kopię danych albo trwale je usuń.</p></div></header><div className="edu-privacy-grid"><section className="edu-privacy-main"><article className="edu-privacy-card"><div className="edu-privacy-card-title"><span>01</span><div><small>Widoczność</small><h2>Konto ucznia jest prywatne</h2></div></div><p>Nie udostępniamy publicznej strony z nickiem, e-mailem, klasą, wynikami ani medalami. Dane widzi zalogowany właściciel konta i uprawniony administrator.</p><dl><div><dt>Profil publiczny</dt><dd>Wyłączony</dd></div><div><dt>{user.guardianManaged ? "Zgoda opiekuna" : "Adres e-mail"}</dt><dd>{user.guardianManaged ? "Potwierdzona" : user.emailVerified ? "Potwierdzony" : "Niepotwierdzony"}</dd></div></dl></article><article className="edu-privacy-card"><div className="edu-privacy-card-title"><span>02</span><div><small>Kopia informacji</small><h2>Pobierz swoje dane</h2></div></div><p>Otrzymasz plik JSON z danymi konta, historią nauki, punktami, diagnozami i postępami. Plik nie zawiera hasła ani tokenów bezpieczeństwa.</p><button type="button" className="edu-primary-privacy-action" onClick={download} disabled={busy}>Pobierz moje dane <span>↓</span></button></article><article className="edu-privacy-card danger"><div className="edu-privacy-card-title"><span>03</span><div><small>Nieodwracalna operacja</small><h2>Usuń konto i dane</h2></div></div><p>Usuniemy konto, postępy, odpowiedzi, punkty, medale, diagnozy i zeszyt błędów. Tej operacji nie można cofnąć.</p><form onSubmit={remove}><label><span>Aktualne hasło</span><input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label><label><span>Wpisz dokładnie: <b>USUŃ KONTO</b></span><input value={confirmation} onChange={(event) => setConfirmation(event.target.value)} required /></label><button type="submit" disabled={busy || confirmation !== "USUŃ KONTO" || !password}>{busy ? "Przetwarzam…" : "Trwale usuń konto"}</button></form></article>{error && <div className="edu-form-error"><span>!</span><p>{error}</p></div>}</section><aside className="edu-privacy-side"><section><small>Dokumenty</small><h2>Jasne zasady</h2><p>Najważniejsze informacje opisaliśmy prostym językiem.</p><Link href="/polityka-prywatnosci">Polityka prywatności →</Link><Link href="/regulamin">Regulamin →</Link></section><section className="safe"><span>◇</span><div><strong>Minimum danych</strong><p>Nie prosimy o pełne imię, adres ani dokładną datę urodzenia.</p></div></section></aside></div></main>;
+}

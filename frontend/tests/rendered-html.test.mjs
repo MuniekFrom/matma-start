@@ -1,0 +1,321 @@
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+import test from "node:test";
+
+const templateRoot = new URL("../", import.meta.url);
+const testApiUrl = process.env.NEXT_PUBLIC_API_URL;
+const testSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+if (!testApiUrl || !testSiteUrl) {
+  throw new Error("Testy renderowania wymagają NEXT_PUBLIC_API_URL i NEXT_PUBLIC_SITE_URL.");
+}
+
+const testApiOrigin = new URL(testApiUrl).origin;
+const normalizedTestSiteUrl = testSiteUrl.replace(/\/+$/, "");
+
+function escaped(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+async function render() {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
+  const { default: worker } = await import(workerUrl.href);
+
+  return worker.fetch(
+    new Request("http://localhost/", {
+      headers: { accept: "text/html" },
+    }),
+    {
+      ASSETS: {
+        fetch: async () => new Response("Not found", { status: 404 }),
+      },
+    },
+    {
+      waitUntil() {},
+      passThroughOnException() {},
+    },
+  );
+}
+
+async function renderPath(path) {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${path}`);
+  const { default: worker } = await import(workerUrl.href);
+
+  return worker.fetch(
+    new Request(`http://localhost${path}`),
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+}
+
+const seoTopic = {
+  id: "g4-fractions",
+  gradeNumber: 4,
+  title: "Ułamki zwykłe",
+  description: "Poznaj ułamki zwykłe i naucz się wykonywać na nich działania.",
+  lessonCount: 1,
+  exerciseCount: 8,
+};
+
+const seoLesson = {
+  id: "l4-fractions-basics",
+  topicId: "g4-fractions",
+  title: "Czym jest ułamek?",
+  introduction: "Dowiedz się, jak ułamek opisuje część całości.",
+  steps: ["Podziel całość", "Policz części", "Zapisz ułamek"],
+  example: "1/2",
+  examples: ["1/2", "2/3", "3/4"],
+  goal: "Rozpoznawać i zapisywać ułamki zwykłe.",
+  remember: "Mianownik opisuje liczbę równych części.",
+  commonMistake: "Nie zamieniaj miejscami licznika i mianownika.",
+  prerequisites: ["Dzielenie całości na równe części"],
+  conceptExplanation: "Ułamek pokazuje, ile równych części całości bierzemy.",
+  keyTerms: [{ term: "licznik", definition: "Liczba nad kreską ułamkową." }],
+  realLifeContext: "Dzielenie pizzy na równe kawałki.",
+  whyItWorks: "Każda część ma ten sam rozmiar.",
+  quickCheck: { question: "Co oznacza mianownik?", answer: "Liczbę równych części." },
+  exerciseCount: 10,
+};
+
+async function withMockedPublicApi(action) {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const requestUrl = new URL(typeof input === "string" ? input : input.url);
+    if (requestUrl.origin !== testApiOrigin) return originalFetch(input, init);
+
+    const responses = {
+      "/api/grades/4/topics": [seoTopic],
+      "/api/topics/g4-fractions": seoTopic,
+      "/api/topics/g4-fractions/lessons": [seoLesson],
+      "/api/lessons/l4-fractions-basics": seoLesson,
+      "/api/seo/index": {
+        grades: [4],
+        topics: [{ id: seoTopic.id, gradeNumber: 4 }],
+        lessons: [{ id: seoLesson.id, topicId: seoTopic.id, gradeNumber: 4 }],
+      },
+    };
+    const body = responses[requestUrl.pathname];
+    return body
+      ? Response.json(body)
+      : new Response(JSON.stringify({ message: "Not found" }), { status: 404 });
+  };
+
+  try {
+    return await action();
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+test("server-renders the Polish educational homepage", async () => {
+  const response = await render();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+  const contentSecurityPolicy = response.headers.get("content-security-policy") ?? "";
+  assert.match(contentSecurityPolicy, /default-src 'self'/i);
+  assert.match(contentSecurityPolicy, /report-uri \/api\/csp-report/i);
+  assert.match(contentSecurityPolicy, new RegExp(escaped(testApiOrigin), "i"));
+  assert.doesNotMatch(contentSecurityPolicy, /localhost|127\.0\.0\.1/i);
+  assert.equal(response.headers.get("content-security-policy-report-only"), null);
+  assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  assert.match(response.headers.get("permissions-policy") ?? "", /camera=\(\)/i);
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(response.headers.get("x-frame-options"), "DENY");
+
+  const html = await response.text();
+  assert.match(html, /<html[^>]*lang="pl"/i);
+  assert.match(html, /<title>Matma Start — matematyka od klasy 1 do 8<\/title>/i);
+  assert.match(html, /Zrozum matematykę/);
+  assert.match(html, /Matematyka dla klas 1–8/);
+  assert.match(html, /href="\/klasa\/1"/);
+  assert.match(html, /href="\/diagnoza"/);
+  assert.match(html, /href="\/laboratorium"/);
+  assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/i);
+});
+
+test("accepts bounded CSP violation reports without storing URL queries", async () => {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-csp-report`);
+  const { default: worker } = await import(workerUrl.href);
+  const response = await worker.fetch(
+    new Request("http://localhost/api/csp-report", {
+      method: "POST",
+      headers: { "content-type": "application/csp-report" },
+      body: JSON.stringify({
+        "csp-report": {
+          "document-uri": "https://matmastart.pl/reset-hasla?token=sekret",
+          "blocked-uri": "inline",
+          "effective-directive": "script-src-elem",
+          disposition: "report",
+        },
+      }),
+    }),
+    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+});
+
+test("serves robots.txt and sitemap.xml", async () => {
+  const [robotsResponse, sitemapResponse] = await withMockedPublicApi(() => Promise.all([
+    renderPath("/robots.txt"),
+    renderPath("/sitemap.xml"),
+  ]));
+
+  assert.equal(robotsResponse.status, 200);
+  const robots = await robotsResponse.text();
+  assert.match(robots, /User-Agent: \*/i);
+  assert.match(robots, /Disallow: \/admin\//i);
+  assert.match(robots, new RegExp(`Sitemap: ${escaped(normalizedTestSiteUrl)}\\/sitemap\\.xml`, "i"));
+
+  assert.equal(sitemapResponse.status, 200);
+  const sitemap = await sitemapResponse.text();
+  assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}<\\/loc>`, "i"));
+  assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}\\/klasa\\/4<\\/loc>`, "i"));
+  assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}\\/dzial\\/g4-fractions<\\/loc>`, "i"));
+  assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}\\/lekcja\\/l4-fractions-basics<\\/loc>`, "i"));
+});
+
+test("renders unique metadata and educational structured data for detail routes", async () => {
+  const [gradeResponse, topicResponse, lessonResponse] = await withMockedPublicApi(() => Promise.all([
+    renderPath("/klasa/4"),
+    renderPath("/dzial/g4-fractions"),
+    renderPath("/lekcja/l4-fractions-basics"),
+  ]));
+
+  const [gradeHtml, topicHtml, lessonHtml] = await Promise.all([
+    gradeResponse.text(),
+    topicResponse.text(),
+    lessonResponse.text(),
+  ]);
+
+  assert.match(gradeHtml, /<title>Matematyka klasa 4 – lekcje i zadania \| Matma Start<\/title>/i);
+  assert.match(gradeHtml, /CollectionPage/);
+  assert.match(gradeHtml, /Program nauczania/);
+
+  assert.match(topicHtml, /<title>Ułamki zwykłe – matematyka klasa 4 \| Matma Start<\/title>/i);
+  assert.match(topicHtml, /application\/ld\+json/i);
+  assert.match(topicHtml, /BreadcrumbList/);
+  assert.match(topicHtml, /l4-fractions-basics/);
+
+  assert.match(lessonHtml, /<title>Czym jest ułamek\? – klasa 4 \| Matma Start<\/title>/i);
+  assert.match(lessonHtml, /LearningResource/);
+  assert.match(lessonHtml, /Rozpoznawać i zapisywać ułamki zwykłe/);
+  assert.match(lessonHtml, /PT20M/);
+  assert.doesNotMatch(`${gradeHtml}\n${topicHtml}\n${lessonHtml}`, /og\.png/i);
+});
+
+test("keeps starter preview code out of the finished product", async () => {
+  const [page, layout, packageJson, todayPage, adminPage, adminContentPanel, learningHeader, authContext, loginPage, registerPage, forgotPasswordPage, resetPasswordPage, checkEmailPage, verifyEmailPage, redesignCss, progressMapPage, apiModule, lessonPage, mistakeNotebookPage, medalsPage, profilePage, lessonSummary, practicePage, pointsPage, testPage] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../app/dzisiaj/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/admin/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/AdminContentPanel.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/LearningHeader.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/AuthContext.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/logowanie/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/rejestracja/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/nie-pamietam-hasla/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/reset-hasla/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/sprawdz-email/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/weryfikacja-email/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/redesign.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/mapa-postepu/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../lib/api.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/lekcja/[lessonId]/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/zeszyt-bledow/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/medale/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/profil/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/LessonSummary.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/cwiczenia/[lessonId]/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/punkty/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/zadania/[topicId]/page.tsx", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(page, /Zrozum matematykę/);
+  assert.match(page, /href="#klasy"/);
+  assert.match(layout, /const title = "Matma Start/);
+  assert.match(layout, /<html lang="pl">/);
+  assert.match(todayPage, /\/api\/progress\/today/);
+  assert.match(todayPage, /plan=dzienny/);
+  assert.match(todayPage, /Twój plan/);
+  assert.match(todayPage, /Inteligentne powtórki/);
+  assert.match(todayPage, /SPACED_REVIEW/);
+  assert.match(adminPage, /Treści edukacyjne/);
+  assert.match(adminPage, /Użytkownicy/);
+  assert.match(adminContentPanel, /\/api\/admin\/content/);
+  assert.match(adminContentPanel, /qualityStatus/);
+  assert.match(adminContentPanel, /DRAFT/);
+  assert.match(adminContentPanel, /VERIFIED/);
+  assert.match(adminContentPanel, /PUBLISHED/);
+  assert.match(adminContentPanel, /Dodaj nową lekcję/);
+  assert.match(adminContentPanel, /Nowe zadanie/);
+  assert.match(adminContentPanel, /<option value="DRAFT">Szkic<\/option>/);
+  assert.match(adminContentPanel, /<option value="VERIFIED">Sprawdzone<\/option>/);
+  assert.match(adminContentPanel, /<option value="PUBLISHED">Opublikowane<\/option>/);
+  assert.match(adminContentPanel, /Niewidoczne dla uczni/);
+  assert.doesNotMatch(adminContentPanel, /Szkic [—-] niewidoczny/);
+  assert.match(redesignCss, /@media \(max-width: 1480px\)/);
+  assert.match(redesignCss, /-webkit-line-clamp: 2/);
+  assert.match(learningHeader, /edu-account-dropdown/);
+  assert.match(learningHeader, /href="\/mapa-postepu"/);
+  assert.match(learningHeader, /href="\/medale"/);
+  assert.match(learningHeader, /href="\/punkty"/);
+  assert.match(learningHeader, /signOut/);
+  assert.match(learningHeader, /role="menu"/);
+  assert.match(authContext, /resetCsrfToken\(\);/);
+  assert.match(authContext, /requiresAdminCode/);
+  assert.match(authContext, /\/api\/auth\/admin-code/);
+  assert.match(loginPage, /href="\/nie-pamietam-hasla"/);
+  assert.match(loginPage, /Ochrona administratora/);
+  assert.doesNotMatch(loginPage, /placeholder=/);
+  assert.doesNotMatch(registerPage, /placeholder=/);
+  assert.match(registerPage, /\/sprawdz-email\?email=/);
+  assert.match(forgotPasswordPage, /\/api\/auth\/password\/forgot/);
+  assert.match(resetPasswordPage, /\/api\/auth\/password\/reset/);
+  assert.match(checkEmailPage, /\/api\/auth\/verification\/resend/);
+  assert.match(verifyEmailPage, /\/api\/auth\/verify-email/);
+  assert.match(progressMapPage, /Mapa postępu/);
+  assert.match(progressMapPage, /\/api\/progress\/map\?gradeNumber=/);
+  assert.match(progressMapPage, /Najlepszy następny krok/);
+  assert.match(progressMapPage, /STATUS_COPY/);
+  assert.match(apiModule, /export type ProgressMap/);
+  assert.match(redesignCss, /\.edu-map-roadmap/);
+  assert.match(lessonPage, /edu-common-mistake-card/);
+  assert.doesNotMatch(lessonPage, /className="edu-mistake-card"/);
+  assert.match(mistakeNotebookPage, /className=\{`edu-mistake-card/);
+  assert.match(redesignCss, /\.edu-mistake-card \{[^}]*display: block;[^}]*padding: 0;/);
+  assert.match(medalsPage, /\/api\/achievements/);
+  assert.match(medalsPage, /Wyróżniona trójka/);
+  assert.match(medalsPage, /collection\.selectionLimit/);
+  assert.match(profilePage, /edu-profile-achievement-showcase/);
+  assert.match(profilePage, /edu-profile-points-card/);
+  assert.match(apiModule, /export type AchievementCollection/);
+  assert.match(redesignCss, /\.edu-achievement-grid/);
+  assert.match(practicePage, /<LessonSummary/);
+  assert.match(practicePage, /\/api\/topics\/\$\{lessonData\.topicId\}\/lessons/);
+  assert.match(lessonSummary, /Czego się nauczyłeś/);
+  assert.match(lessonSummary, /Z czym miałeś problem/);
+  assert.match(lessonSummary, /Co powinieneś powtórzyć/);
+  assert.match(lessonSummary, /Kontynuuj naukę/);
+  assert.match(lessonSummary, /Złoty medal samodzielności/);
+  assert.match(lessonSummary, /reward\?\.pointsAwarded/);
+  assert.doesNotMatch(lessonSummary, /50 \+ firstTryCount/);
+  assert.match(pointsPage, /\/api\/points/);
+  assert.match(pointsPage, /Historia zdobywania punktów/);
+  assert.match(pointsPage, /Punkty są chronione po stronie backendu/);
+  assert.match(testPage, /testReward\.pointsAwarded/);
+  assert.match(apiModule, /export type PointSummary/);
+  assert.match(redesignCss, /\.edu-point-timeline/);
+  assert.match(redesignCss, /\.edu-lesson-summary-hero/);
+  assert.doesNotMatch(`${page}\n${layout}\n${packageJson}`, /codex-preview|_sites-preview|react-loading-skeleton|Starter Project/);
+
+  await assert.rejects(access(new URL("app/_sites-preview/SkeletonPreview.tsx", templateRoot)));
+  await assert.rejects(access(new URL("public/_sites-preview", templateRoot)));
+});

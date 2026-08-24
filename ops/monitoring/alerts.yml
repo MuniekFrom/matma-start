@@ -1,0 +1,31 @@
+groups:
+  - name: matmastart-availability
+    rules:
+      - alert: MatmaStartBackendDown
+        expr: absent(up{job="matmastart-backend"}) or up{job="matmastart-backend"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Backend Matma Start nie odpowiada
+          description: Prometheus nie może od co najmniej 2 minut odczytać metryk backendu.
+
+  - name: matmastart-security
+    rules:
+      - alert: MatmaStartMailDeliveryFailure
+        expr: sum(increase(matmastart_mail_delivery_total{outcome="failure"}[10m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Nie udało się wysłać wiadomości Matma Start
+          description: W ciągu ostatnich 10 minut backend odnotował co najmniej jeden błąd wysyłki wiadomości bezpieczeństwa.
+
+      - alert: MatmaStartLoginFailureBurst
+        expr: sum(increase(matmastart_authentication_attempts_total{outcome=~"failure|blocked"}[5m])) >= 20
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Dużo nieudanych prób logowania do Matma Start
+          description: W ciągu 5 minut wystąpiło co najmniej 20 nieudanych lub zablokowanych prób uwierzytelnienia.

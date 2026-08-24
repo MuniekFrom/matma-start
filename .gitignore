@@ -1,0 +1,67 @@
+# Sekrety i lokalna konfiguracja
+.env
+.env.*
+!.env.example
+!.env.production.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.production.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Bazy danych, zrzuty i kopie
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.backup
+*.sql.gz
+backups/
+
+# Java / Maven
+**/target/
+*.class
+generated-pom.xml
+
+# Node / frontend
+**/node_modules/
+**/.next/
+**/.vinext/
+**/dist/
+**/out/
+**/coverage/
+**/.wrangler/
+**/playwright-report/
+**/test-results/
+**/blob-report/
+**/outputs/
+**/work/
+
+# Edytory i system
+.idea/
+**/.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# Logi i pliki tymczasowe
+*.log
+*.tmp
+*.temp
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Lokalne kopie metadanych repozytorium
+.local-backups/
+

@@ -1,0 +1,253 @@
+import { expect, Page, test } from "@playwright/test";
+
+const BACKEND_URL = "http://localhost:18080";
+const PASSWORD = "E2e-Test-123!";
+
+type ScenarioExercise = {
+  id: string;
+  question: string;
+  answerType: "TEXT" | "FRACTION";
+  answer: string;
+};
+
+type E2eScenario = {
+  gradeNumber: number;
+  topicId: string;
+  topicTitle: string;
+  lessonId: string;
+  lessonTitle: string;
+  practiceExercises: ScenarioExercise[];
+  testExercises: ScenarioExercise[];
+};
+
+type PointSummary = {
+  totalPoints: number;
+  history: Array<{ type: string; points: number; title: string }>;
+};
+
+type ProgressDashboard = {
+  completedLessons: number;
+  completedTests: number;
+  goldMedals: number;
+};
+
+type MistakeEntry = {
+  id: number;
+  exerciseId: string;
+  submittedAnswer: string;
+  correctAnswer: string;
+  resolved: boolean;
+  similarExerciseId: string | null;
+  similarLessonId: string | null;
+  similarExerciseNumber: number | null;
+};
+
+type MistakeNotebook = {
+  activeCount: number;
+  resolvedCount: number;
+  entries: MistakeEntry[];
+};
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function identity(label: string) {
+  const suffix = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  return {
+    email: `${label}-${suffix}@example.test`,
+    nickname: `${label}${suffix}`.slice(0, 30),
+  };
+}
+
+async function scenario(page: Page): Promise<E2eScenario> {
+  const response = await page.request.get(`${BACKEND_URL}/api/e2e/scenario`);
+  expect(response.ok()).toBeTruthy();
+  return response.json();
+}
+
+async function apiFromPage<T>(page: Page, path: string): Promise<T> {
+  return page.evaluate(async ({ backendUrl, apiPath }) => {
+    const response = await fetch(`${backendUrl}${apiPath}`, { credentials: "include" });
+    if (!response.ok) throw new Error(`API ${apiPath} zwróciło ${response.status}`);
+    return response.json();
+  }, { backendUrl: BACKEND_URL, apiPath: path });
+}
+
+async function gotoAfterAuthInitialization(page: Page, path: string) {
+  const authCheck = page.waitForResponse((response) =>
+    response.url() === `${BACKEND_URL}/api/auth/me`,
+  );
+  await page.goto(path);
+  await authCheck;
+}
+
+async function registerAndLogin(page: Page, label: string) {
+  const account = identity(label);
+
+  await gotoAfterAuthInitialization(page, "/rejestracja");
+  await page.getByLabel("Adres e-mail").fill(account.email);
+  await page.getByLabel("Nick").fill(account.nickname);
+  await page.getByLabel("Hasło").fill(PASSWORD);
+  await page.getByLabel("Obecna klasa").selectOption("4");
+  await page.getByRole("checkbox").nth(0).check();
+  await page.getByRole("checkbox").nth(1).check();
+  const registerButton = page.getByRole("button", { name: /Utwórz konto/ });
+  await expect(registerButton).toBeEnabled();
+  await registerButton.click();
+  await expect(page).toHaveURL(/\/sprawdz-email\?/);
+  await expect(page.getByRole("heading", { name: "Aktywuj konto z linku" })).toBeVisible();
+  await expect(page.getByText(/wiadomość nie została wysłana|Wysyłka e-mail jest wyłączona/i)).toBeVisible();
+
+  await gotoAfterAuthInitialization(page, "/logowanie");
+  await page.getByLabel("E-mail lub nick").fill(account.email);
+  await page.getByLabel("Hasło").fill(PASSWORD);
+  await page.getByRole("button", { name: /^Zaloguj się/ }).click();
+  await expect(page).toHaveURL(/\/profil$/);
+  await expect(page.getByRole("button", { name: new RegExp(escapeRegExp(account.nickname), "i") })).toBeVisible();
+
+  return account;
+}
+
+function parseFraction(value: string) {
+  const match = value.trim().match(/^(?:(-?\d+)\s+)?(-?\d+)\/(-?\d+)$/);
+  if (!match) throw new Error(`Nie można wpisać odpowiedzi ułamkowej: ${value}`);
+  return { whole: match[1] ?? "", numerator: match[2], denominator: match[3] };
+}
+
+async function submitAnswer(page: Page, exercise: ScenarioExercise, shouldBeCorrect: boolean) {
+  await expect(page.getByRole("heading", { name: exercise.question, exact: true })).toBeVisible();
+  if (exercise.answerType === "FRACTION") {
+    const fraction = parseFraction(exercise.answer);
+    await page.getByLabel(/Część całkowita/).fill(fraction.whole);
+    await page.getByLabel("Licznik").fill(fraction.numerator);
+    await page.getByLabel("Mianownik").fill(fraction.denominator);
+  } else {
+    const answerInput = page.getByLabel("Twoja odpowiedź");
+    await answerInput.fill(exercise.answer);
+    await expect(answerInput).toHaveValue(exercise.answer);
+  }
+
+  await page.getByRole("button", { name: /Sprawdź odpowiedź|Sprawdź ponownie/ }).click();
+  if (shouldBeCorrect) {
+    const feedback = page.locator(".edu-feedback");
+    await expect(feedback).toBeVisible();
+    await expect(feedback).toContainText("Dobra odpowiedź");
+  } else {
+    await expect(page.getByRole("heading", { name: "Sprawdź jeden szczegół i spróbuj ponownie" })).toBeVisible();
+  }
+}
+
+function wrongAnswerFor(exercise: ScenarioExercise): ScenarioExercise {
+  return {
+    ...exercise,
+    answer: exercise.answerType === "FRACTION" ? "987/991" : "odpowiedz-e2e-na-pewno-bledna",
+  };
+}
+
+test.describe.configure({ mode: "serial" });
+
+test("rejestracja → klasa → lekcja → zadania → punkty → złoty medal → wylogowanie", async ({ page }) => {
+  const material = await scenario(page);
+  const account = await registerAndLogin(page, "sciezka");
+
+  await page.goto(`/klasa/${material.gradeNumber}`);
+  await expect(page.getByRole("heading", { name: `Działy w klasie ${material.gradeNumber}` })).toBeVisible();
+  await page.getByRole("link", { name: new RegExp(escapeRegExp(material.topicTitle), "i") }).first().click();
+  await expect(page.getByRole("heading", { name: material.topicTitle, exact: true })).toBeVisible();
+  await page.getByRole("link", { name: new RegExp(escapeRegExp(material.lessonTitle), "i") }).first().click();
+  await expect(page.getByRole("heading", { name: material.lessonTitle, exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Rozpocznij ćwiczenia/ }).click();
+  await page.getByRole("button", { name: /Pełna ścieżka/ }).click();
+
+  for (let index = 0; index < material.practiceExercises.length; index += 1) {
+    await submitAnswer(page, material.practiceExercises[index], true);
+    const last = index === material.practiceExercises.length - 1;
+    await page.getByRole("button", { name: last ? /Zakończ sesję/ : /Następne ćwiczenie/ }).click();
+  }
+
+  await expect(page.getByText("Podsumowanie lekcji", { exact: true })).toBeVisible();
+  await expect(page.getByText("Złoty medal samodzielności", { exact: true })).toBeVisible();
+  await expect(page.getByText("Wynik i ukończenie lekcji zapisaliśmy w Twoim profilu.")).toBeVisible();
+
+  const afterLesson = await apiFromPage<PointSummary>(page, "/api/points");
+  expect(afterLesson.totalPoints).toBeGreaterThan(0);
+  expect(afterLesson.history.some((event) => event.type === "LESSON_COMPLETED")).toBeTruthy();
+
+  await page.goto(`/dzial/${material.topicId}`);
+  await page.getByRole("link", { name: /Rozpocznij test/ }).click();
+  for (let index = 0; index < material.testExercises.length; index += 1) {
+    await submitAnswer(page, material.testExercises[index], true);
+    const last = index === material.testExercises.length - 1;
+    await page.getByRole("button", { name: last ? /Zakończ i zobacz wynik/ : /Następne zadanie/ }).click();
+  }
+
+  await expect(page.getByRole("heading", { name: "Złoty medal", exact: true })).toBeVisible();
+  await expect(page.getByText(`${material.testExercises.length}/${material.testExercises.length}`, { exact: true }).last()).toBeVisible();
+
+  const afterTest = await apiFromPage<PointSummary>(page, "/api/points");
+  const dashboard = await apiFromPage<ProgressDashboard>(page, "/api/progress/dashboard");
+  expect(afterTest.totalPoints).toBeGreaterThan(afterLesson.totalPoints);
+  expect(afterTest.history.some((event) => event.type === "TEST_MEDAL")).toBeTruthy();
+  expect(dashboard.completedLessons).toBeGreaterThanOrEqual(1);
+  expect(dashboard.completedTests).toBeGreaterThanOrEqual(1);
+  expect(dashboard.goldMedals).toBeGreaterThanOrEqual(1);
+
+  await page.getByRole("button", { name: new RegExp(escapeRegExp(account.nickname), "i") }).click();
+  await page.getByRole("menuitem", { name: /Wyloguj się/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("link", { name: /Zaloguj się/ })).toBeVisible();
+
+  const authStatus = await page.evaluate(async (backendUrl) => {
+    const response = await fetch(`${backendUrl}/api/auth/me`, { credentials: "include" });
+    return response.status;
+  }, BACKEND_URL);
+  expect(authStatus).toBe(401);
+});
+
+test("błędna odpowiedź → Zeszyt błędów → podobne zadanie → punkty za poprawę", async ({ page }) => {
+  const material = await scenario(page);
+  await registerAndLogin(page, "zeszyt");
+
+  const sourceExercise = material.practiceExercises[0];
+  await page.goto(`/cwiczenia/${material.lessonId}?poziom=adaptive&nr=1`);
+  await expect(page.getByRole("heading", { name: material.lessonTitle, exact: true })).toBeVisible();
+  await submitAnswer(page, wrongAnswerFor(sourceExercise), false);
+
+  const activeNotebook = await apiFromPage<MistakeNotebook>(page, "/api/mistake-notebook?status=ACTIVE");
+  expect(activeNotebook.activeCount).toBe(1);
+  expect(activeNotebook.entries).toHaveLength(1);
+  expect(activeNotebook.entries[0].exerciseId).toBe(sourceExercise.id);
+  expect(activeNotebook.entries[0].resolved).toBeFalsy();
+
+  const entry = activeNotebook.entries[0];
+  const pointsBeforeFix = await apiFromPage<PointSummary>(page, "/api/points");
+
+  await page.goto("/zeszyt-bledow");
+  await expect(page.getByText("1 zadanie", { exact: true })).toBeVisible();
+  await expect(page.getByText(entry.submittedAnswer, { exact: true })).toBeVisible();
+  await expect(page.getByText(entry.correctAnswer, { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Rozwiąż podobne zadanie/ }).click();
+
+  expect(entry.similarExerciseId).not.toBeNull();
+  expect(entry.similarLessonId).not.toBeNull();
+  expect(entry.similarExerciseNumber).not.toBeNull();
+  const similarIndex = (entry.similarExerciseNumber ?? 1) - 1;
+  const similarExercise = material.practiceExercises[similarIndex];
+  expect(similarExercise.id).toBe(entry.similarExerciseId);
+  await expect(page).toHaveURL(new RegExp(`zeszyt=${entry.id}`));
+  await submitAnswer(page, similarExercise, true);
+  await expect(page.getByText("Powtórka zaliczona", { exact: true })).toBeVisible();
+
+  const resolvedNotebook = await apiFromPage<MistakeNotebook>(page, "/api/mistake-notebook?status=RESOLVED");
+  const pointsAfterFix = await apiFromPage<PointSummary>(page, "/api/points");
+  expect(resolvedNotebook.activeCount).toBe(0);
+  expect(resolvedNotebook.resolvedCount).toBe(1);
+  expect(resolvedNotebook.entries[0].resolved).toBeTruthy();
+  expect(pointsAfterFix.totalPoints).toBeGreaterThanOrEqual(pointsBeforeFix.totalPoints + 40);
+  expect(pointsAfterFix.history.some((event) => event.type === "MISTAKE_CORRECTED" && event.points === 40)).toBeTruthy();
+
+  await page.goto("/zeszyt-bledow?widok=opanowane");
+  await expect(page.getByText("1 zadanie", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Opanowano/)).toBeVisible();
+});

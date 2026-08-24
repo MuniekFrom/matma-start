@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:8080
+
+### Wszystkie klasy
+GET {{baseUrl}}/api/grades
+Accept: application/json
+
+### Działy dla klasy 4
+GET {{baseUrl}}/api/grades/4/topics
+Accept: application/json
+
+### Szczegóły działu
+GET {{baseUrl}}/api/topics/g4-fractions
+Accept: application/json
+
+### Lekcje należące do działu
+GET {{baseUrl}}/api/topics/g4-fractions/lessons
+Accept: application/json
+
+### Jedna lekcja
+GET {{baseUrl}}/api/lessons/l4-fractions-basics
+Accept: application/json
+
+### Zadania należące do działu
+GET {{baseUrl}}/api/topics/g7-equations/exercises
+Accept: application/json
+
+### Sprawdzenie poprawnej odpowiedzi
+POST {{baseUrl}}/api/exercises/e7-equation-x-plus-5/check
+Content-Type: application/json
+
+{
+  "answer": "7"
+}
+
+### Sprawdzenie błędnej odpowiedzi
+POST {{baseUrl}}/api/exercises/e7-equation-x-plus-5/check
+Content-Type: application/json
+
+{
+  "answer": "8"
+}

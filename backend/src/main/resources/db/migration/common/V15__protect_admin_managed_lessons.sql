@@ -1,0 +1,2 @@
+ALTER TABLE lessons
+    ADD COLUMN admin_managed BOOLEAN NOT NULL DEFAULT FALSE;

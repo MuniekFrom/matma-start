@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Cała aplikacja" type="CompoundRunConfigurationType">
+    <toRun name="MatematykaPodstawowkaApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="dev" type="js.build_tools.npm" />
+    <method v="2" />
+  </configuration>
+</component>
