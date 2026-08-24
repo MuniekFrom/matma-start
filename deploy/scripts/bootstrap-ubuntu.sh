@@ -27,7 +27,7 @@ target_dir="/srv/matma-start"
 source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 apt-get update
-apt-get install -y ca-certificates curl fail2ban gnupg ufw unattended-upgrades
+apt-get install -y ca-certificates curl fail2ban gnupg openssl ufw unattended-upgrades
 install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
 chmod a+r /etc/apt/keyrings/docker.gpg
@@ -64,6 +64,8 @@ install -m 0644 -o "$deploy_user" -g "$deploy_user" "$source_dir/Caddyfile" "$ta
 install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/deploy.sh" "$target_dir/scripts/deploy.sh"
 install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/backup.sh" "$target_dir/scripts/backup.sh"
 install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/restore.sh" "$target_dir/scripts/restore.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/init-secrets.sh" "$target_dir/scripts/init-secrets.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/validate-config.sh" "$target_dir/scripts/validate-config.sh"
 install -m 0644 "$source_dir/systemd/matma-start.service" /etc/systemd/system/matma-start.service
 install -m 0644 "$source_dir/systemd/matma-start-backup.service" /etc/systemd/system/matma-start-backup.service
 install -m 0644 "$source_dir/systemd/matma-start-backup.timer" /etc/systemd/system/matma-start-backup.timer

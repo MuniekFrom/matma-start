@@ -19,6 +19,7 @@ for required_file in "${required_files[@]}"; do
 done
 
 chmod 600 server.env release.env secrets/*
+"$project_dir/scripts/validate-config.sh"
 old_tag="$(sed -n 's/^IMAGE_TAG=//p' release.env | tail -n 1)"
 old_tag="${old_tag:-latest}"
 compose=(docker compose --env-file server.env --env-file release.env -f compose.yaml)

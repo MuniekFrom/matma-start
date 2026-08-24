@@ -28,22 +28,26 @@ Jeżeli SSH działa na innym porcie, podaj jego prawdziwy numer — błędny num
 ```bash
 sudo -u matmastart cp /srv/matma-start/server.env.example /srv/matma-start/server.env
 sudo -u matmastart nano /srv/matma-start/server.env
-sudo -u matmastart mkdir -p /srv/matma-start/secrets
+sudo chown -R matmastart:matmastart /srv/matma-start
+sudo chmod 600 /srv/matma-start/server.env /srv/matma-start/release.env
+sudo -iu matmastart
+cd /srv/matma-start
+./scripts/init-secrets.sh
+./scripts/validate-config.sh
 ```
 
-Utwórz cztery pliki zawierające wyłącznie wartość sekretu, bez nazwy zmiennej:
+`server.env` zawiera wyłącznie jawną konfigurację: domeny, adres nadawcy, limity i parametry zasobów. Dwie zmienne frontendu z prefiksem `NEXT_PUBLIC_` są wbudowywane w publiczny kod przeglądarki, dlatego nigdy nie wolno przechowywać w nich haseł ani tokenów.
+
+Skrypt `init-secrets.sh` poprosi w ukrytym polu tylko o hasło aplikacji Gmail i sam wygeneruje pozostałe wartości. Utworzy cztery nieśledzone przez Git pliki:
 
 - `/srv/matma-start/secrets/db_password` — hasło użytkownika aplikacji,
 - `/srv/matma-start/secrets/db_root_password` — inne, długie hasło administratora MySQL,
 - `/srv/matma-start/secrets/mail_password` — hasło aplikacji Gmail,
 - `/srv/matma-start/secrets/monitoring_token` — minimum 32 losowe znaki.
 
-Nadaj uprawnienia:
+Wartości nie są wyświetlane, przekazywane jako argumenty poleceń ani zapisywane w historii powłoki. Skrypt nie nadpisze istniejących plików, aby przypadkowo nie odciąć aplikacji od już utworzonej bazy. `validate-config.sh` kontroluje kompletność, długości, uprawnienia oraz brak sekretów w `server.env`, nie ujawniając ich treści.
 
-```bash
-sudo chown -R matmastart:matmastart /srv/matma-start
-sudo chmod 600 /srv/matma-start/server.env /srv/matma-start/release.env /srv/matma-start/secrets/*
-```
+Workflow GitHub Actions uruchamia dodatkowo `check-tracked-secrets.sh`. Budowa zostanie przerwana, jeśli Git zacznie śledzić prywatny plik `.env`, przypisanie któregoś z wymaganych sekretów albo klucz prywatny.
 
 Serwer musi jednorazowo zalogować się do prywatnych obrazów GitHub Container Registry. Użyj osobnego tokenu GitHub tylko z uprawnieniem `read:packages`:
 

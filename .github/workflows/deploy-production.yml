@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Verify that production secrets are not tracked
+        run: ./deploy/scripts/check-tracked-secrets.sh
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

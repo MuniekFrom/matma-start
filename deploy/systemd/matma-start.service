@@ -8,6 +8,7 @@ Wants=network-online.target
 Type=oneshot
 RemainAfterExit=yes
 WorkingDirectory=/srv/matma-start
+ExecStartPre=/srv/matma-start/scripts/validate-config.sh
 ExecStart=/usr/bin/docker compose --env-file server.env --env-file release.env -f compose.yaml up -d --remove-orphans
 ExecReload=/usr/bin/docker compose --env-file server.env --env-file release.env -f compose.yaml up -d --remove-orphans
 ExecStop=/usr/bin/docker compose --env-file server.env --env-file release.env -f compose.yaml stop
