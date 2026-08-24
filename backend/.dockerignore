@@ -1,0 +1,9 @@
+.env
+.env.*
+target
+.idea
+*.iml
+*.log
+api.http
+README.md
+ACCOUNT_SECURITY.md

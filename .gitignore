@@ -23,6 +23,9 @@
 *.backup
 *.sql.gz
 backups/
+deploy/secrets/
+deploy/server.env
+deploy/release.env
 
 # Java / Maven
 **/target/
@@ -64,4 +67,3 @@ pnpm-debug.log*
 
 # Lokalne kopie metadanych repozytorium
 .local-backups/
-

@@ -27,3 +27,4 @@ Frontend lokalnie korzysta z portu `3000`, a backend z portu `8080`.
 
 Wdrożenie wymaga profilu Spring `production`, zewnętrznych sekretów, szyfrowanego połączenia z MySQL, HTTPS oraz ustawionych adresów frontendu i API. Nie zapisuj haseł ani tokenów w repozytorium.
 
+Gotowa konfiguracja Ubuntu, Docker Compose, automatycznego HTTPS, kopii bazy, rollbacku i aktualizacji z GitHuba znajduje się w `deploy/README.md`.

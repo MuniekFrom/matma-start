@@ -1,0 +1,137 @@
+name: matmastart
+
+services:
+  database:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --require-secure-transport=ON
+      - --tls-version=TLSv1.2,TLSv1.3
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_polish_ci
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:?Ustaw DB_NAME}
+      MYSQL_USER: ${DB_USERNAME:?Ustaw DB_USERNAME}
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      TZ: Europe/Warsaw
+    secrets:
+      - db_password
+      - db_root_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - database_network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --silent --protocol=socket -uroot --password=$$(cat /run/secrets/db_root_password)"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 45s
+    logging: &default-logging
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "5"
+
+  backend:
+    image: ${BACKEND_IMAGE:?Ustaw BACKEND_IMAGE}:${IMAGE_TAG:?Ustaw IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      APP_FRONTEND_URL: ${APP_FRONTEND_URL:?Ustaw APP_FRONTEND_URL}
+      DB_URL: jdbc:mysql://database:3306/${DB_NAME}?serverTimezone=Europe/Warsaw&characterEncoding=UTF-8&sslMode=REQUIRED
+      DB_USERNAME: ${DB_USERNAME}
+      DB_SSL_MODE: REQUIRED
+      MAIL_HOST: ${MAIL_HOST:?Ustaw MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:?Ustaw MAIL_USERNAME}
+      MAIL_FROM: ${MAIL_FROM:?Ustaw MAIL_FROM}
+      SESSION_TIMEOUT: ${SESSION_TIMEOUT:-30m}
+      ADMIN_MAX_SESSIONS: ${ADMIN_MAX_SESSIONS:-1}
+      MAIL_HEALTH_ENABLED: ${MAIL_HEALTH_ENABLED:-false}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError -Dfile.encoding=UTF-8 -Duser.timezone=Europe/Warsaw
+      TZ: Europe/Warsaw
+    secrets:
+      - db_password
+      - mail_password
+      - monitoring_token
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - database_network
+      - edge_network
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-1024m}
+    cpus: ${BACKEND_CPU_LIMIT:-1.5}
+    logging: *default-logging
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?Ustaw FRONTEND_IMAGE}:${IMAGE_TAG:?Ustaw IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Ustaw NEXT_PUBLIC_SITE_URL}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Ustaw NEXT_PUBLIC_API_URL}
+      PORT: 3000
+      TZ: Europe/Warsaw
+    networks:
+      - edge_network
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${FRONTEND_MEMORY_LIMIT:-512m}
+    cpus: ${FRONTEND_CPU_LIMIT:-1.0}
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?Ustaw ACME_EMAIL}
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge_network
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  db_root_password:
+    file: ./secrets/db_root_password
+  mail_password:
+    file: ./secrets/mail_password
+  monitoring_token:
+    file: ./secrets/monitoring_token
+
+volumes:
+  mysql_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  edge_network:
+  database_network:
+    internal: true

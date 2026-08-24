@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules
+dist
+.next
+.vinext
+.wrangler
+test-results
+playwright-report
+.idea
+*.log

@@ -1,0 +1,17 @@
+[Unit]
+Description=Codzienna kopia bazy Matma Start
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=matmastart
+Group=matmastart
+WorkingDirectory=/srv/matma-start
+ExecStart=/srv/matma-start/scripts/backup.sh
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=multi-user.target

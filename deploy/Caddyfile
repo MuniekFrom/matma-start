@@ -1,0 +1,28 @@
+{
+	email {$ACME_EMAIL}
+	admin off
+}
+
+www.matmastart.pl {
+	redir https://matmastart.pl{uri} permanent
+}
+
+matmastart.pl {
+	encode zstd gzip
+	reverse_proxy frontend:3000 {
+		health_uri /
+		health_interval 30s
+		lb_try_duration 5s
+	}
+}
+
+api.matmastart.pl {
+	encode zstd gzip
+	reverse_proxy backend:8080 {
+		health_uri /actuator/health
+		health_interval 30s
+		lb_try_duration 5s
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+	}
+}
