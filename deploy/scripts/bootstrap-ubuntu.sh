@@ -27,7 +27,7 @@ target_dir="/srv/matma-start"
 source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 apt-get update
-apt-get install -y ca-certificates curl fail2ban gnupg openssl ufw unattended-upgrades
+apt-get install -y ca-certificates curl fail2ban gnupg openssl ufw unattended-upgrades util-linux
 install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
 chmod a+r /etc/apt/keyrings/docker.gpg

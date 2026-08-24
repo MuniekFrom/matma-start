@@ -105,7 +105,17 @@ Dodaj zmienną repozytorium `PRODUCTION_DEPLOY_ENABLED=true` dopiero po udanym p
 
 ## 6. Kopie i odtworzenie
 
-Kopie przed aktualizacją oraz automatyczne kopie wykonywane codziennie około 03:15 trafiają do `/srv/matma-start/backups` i są przechowywane przez 14 dni. Pominięte uruchomienie (np. podczas restartu serwera) zostanie wykonane po jego powrocie. Stan harmonogramu sprawdzisz poleceniem:
+Kopie są wykonywane przed każdą aktualizacją oraz automatycznie codziennie około 03:15. Trafiają do `/srv/matma-start/backups` i są przechowywane przez 14 dni. Pominięte uruchomienie (np. podczas restartu serwera) zostanie wykonane po jego powrocie. Każdy plik `.sql.gz` ma odpowiadający mu plik `.sha256`.
+
+Skrypt:
+
+- wymaga co najmniej 512 MB wolnego miejsca,
+- wykonuje spójny zrzut transakcyjny,
+- sprawdza archiwum gzip i zapisuje sumę SHA-256,
+- blokuje równoczesny backup, restore albo wdrożenie na maksymalnie 30 minut,
+- zgłasza błąd zamiast pozornego sukcesu, jeżeli baza nie działa.
+
+Stan harmonogramu sprawdzisz poleceniem:
 
 ```bash
 systemctl list-timers matma-start-backup.timer
@@ -117,8 +127,35 @@ Dodatkową kopię wykonasz poleceniem:
 /srv/matma-start/scripts/backup.sh
 ```
 
-Odtworzenie jest celowo chronione dodatkowym argumentem:
+### Kontrola kopii bez zmiany bazy
+
+Przed odtworzeniem zawsze sprawdź wybraną kopię. Ta operacja nie zatrzymuje aplikacji i nie modyfikuje bazy:
 
 ```bash
-/srv/matma-start/scripts/restore.sh /srv/matma-start/backups/nazwa-kopii.sql.gz --confirm-restore
+/srv/matma-start/scripts/restore.sh \
+  /srv/matma-start/backups/matmastart-DATA.sql.gz \
+  --verify-only
 ```
+
+### Odtworzenie produkcyjne
+
+Wybierz spokojne okno serwisowe, sprawdź nazwę pliku i dopiero potem wykonaj:
+
+```bash
+/srv/matma-start/scripts/restore.sh \
+  /srv/matma-start/backups/matmastart-DATA.sql.gz \
+  --confirm-restore
+```
+
+Procedura automatycznie:
+
+1. sprawdza SHA-256 i integralność gzip,
+2. wykonuje nową kopię bieżącego stanu,
+3. zatrzymuje backend, aby użytkownicy nie zapisywali danych podczas importu,
+4. odtwarza wybraną kopię i uruchamia backend,
+5. czeka na poprawny stan `/actuator/health`,
+6. w razie błędu przywraca kopię wykonaną w punkcie 2; jeśli również to się nie uda, pozostawia backend zatrzymany i wypisuje komunikat krytyczny.
+
+Po udanej operacji sprawdź logowanie, konto testowe i najważniejsze dane użytkownika. Co najmniej raz na kwartał wykonuj próbne odtworzenie na osobnej bazie testowej.
+
+Kopie na tym samym VPS chronią przed błędem wdrożenia, ale nie przed utratą całego serwera. Przed publikacją wybierz zewnętrzny magazyn i kopiuj poza VPS zawsze parę plików `.sql.gz` oraz `.sql.gz.sha256`, przez szyfrowane połączenie. Nie wysyłaj kopii jako zwykłego załącznika e-mail.

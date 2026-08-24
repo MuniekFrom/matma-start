@@ -26,6 +26,7 @@ backups/
 deploy/secrets/
 deploy/server.env
 deploy/release.env
+deploy/.database-maintenance.lock
 
 # Java / Maven
 **/target/

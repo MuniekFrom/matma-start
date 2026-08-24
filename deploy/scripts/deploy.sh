@@ -20,12 +20,19 @@ done
 
 chmod 600 server.env release.env secrets/*
 "$project_dir/scripts/validate-config.sh"
+umask 077
+exec 9>"$project_dir/.database-maintenance.lock"
+chmod 600 "$project_dir/.database-maintenance.lock"
+if ! flock -w 1800 9; then
+    echo "Inna operacja na bazie nie zakończyła się w ciągu 30 minut." >&2
+    exit 1
+fi
 old_tag="$(sed -n 's/^IMAGE_TAG=//p' release.env | tail -n 1)"
 old_tag="${old_tag:-latest}"
 compose=(docker compose --env-file server.env --env-file release.env -f compose.yaml)
 
 if [[ -n "$("${compose[@]}" ps -q database)" ]]; then
-    "$project_dir/scripts/backup.sh"
+    BACKUP_LOCK_HELD=1 "$project_dir/scripts/backup.sh"
 fi
 
 set_release() {
