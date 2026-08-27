@@ -23,6 +23,7 @@ import pl.matematykapodstawowka.account.persistence.UserRole;
 import pl.matematykapodstawowka.account.persistence.ParentalConsentStatus;
 import pl.matematykapodstawowka.account.security.persistence.AccountSecurityTokenRepository;
 import pl.matematykapodstawowka.account.security.persistence.LoginAttemptLimitRepository;
+import pl.matematykapodstawowka.account.security.ratelimit.RequestRateLimitRepository;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -61,12 +62,14 @@ class AccountSecurityApiTest {
     @Autowired private PasswordEncoder passwordEncoder;
     @Autowired private AccountSecurityTokenRepository tokenRepository;
     @Autowired private LoginAttemptLimitRepository loginAttemptRepository;
+    @Autowired private RequestRateLimitRepository requestRateLimitRepository;
     @MockitoBean private JavaMailSender mailSender;
 
     private MockMvc mockMvc;
 
     @BeforeEach
     void setUp() {
+        requestRateLimitRepository.deleteAll();
         mockMvc = MockMvcBuilders.webAppContextSetup(applicationContext)
                 .apply(SecurityMockMvcConfigurers.springSecurity())
                 .build();
@@ -76,6 +79,7 @@ class AccountSecurityApiTest {
     void cleanSecurityTestData() {
         tokenRepository.deleteAll();
         loginAttemptRepository.deleteAll();
+        requestRateLimitRepository.deleteAll();
         userRepository.findByEmailIgnoreCase("security-student@example.pl").ifPresent(userRepository::delete);
         userRepository.findByEmailIgnoreCase("secure-admin@example.pl").ifPresent(userRepository::delete);
         userRepository.findByNicknameIgnoreCase("guardian_student").ifPresent(userRepository::delete);
