@@ -57,6 +57,31 @@ printf '%s  %s\n' "$digest" "$(basename "$final_file")" > "$checksum_temporary"
 mv "$temporary_file" "$final_file"
 mv "$checksum_temporary" "$checksum_file"
 trap - EXIT
+
+offsite_enabled="$(sed -n 's/^OFFSITE_BACKUP_ENABLED=//p' server.env)"
+if [[ "$offsite_enabled" == "true" ]]; then
+    source "$project_dir/scripts/offsite-backup-env.sh"
+    load_offsite_backup_environment "$project_dir"
+    keep_daily="$(get_server_env_value "$project_dir" OFFSITE_BACKUP_KEEP_DAILY)"
+    keep_weekly="$(get_server_env_value "$project_dir" OFFSITE_BACKUP_KEEP_WEEKLY)"
+    keep_monthly="$(get_server_env_value "$project_dir" OFFSITE_BACKUP_KEEP_MONTHLY)"
+
+    restic backup --tag matmastart-db "$final_file" "$checksum_file" >&2
+    restic forget --tag matmastart-db \
+        --keep-daily "$keep_daily" \
+        --keep-weekly "$keep_weekly" \
+        --keep-monthly "$keep_monthly" \
+        --prune >&2
+
+    heartbeat_enabled="$(get_server_env_value "$project_dir" BACKUP_HEARTBEAT_ENABLED)"
+    if [[ "$heartbeat_enabled" == "true" ]]; then
+        heartbeat_file="$project_dir/secrets/backup_heartbeat_url"
+        curl --fail --silent --show-error \
+            --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 5 \
+            "$(<"$heartbeat_file")" >/dev/null
+    fi
+fi
+
 find "$backup_dir" -maxdepth 1 -type f -name 'matmastart-*.sql.gz' -mtime +14 -delete
 find "$backup_dir" -maxdepth 1 -type f -name 'matmastart-*.sql.gz.sha256' -mtime +14 -delete
 echo "$final_file"

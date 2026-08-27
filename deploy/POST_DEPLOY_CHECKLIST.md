@@ -157,10 +157,10 @@ Testuj tylko na kontach i adresach testowych. Nie wykonuj równocześnie z testa
 
 ### Monitoring i alerty
 
-- [ ] Publiczny `/actuator/health` jest monitorowany z zewnątrz co najmniej co minutę, a awaria wysyła alert. `P0`
-- [ ] `/actuator/prometheus` bez tokenu zwraca `401`; skonfigurowany system monitoringu pobiera go z tokenem i otrzymuje `200`. `P0`
-- [ ] Istnieją alerty na niedostępność backendu, błędy wysyłki poczty i wzrost nieudanych logowań. `P0`
-- [ ] Testowy alert dociera do właściciela i ma opis sposobu reakcji. `P1`
+- [ ] Publiczny `/actuator/health` i strona główna są monitorowane spoza VPS-a; bezpłatny harmonogram startowy sprawdza je co około 5 minut, a awaria tworzy przypisany alert. `P0`
+- [ ] `/actuator/prometheus` bez tokenu zwraca `401`; przed późniejszym podłączeniem pełnego systemu metryk sprawdź, że prawidłowy token daje `200`. `P1`
+- [ ] Przed zwiększeniem ruchu ponad mały start podłącz alerty metryk na błędy wysyłki poczty i wzrost nieudanych logowań. `P1`
+- [ ] Ręczne uruchomienie `Monitor production` z `simulate_failure=true` tworzy alert przypisany właścicielowi, a kolejny udany przebieg go zamyka. `P1`
 - [ ] Rotacja logów działa, a zajętość dysku nie rośnie bez ograniczenia.
 
 ### Kopie bazy
@@ -175,7 +175,8 @@ ls -lh "$backup_file" "$backup_file.sha256"
 - [ ] Ręczna kopia kończy się powodzeniem, a `--verify-only` potwierdza gzip i SHA-256. `P0`
 - [ ] Timer ma następne zaplanowane uruchomienie, a ostatnie wykonanie nie zakończyło się błędem. `P0`
 - [ ] Kopia `.sql.gz` i odpowiadająca `.sha256` są automatycznie przesyłane do magazynu poza VPS. `P0` przed publicznym startem
-- [ ] Co najmniej jedna próbna kopia została odtworzona w odseparowanej bazie testowej, a dane porównano. Nigdy nie używaj produkcji tylko po to, aby sprawdzić restore. `P0`
+- [ ] `verify-offsite-backup.sh` pobiera najnowszą kopię i poprawnie odtwarza ją w tymczasowej bazie MySQL bez sieci. `P0`
+- [ ] Hasło szyfrowania repozytorium restic zapisano w menedżerze haseł poza VPS-em. `P0`
 
 ### Urządzenia i dostępność
 

@@ -13,7 +13,7 @@ if [[ -n "$tracked_env_files" ]]; then
     failed=true
 fi
 
-secret_assignment_files="$(git grep -l -I -E '^(DB_PASSWORD|DB_ROOT_PASSWORD|MAIL_PASSWORD|MONITORING_TOKEN)=' -- . || true)"
+secret_assignment_files="$(git grep -l -I -E '^(DB_PASSWORD|DB_ROOT_PASSWORD|MAIL_PASSWORD|MONITORING_TOKEN|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|RESTIC_PASSWORD|BACKUP_HEARTBEAT_URL)=' -- . || true)"
 if [[ -n "$secret_assignment_files" ]]; then
     echo "Znaleziono przypisania sekretów w śledzonych plikach:" >&2
     printf '%s\n' "$secret_assignment_files" >&2

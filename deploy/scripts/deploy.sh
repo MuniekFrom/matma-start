@@ -29,6 +29,13 @@ if [[ " $(id -G) " != *" $runtime_gid "* ]]; then
     exit 1
 fi
 chmod 600 server.env release.env secrets/db_root_password
+for optional_secret in \
+    secrets/offsite_access_key \
+    secrets/offsite_secret_key \
+    secrets/offsite_repository_password \
+    secrets/backup_heartbeat_url; do
+    [[ ! -e "$optional_secret" ]] || chmod 600 "$optional_secret"
+done
 chgrp "$runtime_gid" secrets "${backend_secret_files[@]}"
 chmod 2750 secrets
 chmod 640 "${backend_secret_files[@]}"

@@ -19,7 +19,7 @@ runtime_gid="${BACKEND_SECRET_GID:-10001}"
 [[ -d secrets && "$(stat -c '%a' secrets)" == "2750" ]] || fail "katalog secrets musi mieć uprawnienia 2750"
 [[ "$(stat -c '%g' secrets)" == "$runtime_gid" ]] || fail "katalog secrets musi należeć do grupy o GID $runtime_gid"
 
-if grep -Eq '^(DB_PASSWORD|DB_ROOT_PASSWORD|MAIL_PASSWORD|MONITORING_TOKEN)=' server.env; then
+if grep -Eq '^(DB_PASSWORD|DB_ROOT_PASSWORD|MAIL_PASSWORD|MONITORING_TOKEN|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|RESTIC_PASSWORD|BACKUP_HEARTBEAT_URL)=' server.env; then
     fail "sekrety nie mogą znajdować się w server.env"
 fi
 
@@ -36,6 +36,8 @@ required_variables=(
     SECURITY_CLEANUP_DELAY SECURITY_CLEANUP_INITIAL_DELAY LOGIN_ATTEMPT_RETENTION REQUEST_LIMIT_RETENTION
     UNVERIFIED_ACCOUNT_RETENTION PASSWORD_RESET_CORE_POOL_SIZE PASSWORD_RESET_MAX_POOL_SIZE
     PASSWORD_RESET_QUEUE_CAPACITY BACKEND_MEMORY_LIMIT BACKEND_CPU_LIMIT FRONTEND_MEMORY_LIMIT FRONTEND_CPU_LIMIT
+    OFFSITE_BACKUP_ENABLED OFFSITE_BACKUP_REPOSITORY OFFSITE_BACKUP_REGION OFFSITE_BACKUP_KEEP_DAILY
+    OFFSITE_BACKUP_KEEP_WEEKLY OFFSITE_BACKUP_KEEP_MONTHLY BACKUP_HEARTBEAT_ENABLED
 )
 
 get_env_value() {
@@ -60,6 +62,50 @@ done
     || fail "NEXT_PUBLIC_SITE_URL musi mieć wartość https://matmastart.pl"
 [[ "$(get_env_value NEXT_PUBLIC_API_URL)" == "https://api.matmastart.pl" ]] \
     || fail "NEXT_PUBLIC_API_URL musi mieć wartość https://api.matmastart.pl"
+
+offsite_enabled="$(get_env_value OFFSITE_BACKUP_ENABLED)"
+heartbeat_enabled="$(get_env_value BACKUP_HEARTBEAT_ENABLED)"
+[[ "$offsite_enabled" == "true" || "$offsite_enabled" == "false" ]] \
+    || fail "OFFSITE_BACKUP_ENABLED musi mieć wartość true albo false"
+[[ "$heartbeat_enabled" == "true" || "$heartbeat_enabled" == "false" ]] \
+    || fail "BACKUP_HEARTBEAT_ENABLED musi mieć wartość true albo false"
+
+if [[ "$offsite_enabled" == "true" ]]; then
+    [[ "$(get_env_value OFFSITE_BACKUP_REPOSITORY)" == s3:https://* ]] \
+        || fail "OFFSITE_BACKUP_REPOSITORY musi wskazywać magazyn S3 przez HTTPS"
+    [[ "$(get_env_value OFFSITE_BACKUP_REGION)" != "disabled" ]] \
+        || fail "ustaw prawdziwy OFFSITE_BACKUP_REGION"
+    command -v restic >/dev/null 2>&1 || fail "brakuje programu restic"
+
+    for retention_name in OFFSITE_BACKUP_KEEP_DAILY OFFSITE_BACKUP_KEEP_WEEKLY OFFSITE_BACKUP_KEEP_MONTHLY; do
+        retention_value="$(get_env_value "$retention_name")"
+        [[ "$retention_value" =~ ^[1-9][0-9]*$ ]] \
+            || fail "$retention_name musi być dodatnią liczbą całkowitą"
+    done
+
+    offsite_secret_names=(offsite_access_key offsite_secret_key offsite_repository_password)
+    offsite_minimum_lengths=(8 16 20)
+    for index in "${!offsite_secret_names[@]}"; do
+        offsite_secret_path="$project_dir/secrets/${offsite_secret_names[$index]}"
+        [[ -s "$offsite_secret_path" ]] || fail "brakuje sekretu $offsite_secret_path"
+        [[ "$(stat -c '%a' "$offsite_secret_path")" == "600" ]] \
+            || fail "$offsite_secret_path musi mieć uprawnienia 600"
+        (( $(wc -c < "$offsite_secret_path") >= offsite_minimum_lengths[index] )) \
+            || fail "sekret ${offsite_secret_names[$index]} jest za krótki"
+        (( $(wc -l < "$offsite_secret_path") <= 1 )) \
+            || fail "sekret ${offsite_secret_names[$index]} musi mieścić się w jednej linii"
+    done
+fi
+
+if [[ "$heartbeat_enabled" == "true" ]]; then
+    [[ "$offsite_enabled" == "true" ]] \
+        || fail "heartbeat kopii wymaga włączonej kopii poza VPS-em"
+    heartbeat_path="$project_dir/secrets/backup_heartbeat_url"
+    [[ -s "$heartbeat_path" && "$(stat -c '%a' "$heartbeat_path")" == "600" ]] \
+        || fail "$heartbeat_path musi istnieć i mieć uprawnienia 600"
+    [[ "$(<"$heartbeat_path")" == https://* ]] \
+        || fail "backup_heartbeat_url musi używać HTTPS"
+fi
 
 release_tag="$(sed -n 's/^IMAGE_TAG=//p' release.env | tail -n 1)"
 [[ "$release_tag" =~ ^([0-9a-f]{40}|latest)$ ]] || fail "IMAGE_TAG musi być pełnym SHA commita albo latest"

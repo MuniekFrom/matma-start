@@ -104,7 +104,20 @@ Dodaj zmienną repozytorium `PRODUCTION_DEPLOY_ENABLED=true` dopiero po udanym p
 6. sprawdza publiczne adresy HTTPS strony i `/actuator/health`,
 7. automatycznie przywraca poprzednią wersję aplikacji po nieudanej kontroli.
 
-## 6. Kopie i odtworzenie
+## 6. Monitoring zewnętrzny
+
+Workflow `.github/workflows/monitor-production.yml` co 5 minut sprawdza spoza VPS-a stronę główną oraz `https://api.matmastart.pl/actuator/health`. Po wykryciu awarii tworzy tylko jedno otwarte zgłoszenie GitHub przypisane właścicielowi repozytorium. Po odzyskaniu dostępności dopisuje informację o powrocie i zamyka zgłoszenie. Nie używa tokenu monitoringu backendu ani żadnych danych użytkowników.
+
+Po pierwszym uruchomieniu workflow:
+
+1. w GitHub włącz powiadomienia e-mail dla przypisanych zgłoszeń i nieudanych Actions,
+2. uruchom ręcznie `Monitor production` z opcją `simulate_failure=true`,
+3. potwierdź otrzymanie alertu,
+4. uruchom go ponownie bez symulacji i sprawdź automatyczne zamknięcie zgłoszenia.
+
+Harmonogram GitHub nie gwarantuje uruchomienia dokładnie co do sekundy, ale jest niezależny od VPS-a i wystarcza jako bezpłatny monitoring startowy. Jeżeli wymagany będzie alert w czasie do jednej minuty, można później dodać płatny monitor 60-sekundowy bez zmiany aplikacji.
+
+## 7. Kopie i odtworzenie
 
 Kopie są wykonywane przed każdą aktualizacją oraz automatycznie codziennie około 03:15. Trafiają do `/srv/matma-start/backups` i są przechowywane przez 14 dni. Pominięte uruchomienie (np. podczas restartu serwera) zostanie wykonane po jego powrocie. Każdy plik `.sql.gz` ma odpowiadający mu plik `.sha256`.
 
@@ -159,8 +172,41 @@ Procedura automatycznie:
 
 Po udanej operacji sprawdź logowanie, konto testowe i najważniejsze dane użytkownika. Co najmniej raz na kwartał wykonuj próbne odtworzenie na osobnej bazie testowej.
 
-Kopie na tym samym VPS chronią przed błędem wdrożenia, ale nie przed utratą całego serwera. Przed publikacją wybierz zewnętrzny magazyn i kopiuj poza VPS zawsze parę plików `.sql.gz` oraz `.sql.gz.sha256`, przez szyfrowane połączenie. Nie wysyłaj kopii jako zwykłego załącznika e-mail.
+Kopie na tym samym VPS chronią przed błędem wdrożenia, ale nie przed utratą całego serwera. Skrypty obsługują prywatny magazyn zgodny z S3, a `restic` szyfruje pliki jeszcze przed wysłaniem. Hasło szyfrowania nie trafia do dostawcy magazynu. Nie wysyłaj kopii jako zwykłego załącznika e-mail.
 
-## 7. Testy po wdrożeniu
+### Prywatny magazyn S3 poza VPS-em
+
+W OVHcloud utwórz w osobnym projekcie Public Cloud prywatny kontener **Standard Object Storage** zgodny z S3. Wybierz region w Europejskim Obszarze Gospodarczym i nie włączaj publicznego dostępu. Utwórz osobnego użytkownika Object Storage mającego dostęp wyłącznie do kontenera z kopiami. Zapisz endpoint S3, region, Access key i Secret key.
+
+Do istniejącego `/srv/matma-start/server.env` dodaj lub zmień:
+
+```dotenv
+OFFSITE_BACKUP_ENABLED=true
+OFFSITE_BACKUP_REPOSITORY=s3:https://ENDPOINT-S3/NAZWA-PRYWATNEGO-KONTENERA
+OFFSITE_BACKUP_REGION=REGION-OVH
+OFFSITE_BACKUP_KEEP_DAILY=14
+OFFSITE_BACKUP_KEEP_WEEKLY=8
+OFFSITE_BACKUP_KEEP_MONTHLY=12
+BACKUP_HEARTBEAT_ENABLED=false
+```
+
+Nie wpisuj Access key, Secret key, hasła szyfrowania ani URL-a heartbeat do `server.env`. Następnie jako `matmastart` wykonaj:
+
+```bash
+cd /srv/matma-start
+./scripts/configure-offsite-backup.sh
+./scripts/validate-config.sh
+./scripts/init-offsite-backup.sh
+./scripts/backup.sh
+./scripts/verify-offsite-backup.sh
+```
+
+`configure-offsite-backup.sh` zapisuje dane dostępu w plikach z prawami `600`. Hasło szyfrowania trzeba zachować również poza VPS-em, najlepiej w menedżerze haseł. Bez niego kopii nie da się odzyskać nawet przy poprawnych kluczach S3.
+
+`verify-offsite-backup.sh` pobiera najnowszą zaszyfrowaną migawkę i odtwarza ją w tymczasowym kontenerze MySQL bez sieci. Produkcyjna baza nie jest zatrzymywana ani modyfikowana, a kontener i wolumen testowy są usuwane po sprawdzeniu.
+
+Opcjonalnie utwórz w zewnętrznym systemie monitoringu heartbeat oczekiwany raz na dobę. Jego prywatny URL zapisz poleceniem `./scripts/configure-backup-heartbeat.sh`, a następnie ustaw `BACKUP_HEARTBEAT_ENABLED=true`. Ping jest wysyłany dopiero po poprawnym utworzeniu i przesłaniu kopii; brak pingu oznacza alert o niedziałającym backupie.
+
+## 8. Testy po wdrożeniu
 
 Po każdym wdrożeniu wykonaj część krytyczną z [checklisty testów](POST_DEPLOY_CHECKLIST.md). Przed pierwszym publicznym uruchomieniem, po odtworzeniu bazy oraz po zmianach bezpieczeństwa wykonaj również pełną kontrolę i zapisz SHA sprawdzanej wersji oraz wynik `GO` albo `NO-GO`.

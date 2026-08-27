@@ -29,7 +29,7 @@ target_dir="/srv/matma-start"
 source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 apt-get update
-apt-get install -y ca-certificates curl fail2ban gnupg openssl ufw unattended-upgrades util-linux
+apt-get install -y ca-certificates curl fail2ban gnupg openssl restic ufw unattended-upgrades util-linux
 install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
 chmod a+r /etc/apt/keyrings/docker.gpg
@@ -79,6 +79,12 @@ install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/backup.
 install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/restore.sh" "$target_dir/scripts/restore.sh"
 install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/init-secrets.sh" "$target_dir/scripts/init-secrets.sh"
 install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/validate-config.sh" "$target_dir/scripts/validate-config.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/offsite-backup-env.sh" "$target_dir/scripts/offsite-backup-env.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/configure-offsite-backup.sh" "$target_dir/scripts/configure-offsite-backup.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/configure-backup-heartbeat.sh" "$target_dir/scripts/configure-backup-heartbeat.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/init-offsite-backup.sh" "$target_dir/scripts/init-offsite-backup.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/verify-offsite-backup.sh" "$target_dir/scripts/verify-offsite-backup.sh"
+install -m 0750 -o "$deploy_user" -g "$deploy_user" "$source_dir/scripts/test-restore.sh" "$target_dir/scripts/test-restore.sh"
 install -m 0644 "$source_dir/systemd/matma-start.service" /etc/systemd/system/matma-start.service
 install -m 0644 "$source_dir/systemd/matma-start-backup.service" /etc/systemd/system/matma-start-backup.service
 install -m 0644 "$source_dir/systemd/matma-start-backup.timer" /etc/systemd/system/matma-start-backup.timer
