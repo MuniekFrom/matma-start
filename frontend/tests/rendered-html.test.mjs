@@ -127,6 +127,10 @@ test("server-renders the Polish educational homepage", async () => {
   const html = await response.text();
   assert.match(html, /<html[^>]*lang="pl"/i);
   assert.match(html, /<title>Matma Start — matematyka od klasy 1 do 8<\/title>/i);
+  assert.match(html, new RegExp(`<link[^>]+rel="canonical"[^>]+href="${escaped(normalizedTestSiteUrl)}"`, "i"));
+  assert.match(html, /"@type":"WebSite"/);
+  assert.match(html, /"name":"Matma Start"/);
+  assert.match(html, /"alternateName":\["MatmaStart","matmastart\.pl"\]/);
   assert.match(html, /Zrozum matematykę/);
   assert.match(html, /Matematyka dla klas 1–8/);
   assert.match(html, /href="\/klasa\/1"/);

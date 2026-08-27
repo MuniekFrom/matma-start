@@ -2,7 +2,9 @@ import Link from "next/link";
 import { CSSProperties } from "react";
 import { LearningHeader } from "../components/LearningHeader";
 import { MathText } from "../components/MathText";
+import { StructuredData } from "../components/StructuredData";
 import { getPublicStatistics } from "../lib/public-statistics";
+import { getSiteUrl } from "../lib/site-url";
 
 const grades = Array.from({ length: 8 }, (_, index) => index + 1);
 const gradeAccents = ["#f9735b", "#eaa72e", "#25a982", "#3d82f6", "#7c63e8", "#d65f91", "#128fa3", "#4259c7"];
@@ -14,10 +16,21 @@ function formatStatistic(value: number | undefined): string {
 }
 
 export default async function Home() {
-  const statistics = await getPublicStatistics();
+  const [statistics, siteUrl] = await Promise.all([getPublicStatistics(), getSiteUrl()]);
+  const websiteData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: "Matma Start",
+    alternateName: ["MatmaStart", "matmastart.pl"],
+    description: "Proste lekcje matematyki, przykłady krok po kroku i interaktywne zadania dla uczniów klas 1–8.",
+    inLanguage: "pl-PL",
+  };
 
   return (
     <main className="edu-app edu-home">
+      <StructuredData data={websiteData} />
       <LearningHeader />
 
       <section className="edu-home-hero">
