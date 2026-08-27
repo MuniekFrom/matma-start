@@ -18,7 +18,20 @@ for required_file in "${required_files[@]}"; do
     fi
 done
 
-chmod 600 server.env release.env secrets/*
+runtime_gid="${BACKEND_SECRET_GID:-10001}"
+backend_secret_files=(secrets/db_password secrets/mail_password secrets/monitoring_token)
+if [[ ! "$runtime_gid" =~ ^[0-9]+$ ]] || (( runtime_gid < 1 )); then
+    echo "BACKEND_SECRET_GID musi być dodatnim numerem GID." >&2
+    exit 1
+fi
+if [[ " $(id -G) " != *" $runtime_gid "* ]]; then
+    echo "Bieżący użytkownik nie należy do grupy sekretów o GID $runtime_gid. Uruchom ponownie bootstrap jako root i zaloguj się ponownie." >&2
+    exit 1
+fi
+chmod 600 server.env release.env secrets/db_root_password
+chgrp "$runtime_gid" secrets "${backend_secret_files[@]}"
+chmod 2750 secrets
+chmod 640 "${backend_secret_files[@]}"
 "$project_dir/scripts/validate-config.sh"
 umask 077
 exec 9>"$project_dir/.database-maintenance.lock"

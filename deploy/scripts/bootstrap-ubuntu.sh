@@ -23,6 +23,8 @@ if [[ ! "$ssh_port" =~ ^[0-9]{1,5}$ ]] || ((ssh_port < 1 || ssh_port > 65535)); 
 fi
 
 deploy_user="matmastart"
+runtime_group="matmastart-runtime"
+runtime_gid="10001"
 target_dir="/srv/matma-start"
 source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -54,10 +56,21 @@ systemctl restart fail2ban.service
 if ! id "$deploy_user" >/dev/null 2>&1; then
     useradd --create-home --shell /bin/bash "$deploy_user"
 fi
-usermod -aG docker "$deploy_user"
+
+existing_runtime_group="$(getent group "$runtime_gid" | cut -d: -f1 || true)"
+if [[ -z "$existing_runtime_group" ]]; then
+    if getent group "$runtime_group" >/dev/null 2>&1; then
+        echo "Grupa $runtime_group istnieje, ale nie ma wymaganego GID $runtime_gid." >&2
+        exit 1
+    fi
+    groupadd --gid "$runtime_gid" "$runtime_group"
+    existing_runtime_group="$runtime_group"
+fi
+usermod -aG "docker,$existing_runtime_group" "$deploy_user"
 
 install -d -m 0750 -o "$deploy_user" -g "$deploy_user" "$target_dir"
-install -d -m 0700 -o "$deploy_user" -g "$deploy_user" "$target_dir/secrets" "$target_dir/backups"
+install -d -m 2750 -o "$deploy_user" -g "$existing_runtime_group" "$target_dir/secrets"
+install -d -m 0700 -o "$deploy_user" -g "$deploy_user" "$target_dir/backups"
 install -d -m 0750 -o "$deploy_user" -g "$deploy_user" "$target_dir/scripts"
 install -m 0644 -o "$deploy_user" -g "$deploy_user" "$source_dir/compose.yaml" "$target_dir/compose.yaml"
 install -m 0644 -o "$deploy_user" -g "$deploy_user" "$source_dir/Caddyfile" "$target_dir/Caddyfile"

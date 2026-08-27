@@ -13,7 +13,11 @@ fail() {
 [[ -f release.env ]] || fail "brakuje $project_dir/release.env"
 [[ "$(stat -c '%a' server.env)" == "600" ]] || fail "server.env musi mieć uprawnienia 600"
 [[ "$(stat -c '%a' release.env)" == "600" ]] || fail "release.env musi mieć uprawnienia 600"
-[[ -d secrets && "$(stat -c '%a' secrets)" == "700" ]] || fail "katalog secrets musi mieć uprawnienia 700"
+runtime_gid="${BACKEND_SECRET_GID:-10001}"
+[[ "$runtime_gid" =~ ^[0-9]+$ ]] && (( runtime_gid >= 1 )) \
+    || fail "BACKEND_SECRET_GID musi być dodatnim numerem GID"
+[[ -d secrets && "$(stat -c '%a' secrets)" == "2750" ]] || fail "katalog secrets musi mieć uprawnienia 2750"
+[[ "$(stat -c '%g' secrets)" == "$runtime_gid" ]] || fail "katalog secrets musi należeć do grupy o GID $runtime_gid"
 
 if grep -Eq '^(DB_PASSWORD|DB_ROOT_PASSWORD|MAIL_PASSWORD|MONITORING_TOKEN)=' server.env; then
     fail "sekrety nie mogą znajdować się w server.env"
@@ -62,10 +66,16 @@ release_tag="$(sed -n 's/^IMAGE_TAG=//p' release.env | tail -n 1)"
 
 secret_names=(db_password db_root_password mail_password monitoring_token)
 minimum_lengths=(32 32 16 32)
+expected_modes=(640 600 640 640)
 for index in "${!secret_names[@]}"; do
     secret_path="$project_dir/secrets/${secret_names[$index]}"
     [[ -f "$secret_path" && -s "$secret_path" ]] || fail "brakuje sekretu $secret_path"
-    [[ "$(stat -c '%a' "$secret_path")" == "600" ]] || fail "$secret_path musi mieć uprawnienia 600"
+    [[ "$(stat -c '%a' "$secret_path")" == "${expected_modes[$index]}" ]] \
+        || fail "$secret_path musi mieć uprawnienia ${expected_modes[$index]}"
+    if [[ "${expected_modes[$index]}" == "640" ]]; then
+        [[ "$(stat -c '%g' "$secret_path")" == "$runtime_gid" ]] \
+            || fail "$secret_path musi należeć do grupy o GID $runtime_gid"
+    fi
     (( $(wc -c < "$secret_path") >= minimum_lengths[index] )) \
         || fail "sekret ${secret_names[$index]} jest za krótki"
     (( $(wc -l < "$secret_path") <= 1 )) || fail "sekret ${secret_names[$index]} musi mieścić się w jednej linii"

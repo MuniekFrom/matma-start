@@ -28,7 +28,6 @@ Jeżeli SSH działa na innym porcie, podaj jego prawdziwy numer — błędny num
 ```bash
 sudo -u matmastart cp /srv/matma-start/server.env.example /srv/matma-start/server.env
 sudo -u matmastart nano /srv/matma-start/server.env
-sudo chown -R matmastart:matmastart /srv/matma-start
 sudo chmod 600 /srv/matma-start/server.env /srv/matma-start/release.env
 sudo -iu matmastart
 cd /srv/matma-start
@@ -46,6 +45,8 @@ Skrypt `init-secrets.sh` poprosi w ukrytym polu tylko o hasło aplikacji Gmail i
 - `/srv/matma-start/secrets/monitoring_token` — minimum 32 losowe znaki.
 
 Wartości nie są wyświetlane, przekazywane jako argumenty poleceń ani zapisywane w historii powłoki. Skrypt nie nadpisze istniejących plików, aby przypadkowo nie odciąć aplikacji od już utworzonej bazy. `validate-config.sh` kontroluje kompletność, długości, uprawnienia oraz brak sekretów w `server.env`, nie ujawniając ich treści.
+
+Backend działa bez uprawnień administratora jako `10001:10001`. Bootstrap tworzy na VPS grupę o GID `10001`, a użytkownik `matmastart` zostaje do niej dodany. `db_password`, `mail_password` i `monitoring_token` mają prawa `640` i są czytelne wyłącznie dla właściciela oraz tej grupy. `db_root_password` pozostaje z prawami `600`. Po ponownym uruchomieniu bootstrapu należy zakończyć bieżącą sesję i zalogować się ponownie, aby członkostwo w grupie zaczęło działać.
 
 Workflow GitHub Actions uruchamia dodatkowo `check-tracked-secrets.sh`. Budowa zostanie przerwana, jeśli Git zacznie śledzić prywatny plik `.env`, przypisanie któregoś z wymaganych sekretów albo klucz prywatny.
 
