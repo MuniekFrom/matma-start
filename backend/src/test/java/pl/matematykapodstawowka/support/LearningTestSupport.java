@@ -31,6 +31,7 @@ public final class LearningTestSupport {
                 .filter(ExerciseEntity::isPublished)
                 .filter(exercise -> difficultyMode.equals("ADAPTIVE")
                         || exercise.getDifficulty().equals(difficultyMode))
+                .limit(10)
                 .toList();
         for (ExerciseEntity exercise : exercises) {
             submitCorrectAnswer(mockMvc, session, exercise);

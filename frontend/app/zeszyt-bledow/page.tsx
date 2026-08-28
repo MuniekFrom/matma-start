@@ -167,8 +167,8 @@ export default function MistakeNotebookPage() {
 
           <div className={`edu-mistake-list ${fetching ? "is-loading" : ""}`}>
             {visibleEntries.map((entry, index) => {
-              const similarHref = entry.similarLessonId && entry.similarExerciseNumber
-                ? `/cwiczenia/${entry.similarLessonId}?poziom=adaptive&nr=${entry.similarExerciseNumber}&zeszyt=${entry.id}`
+              const similarHref = entry.similarLessonId && entry.similarExerciseId
+                ? `/cwiczenia/${entry.similarLessonId}?poziom=adaptive&nr=1&zadanie=${encodeURIComponent(entry.similarExerciseId)}&zeszyt=${entry.id}`
                 : entry.lessonId ? `/cwiczenia/${entry.lessonId}?poziom=adaptive&zeszyt=${entry.id}` : null;
               return (
                 <article className={`edu-mistake-card ${entry.resolved ? "is-resolved" : ""}`} key={entry.id}>

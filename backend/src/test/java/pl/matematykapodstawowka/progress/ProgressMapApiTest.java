@@ -14,7 +14,10 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 import pl.matematykapodstawowka.curriculum.persistence.ExerciseRepository;
+import pl.matematykapodstawowka.curriculum.persistence.ExerciseType;
 import pl.matematykapodstawowka.support.LearningTestSupport;
+
+import java.util.List;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -85,6 +88,13 @@ class ProgressMapApiTest {
         int exerciseCount = LearningTestSupport.solveLessonCorrectly(
                 mockMvc, session, exerciseRepository, "l4-fractions-basics", "ADAPTIVE"
         );
+        List<String> exerciseIds = exerciseRepository
+                .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc("l4-fractions-basics", ExerciseType.PRACTICE)
+                .stream()
+                .filter(exercise -> exercise.isPublished())
+                .limit(10)
+                .map(exercise -> "\"" + exercise.getId() + "\"")
+                .toList();
         mockMvc.perform(post("/api/progress/lessons/l4-fractions-basics/complete")
                         .session(session)
                         .with(csrf())
@@ -96,9 +106,15 @@ class ProgressMapApiTest {
                                   "correctAnswers": %d,
                                   "firstTryAnswers": %d,
                                   "assistedAnswers": 0,
-                                  "reviewAnswers": 0
+                                  "reviewAnswers": 0,
+                                  "exerciseIds": [%s]
                                 }
-                                """.formatted(exerciseCount, exerciseCount, exerciseCount)))
+                                """.formatted(
+                                        exerciseCount,
+                                        exerciseCount,
+                                        exerciseCount,
+                                        String.join(",", exerciseIds)
+                                )))
                 .andExpect(status().isOk());
 
         mockMvc.perform(get("/api/progress/map")

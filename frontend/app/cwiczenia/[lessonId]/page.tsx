@@ -59,9 +59,10 @@ export default function PracticePage() {
   const router = useRouter();
   const { user } = useAuth();
   const initialMode = parseMode(searchParams.get("poziom"));
+  const sessionKey = searchParams.get("sesja") ?? "preview";
+  const requestedExerciseId = searchParams.get("zadanie") ?? "";
   const notebookEntryId = Number(searchParams.get("zeszyt") ?? "0");
   const fromDailyPlan = searchParams.get("plan") === "dzienny";
-  const dailyPlanSuffix = fromDailyPlan ? "&plan=dzienny" : "";
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [topic, setTopic] = useState<Topic | null>(null);
@@ -87,19 +88,7 @@ export default function PracticePage() {
   const [sessionReward, setSessionReward] = useState<LearningReward | null>(null);
 
   const requestedNumber = Number(searchParams.get("nr") ?? "1");
-  const exercises = useMemo(() => {
-    const modeExercises = mode === "ADAPTIVE"
-      ? allExercises
-      : allExercises.filter((item) => item.difficulty === mode);
-
-    if (!fromDailyPlan) return modeExercises;
-
-    const selectedIndex = Math.min(
-      Math.max(requestedNumber - 1, 0),
-      Math.max(modeExercises.length - 1, 0),
-    );
-    return modeExercises[selectedIndex] ? [modeExercises[selectedIndex]] : [];
-  }, [allExercises, fromDailyPlan, mode, requestedNumber]);
+  const exercises = allExercises;
   const currentIndex = Math.min(Math.max(requestedNumber - 1, 0), Math.max(exercises.length - 1, 0));
   const exercise = exercises[currentIndex];
   const answer = exercise ? answerDrafts[exercise.id] ?? "" : "";
@@ -140,11 +129,14 @@ export default function PracticePage() {
     : Boolean(answer.trim());
 
   useEffect(() => {
+    const query = new URLSearchParams({ mode: initialMode, session: sessionKey });
+    if (requestedExerciseId) query.set("exerciseId", requestedExerciseId);
     Promise.all([
       api<Lesson>(`/api/lessons/${params.lessonId}`),
-      api<Exercise[]>(`/api/lessons/${params.lessonId}/exercises`),
+      api<Exercise[]>(`/api/lessons/${params.lessonId}/exercises?${query.toString()}`),
     ])
       .then(async ([lessonData, exerciseData]) => {
+        setMode(initialMode);
         setLesson(lessonData);
         setAllExercises(exerciseData);
         const [topicData, lessonsData] = await Promise.all([
@@ -155,7 +147,7 @@ export default function PracticePage() {
         setTopicLessons(lessonsData);
       })
       .catch((reason) => setError(reason instanceof Error ? reason.message : "Nie udało się pobrać ćwiczeń."));
-  }, [params.lessonId]);
+  }, [params.lessonId, initialMode, sessionKey, requestedExerciseId]);
 
   useEffect(() => {
     if (!user || !started || finished || !exercise || exercises.length === 0 || fromDailyPlan) return;
@@ -198,13 +190,32 @@ export default function PracticePage() {
     resetSession();
     setMode(selectedMode);
     setStarted(true);
-    router.replace(`/cwiczenia/${params.lessonId}?poziom=${selectedMode.toLowerCase()}&nr=${fromDailyPlan ? requestedNumber : 1}${dailyPlanSuffix}`);
+    const nextSessionKey = crypto.randomUUID();
+    const query = new URLSearchParams({
+      poziom: selectedMode.toLowerCase(),
+      nr: "1",
+      sesja: nextSessionKey,
+    });
+    if (fromDailyPlan) query.set("plan", "dzienny");
+    if (requestedExerciseId) query.set("zadanie", requestedExerciseId);
+    router.replace(`/cwiczenia/${params.lessonId}?${query.toString()}`);
+  };
+
+  const sessionUrl = (index: number) => {
+    const query = new URLSearchParams({
+      poziom: mode.toLowerCase(),
+      nr: String(index + 1),
+      sesja: sessionKey,
+    });
+    if (fromDailyPlan) query.set("plan", "dzienny");
+    if (requestedExerciseId) query.set("zadanie", requestedExerciseId);
+    return `/cwiczenia/${params.lessonId}?${query.toString()}`;
   };
 
   const goTo = (index: number) => {
     if (index < 0 || index >= exercises.length || index > furthestIndex) return;
     setFinished(false);
-    router.push(`/cwiczenia/${params.lessonId}?poziom=${mode.toLowerCase()}&nr=${index + 1}${dailyPlanSuffix}`);
+    router.push(sessionUrl(index));
   };
 
   const goForward = async () => {
@@ -212,7 +223,7 @@ export default function PracticePage() {
     if (currentIndex < exercises.length - 1) {
       const nextIndex = currentIndex + 1;
       setFurthestIndex((current) => Math.max(current, nextIndex));
-      router.push(`/cwiczenia/${params.lessonId}?poziom=${mode.toLowerCase()}&nr=${nextIndex + 1}${dailyPlanSuffix}`);
+      router.push(sessionUrl(nextIndex));
       return;
     }
     if (user && !fromDailyPlan) {
@@ -228,6 +239,7 @@ export default function PracticePage() {
             firstTryAnswers: firstTryCount,
             assistedAnswers: learnedWithHelpCount,
             reviewAnswers: reviewCount,
+            exerciseIds: exercises.map((item) => item.id),
           }),
         });
         setSessionReward(completion.reward ?? null);
@@ -367,9 +379,7 @@ export default function PracticePage() {
               </div>
               <div className="edu-mode-grid">
                 {(Object.keys(MODE_COPY) as PracticeMode[]).map((item) => {
-                  const count = item === "ADAPTIVE"
-                    ? allExercises.length
-                    : allExercises.filter((exerciseItem) => exerciseItem.difficulty === item).length;
+                  const count = lesson.exerciseCount;
                   const copy = MODE_COPY[item];
                   return (
                     <button key={item} type="button" className={`edu-mode-card ${item === "ADAPTIVE" ? "recommended" : ""}`} onClick={() => startSession(item)} disabled={count === 0}>

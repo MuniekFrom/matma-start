@@ -1,5 +1,7 @@
 package pl.matematykapodstawowka.curriculum;
 
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +43,9 @@ class CurriculumApiTest {
 
     @Autowired
     private ExerciseRepository exerciseRepository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     private MockMvc mockMvc;
 
@@ -433,11 +438,66 @@ class CurriculumApiTest {
     }
 
     @Test
+    void shouldReturnStableButDifferentAndStructurallyDiverseSessions() throws Exception {
+        String endpoint = "/api/lessons/l4-fractions-basics/exercises";
+        JsonNode first = objectMapper.readTree(mockMvc.perform(get(endpoint)
+                        .param("mode", "ADAPTIVE")
+                        .param("session", "session-a"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString());
+        JsonNode repeated = objectMapper.readTree(mockMvc.perform(get(endpoint)
+                        .param("mode", "ADAPTIVE")
+                        .param("session", "session-a"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString());
+        JsonNode different = objectMapper.readTree(mockMvc.perform(get(endpoint)
+                        .param("mode", "ADAPTIVE")
+                        .param("session", "session-b"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString());
+
+        assertEquals(10, first.size());
+        assertEquals(first, repeated, "Odświeżenie nie może zmieniać trwającej sesji");
+        assertFalse(first.equals(different), "Nowa sesja powinna otrzymać inny zestaw lub inną kolejność");
+
+        List<ExerciseEntity> selected = new java.util.ArrayList<>();
+        first.forEach(node -> exerciseRepository.findById(node.get("id").asText()).ifPresent(selected::add));
+        List<String> families = selected.stream().map(ExerciseSessionSelector::structureFamily).toList();
+        assertTrue(families.stream().distinct().count() >= 3, "Sesja powinna mieszać różne konstrukcje zadań");
+        for (int index = 1; index < families.size(); index++) {
+            assertFalse(families.get(index).equals(families.get(index - 1)),
+                    "Dwa bezpośrednio kolejne zadania nie powinny mieć tej samej konstrukcji");
+        }
+    }
+
+    @Test
+    void shouldRespectSelectedDifficultyAndOpenExactDailyExercise() throws Exception {
+        mockMvc.perform(get("/api/lessons/l4-fractions-basics/exercises")
+                        .param("mode", "HARD")
+                        .param("session", "hard-session"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(10))
+                .andExpect(jsonPath("$[*].difficulty", org.hamcrest.Matchers.everyItem(org.hamcrest.Matchers.is("HARD"))));
+
+        String exerciseId = exerciseRepository
+                .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc("l4-fractions-basics", ExerciseType.PRACTICE)
+                .stream().findFirst().orElseThrow().getId();
+        mockMvc.perform(get("/api/lessons/l4-fractions-basics/exercises")
+                        .param("mode", "ADAPTIVE")
+                        .param("exerciseId", exerciseId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(exerciseId));
+    }
+
+    @Test
     @Transactional
-    void shouldProvideTenUniqueCompletePracticeExercisesForEveryLesson() {
-        lessonRepository.findAll().stream()
+    void shouldProvideLargeUniqueCompletePracticeBankForEveryLesson() {
+        List<pl.matematykapodstawowka.curriculum.persistence.LessonEntity> lessons = lessonRepository.findAll().stream()
                 .filter(lesson -> !lesson.isAdminManaged())
-                .forEach(lesson -> {
+                .toList();
+        long totalExercises = 0;
+        for (var lesson : lessons) {
                     List<ExerciseEntity> exercises = exerciseRepository
                             .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(
                                     lesson.getId(), ExerciseType.PRACTICE
@@ -463,7 +523,10 @@ class CurriculumApiTest {
                                     && exercise.qualityIssues().isEmpty()),
                             () -> "Niekompletne albo nieopublikowane ćwiczenie w lekcji: " + lesson.getId()
                     );
-                });
+                    totalExercises += exercises.size();
+        }
+        assertTrue(totalExercises >= (long) lessons.size() * 30,
+                "Bank powinien mieć średnio co najmniej 30 ćwiczeń na lekcję, ma: " + totalExercises);
     }
 
     @Test

@@ -111,7 +111,7 @@ export default function TodayPage() {
             {nextTask ? (
               <div className="edu-today-next">
                 <div><small>Następny krok</small><strong>{nextTask.lessonTitle}</strong><p>{nextTask.reason}</p></div>
-                <Link href={`/cwiczenia/${nextTask.lessonId}?poziom=adaptive&nr=${nextTask.exerciseNumber}&plan=dzienny`}>Kontynuuj plan →</Link>
+                <Link href={`/cwiczenia/${nextTask.lessonId}?poziom=adaptive&nr=1&plan=dzienny&zadanie=${encodeURIComponent(nextTask.exerciseId)}`}>Kontynuuj plan →</Link>
               </div>
             ) : (
               <div className="edu-today-complete">
@@ -164,7 +164,7 @@ export default function TodayPage() {
                   </div>
                   <div className="edu-today-task-action">
                     {task.completed && <small>{task.correctToday ? "Poprawnie wykonane" : "Próba zapisana"}</small>}
-                    <Link href={`/cwiczenia/${task.lessonId}?poziom=adaptive&nr=${task.exerciseNumber}&plan=dzienny`}>
+                    <Link href={`/cwiczenia/${task.lessonId}?poziom=adaptive&nr=1&plan=dzienny&zadanie=${encodeURIComponent(task.exerciseId)}`}>
                       {task.completed ? "Powtórz" : "Rozwiąż zadanie"} <span>→</span>
                     </Link>
                   </div>

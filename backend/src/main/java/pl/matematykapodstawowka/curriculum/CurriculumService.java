@@ -44,6 +44,7 @@ public class CurriculumService {
     private final LessonRepository lessonRepository;
     private final LessonEnrichmentRepository lessonEnrichmentRepository;
     private final ExerciseRepository exerciseRepository;
+    private final ExerciseSessionSelector exerciseSessionSelector;
     private final RichLessonContentFactory richLessonContentFactory;
     private final List<TopicContent> seedTopics;
 
@@ -53,6 +54,7 @@ public class CurriculumService {
             LessonRepository lessonRepository,
             LessonEnrichmentRepository lessonEnrichmentRepository,
             ExerciseRepository exerciseRepository,
+            ExerciseSessionSelector exerciseSessionSelector,
             RichLessonContentFactory richLessonContentFactory
     ) {
         this.gradeRepository = gradeRepository;
@@ -60,6 +62,7 @@ public class CurriculumService {
         this.lessonRepository = lessonRepository;
         this.lessonEnrichmentRepository = lessonEnrichmentRepository;
         this.exerciseRepository = exerciseRepository;
+        this.exerciseSessionSelector = exerciseSessionSelector;
         this.richLessonContentFactory = richLessonContentFactory;
         this.seedTopics = createExpandedTopics();
     }
@@ -105,14 +108,29 @@ public class CurriculumService {
                 .toList();
     }
 
-    public List<ExerciseResponse> getExercisesForLesson(String lessonId) {
+    public List<ExerciseResponse> getExercisesForLesson(
+            String lessonId,
+            String mode,
+            String sessionKey,
+            String requestedExerciseId,
+            String principal
+    ) {
         if (!lessonRepository.existsById(lessonId)) {
             throw new ResourceNotFoundException("Nie znaleziono lekcji: " + lessonId);
         }
-        return exerciseRepository.findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(lessonId, ExerciseType.PRACTICE).stream()
+        List<ExerciseEntity> published = exerciseRepository
+                .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(lessonId, ExerciseType.PRACTICE).stream()
                 .filter(ExerciseEntity::isPublished)
+                .toList();
+        return exerciseSessionSelector.select(
+                        lessonId, published, mode, sessionKey, requestedExerciseId, principal
+                ).stream()
                 .map(this::toExerciseResponse)
                 .toList();
+    }
+
+    public List<ExerciseResponse> getExercisesForLesson(String lessonId) {
+        return getExercisesForLesson(lessonId, "ADAPTIVE", "preview", null, null);
     }
 
     public AnswerCheckResponse checkAnswer(String exerciseId, String answer) {
@@ -198,7 +216,7 @@ public class CurriculumService {
                         enrichment.getQuickCheckQuestion(),
                         enrichment.getQuickCheckAnswer()
                 ),
-                practiceExercises.size()
+                Math.min(ExerciseSessionSelector.SESSION_SIZE, practiceExercises.size())
         );
     }
 

@@ -720,22 +720,39 @@ public class ProgressService {
             LessonEntity lesson,
             LessonCompletionRequest request
     ) {
-        List<ExerciseEntity> eligible = exerciseRepository
+        List<ExerciseEntity> allEligible = exerciseRepository
                 .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(lesson.getId(), ExerciseType.PRACTICE)
                 .stream()
                 .filter(ExerciseEntity::isPublished)
                 .filter(exercise -> request.difficultyMode().equals("ADAPTIVE")
                         || exercise.getDifficulty().equals(request.difficultyMode()))
                 .toList();
-        if (eligible.isEmpty() || request.totalExercises() != eligible.size()) {
-            throw new IllegalArgumentException("Liczba ćwiczeń nie zgadza się z wybranym trybem lekcji.");
-        }
-
+        List<ExerciseEntity> eligible = allEligible;
         Map<String, ExerciseAttemptEntity> latest = latestAttempts(
                 exerciseAttemptRepository.findLatestCandidatesForLesson(
                         user.getId(), lesson.getId(), ExerciseType.PRACTICE
                 )
         );
+        if (request.exerciseIds() != null && !request.exerciseIds().isEmpty()) {
+            Map<String, ExerciseEntity> byId = allEligible.stream()
+                    .collect(java.util.stream.Collectors.toMap(ExerciseEntity::getId, exercise -> exercise));
+            eligible = request.exerciseIds().stream()
+                    .map(byId::get)
+                    .toList();
+            if (eligible.stream().anyMatch(java.util.Objects::isNull)) {
+                throw new IllegalArgumentException("Sesja zawiera ćwiczenie spoza wybranej lekcji lub poziomu.");
+            }
+        } else {
+            // Zgodność ze starszymi klientami: sesję rozpoznajemy po zadaniach,
+            // na które użytkownik faktycznie odpowiedział. Nowy frontend zawsze wysyła exerciseIds.
+            eligible = allEligible.stream()
+                    .filter(exercise -> latest.containsKey(exercise.getId()))
+                    .toList();
+        }
+        if (eligible.isEmpty() || request.totalExercises() != eligible.size()) {
+            throw new IllegalArgumentException("Liczba ćwiczeń nie zgadza się z wybranym trybem lekcji.");
+        }
+
         if (eligible.stream().anyMatch(exercise -> !latest.containsKey(exercise.getId()))) {
             throw new IllegalArgumentException("Najpierw przejdź przez wszystkie ćwiczenia tej sesji.");
         }

@@ -117,49 +117,106 @@ class PracticeExerciseFactory {
         int limit = grade == 1 ? 20 : grade == 2 ? 100 : grade == 3 ? 1000 : 100_000;
         int a = value(seed, 3, Math.max(8, limit / 2));
         int b = value(seed / 5 + variant * 19, 2, Math.max(5, limit / 3));
-        if (variant % 2 == 0) {
-            return exercise("Oblicz sumę.", a + " + " + b + " = ?", difficulty,
+        int larger = Math.max(a, b) + b;
+        return switch (variant % 6) {
+            case 0 -> exercise("Oblicz sumę.", a + " + " + b + " = ?", difficulty,
                     "Dodaj najpierw pełne dziesiątki, a potem jedności.", answers(String.valueOf(a + b)),
                     a + " + " + b + " = " + (a + b) + ". Wynik można sprawdzić odejmowaniem.");
-        }
-        int larger = Math.max(a, b) + b;
-        return exercise("Oblicz różnicę.", larger + " − " + b + " = ?", difficulty,
-                "Odejmuj kolejno większe części liczby.", answers(String.valueOf(larger - b)),
-                larger + " − " + b + " = " + (larger - b) + ". Sprawdzenie: " + (larger - b) + " + " + b + " = " + larger + ".");
+            case 1 -> exercise("Oblicz różnicę.", larger + " − " + b + " = ?", difficulty,
+                    "Odejmuj kolejno większe części liczby.", answers(String.valueOf(larger - b)),
+                    larger + " − " + b + " = " + (larger - b) + ". Sprawdzenie: " + (larger - b) + " + " + b + " = " + larger + ".");
+            case 2 -> exercise("Znajdź brakujący składnik.", a + " + ? = " + (a + b), difficulty,
+                    "Od sumy odejmij znany składnik.", answers(String.valueOf(b)),
+                    (a + b) + " − " + a + " = " + b + ", więc brakującą liczbą jest " + b + ".");
+            case 3 -> exercise("Rozwiąż zadanie z odejmowaniem.",
+                    "W bibliotece było " + larger + " książek. Wypożyczono " + b + ". Ile książek zostało?", difficulty,
+                    "Od liczby wszystkich książek odejmij wypożyczone.", answers(String.valueOf(larger - b)),
+                    larger + " − " + b + " = " + (larger - b) + ". Zostało " + (larger - b) + " książek.");
+            case 4 -> exercise("Oblicz, o ile więcej.",
+                    "Kasia zebrała " + (a + b) + " punktów, a Bartek " + a + ". O ile więcej punktów ma Kasia?", difficulty,
+                    "Aby znaleźć różnicę, odejmij mniejszy wynik od większego.", answers(String.valueOf(b)),
+                    (a + b) + " − " + a + " = " + b + ". Kasia ma o " + b + " punktów więcej.");
+            default -> {
+                int removed = value(seed / 13 + variant, 1, Math.max(1, Math.min(10, a + b - 1)));
+                yield exercise("Wykonaj działania w odpowiedniej kolejności.",
+                        "Do pudełka włożono " + a + " czerwonych i " + b + " niebieskich klocków, a potem wyjęto " + removed + ". Ile zostało?", difficulty,
+                        "Najpierw dodaj klocki, a potem odejmij wyjęte.", answers(String.valueOf(a + b - removed)),
+                        a + " + " + b + " − " + removed + " = " + (a + b - removed) + ".");
+            }
+        };
     }
 
     private GeneratedExercise multiplicationDivision(int seed, int variant, String difficulty, int grade) {
         int maxFactor = grade <= 2 ? 10 : grade == 3 ? 12 : 30;
         int a = value(seed, 2, maxFactor);
         int b = value(seed / 11 + variant * 13, 2, maxFactor);
-        if (variant % 2 == 0) {
-            return exercise("Oblicz iloczyn.", a + " · " + b + " = ?", difficulty,
+        return switch (variant % 6) {
+            case 0 -> exercise("Oblicz iloczyn.", a + " · " + b + " = ?", difficulty,
                     "Możesz potraktować mnożenie jako dodawanie równych grup.", answers(String.valueOf(a * b)),
                     a + " grup po " + b + " daje " + (a * b) + ".");
-        }
-        return exercise("Wykonaj dzielenie.", (a * b) + " : " + a + " = ?", difficulty,
-                "Znajdź liczbę, którą trzeba pomnożyć przez dzielnik.", answers(String.valueOf(b)),
-                "Ponieważ " + a + " · " + b + " = " + (a * b) + ", więc " + (a * b) + " : " + a + " = " + b + ".");
+            case 1 -> exercise("Wykonaj dzielenie.", (a * b) + " : " + a + " = ?", difficulty,
+                    "Znajdź liczbę, którą trzeba pomnożyć przez dzielnik.", answers(String.valueOf(b)),
+                    "Ponieważ " + a + " · " + b + " = " + (a * b) + ", więc " + (a * b) + " : " + a + " = " + b + ".");
+            case 2 -> exercise("Policz elementy w równych rzędach.",
+                    "Na tablicy ułożono " + a + " rzędów po " + b + " magnesów. Ile jest wszystkich magnesów?", difficulty,
+                    "Liczbę rzędów pomnóż przez liczbę elementów w rzędzie.", answers(String.valueOf(a * b)),
+                    a + " · " + b + " = " + (a * b) + ". Na tablicy jest " + (a * b) + " magnesów.");
+            case 3 -> exercise("Rozdziel po równo.",
+                    (a * b) + " kredek rozdzielono równo między " + a + " osób. Ile kredek dostała każda osoba?", difficulty,
+                    "Podziel wszystkie kredki przez liczbę osób.", answers(String.valueOf(b)),
+                    (a * b) + " : " + a + " = " + b + ". Każda osoba dostała " + b + " kredek.");
+            case 4 -> exercise("Znajdź brakujący czynnik.", a + " · ? = " + (a * b), difficulty,
+                    "Podziel iloczyn przez znany czynnik.", answers(String.valueOf(b)),
+                    (a * b) + " : " + a + " = " + b + ", więc brakujący czynnik to " + b + ".");
+            default -> {
+                int used = Math.min(b, Math.max(1, b / 2));
+                yield exercise("Rozwiąż zadanie w dwóch krokach.",
+                        "Przygotowano " + a + " pudełek po " + b + " ciastek. Z każdego pudełka zjedzono po " + used + ". Ile ciastek zostało?", difficulty,
+                        "Oblicz, ile zostało w jednym pudełku, a potem pomnóż przez liczbę pudełek.", answers(String.valueOf(a * (b - used))),
+                        b + " − " + used + " = " + (b - used) + ", a następnie " + a + " · " + (b - used) + " = " + (a * (b - used)) + ".");
+            }
+        };
     }
 
     private GeneratedExercise wordProblem(int seed, int variant, String difficulty, int grade) {
         int max = grade == 1 ? 12 : grade == 2 ? 40 : grade == 3 ? 120 : 500;
         int a = value(seed, 4, max);
         int b = value(seed / 9 + variant * 23, 2, Math.max(3, max / 2));
-        if (variant % 3 == 0) {
+        if (variant % 6 == 0) {
             return exercise("Rozwiąż zadanie tekstowe.", "W pudełku było " + a + " klocków. Dołożono " + b + ". Ile klocków jest teraz?", difficulty,
                     "Słowo „dołożono” wskazuje na dodawanie.", answers(String.valueOf(a + b)),
                     "Zapisujemy działanie " + a + " + " + b + " = " + (a + b) + ". Odpowiedź: jest " + (a + b) + " klocków.");
         }
-        if (variant % 3 == 1) {
+        if (variant % 6 == 1) {
             int total = a + b;
             return exercise("Rozwiąż zadanie tekstowe.", "Na półce było " + total + " książek. Wypożyczono " + b + ". Ile zostało?", difficulty,
                     "Słowo „zostało” zwykle oznacza odejmowanie.", answers(String.valueOf(a)),
                     total + " − " + b + " = " + a + ". Na półce zostało " + a + " książek.");
         }
-        return exercise("Rozwiąż zadanie na dwa kroki.", "Ola miała " + a + " naklejek, dostała " + b + ", a potem oddała 2. Ile ma teraz?", difficulty,
-                "Najpierw dodaj otrzymane naklejki, potem odejmij oddane.", answers(String.valueOf(a + b - 2)),
-                a + " + " + b + " − 2 = " + (a + b - 2) + ".");
+        if (variant % 6 == 2) {
+            return exercise("Rozwiąż zadanie na dwa kroki.", "Ola miała " + a + " naklejek, dostała " + b + ", a potem oddała 2. Ile ma teraz?", difficulty,
+                    "Najpierw dodaj otrzymane naklejki, potem odejmij oddane.", answers(String.valueOf(a + b - 2)),
+                    a + " + " + b + " − 2 = " + (a + b - 2) + ".");
+        }
+        if (variant % 6 == 3) {
+            return exercise("Odnajdź liczbę początkową.",
+                    "Po dołożeniu " + b + " żetonów w woreczku jest " + (a + b) + " żetonów. Ile było na początku?", difficulty,
+                    "Od liczby końcowej odejmij dołożone żetony.", answers(String.valueOf(a)),
+                    (a + b) + " − " + b + " = " + a + ". Na początku było " + a + " żetonów.");
+        }
+        if (variant % 6 == 4) {
+            int groups = Math.max(2, Math.min(10, b));
+            int perGroup = Math.max(2, Math.min(12, a));
+            return exercise("Rozwiąż zadanie o równych grupach.",
+                    "W " + groups + " koszykach jest po " + perGroup + " jabłek. Ile jabłek jest razem?", difficulty,
+                    "Pomnóż liczbę koszyków przez liczbę jabłek w każdym.", answers(String.valueOf(groups * perGroup)),
+                    groups + " · " + perGroup + " = " + (groups * perGroup) + ".");
+        }
+        int firstDay = Math.max(1, a / 2);
+        return exercise("Porównaj dwie wielkości.",
+                "W poniedziałek rozwiązano " + firstDay + " zadań, a we wtorek " + (firstDay + b) + ". O ile więcej zadań rozwiązano we wtorek?", difficulty,
+                "Odejmij mniejszą liczbę od większej.", answers(String.valueOf(b)),
+                (firstDay + b) + " − " + firstDay + " = " + b + ".");
     }
 
     private GeneratedExercise fractions(int seed, String lesson, int variant, String difficulty, int grade) {
@@ -224,6 +281,18 @@ class PracticeExerciseFactory {
         int resultNum = subtract ? left - right : left + right;
         String answer = fraction(resultNum, common);
         String operator = subtract ? " − " : " + ";
+        if (variant % 4 == 2) {
+            return exercise("Oblicz łączną część całości.",
+                    "Pierwszego dnia przeczytano " + n1 + "/" + d1 + " książki, a drugiego " + n2 + "/" + d2 + ". Jaką część książki przeczytano łącznie?", difficulty,
+                    "Dodaj ułamki po sprowadzeniu ich do wspólnego mianownika.", answers(answer),
+                    "Wspólny mianownik to " + common + ". Otrzymujemy " + left + "/" + common + " + " + right + "/" + common + " = " + answer + ".");
+        }
+        if (variant % 4 == 3) {
+            return exercise("Oblicz pozostałą część.",
+                    "Z odcinka długości " + n1 + "/" + d1 + " m odcięto " + n2 + "/" + d2 + " m. Ile metra zostało?", difficulty,
+                    "Sprowadź ułamki do wspólnego mianownika i odejmij.", answers(answer),
+                    "Po rozszerzeniu: " + left + "/" + common + " − " + right + "/" + common + " = " + answer + ".");
+        }
         return exercise(subtract ? "Odejmij ułamki." : "Dodaj ułamki.", n1 + "/" + d1 + operator + n2 + "/" + d2 + " = ?", difficulty,
                 "Najpierw znajdź wspólny mianownik.", answers(answer),
                 "Wspólny mianownik to " + common + ". Po rozszerzeniu otrzymujemy " + left + "/" + common + operator + right + "/" + common + " = " + answer + ".");
@@ -257,6 +326,18 @@ class PracticeExerciseFactory {
         String op = variant % 2 == 0 ? " + " : " − ";
         BigDecimal first = variant % 2 == 0 ? a : a.max(b);
         BigDecimal second = variant % 2 == 0 ? b : a.min(b);
+        if (variant % 4 == 2) {
+            return exercise("Oblicz koszt zakupów.",
+                    "Sok kosztuje " + decimal(first) + " zł, a bułka " + decimal(second) + " zł. Ile kosztują razem?", difficulty,
+                    "Dodaj kwoty, zapisując przecinek pod przecinkiem.", answers(decimal(result), decimal(result) + "zł"),
+                    decimal(first) + " + " + decimal(second) + " = " + decimal(result) + " zł.");
+        }
+        if (variant % 4 == 3) {
+            return exercise("Oblicz różnicę długości.",
+                    "Pierwsza trasa ma " + decimal(first) + " km, a druga " + decimal(second) + " km. O ile kilometrów pierwsza jest dłuższa?", difficulty,
+                    "Odejmij mniejszą długość od większej.", answers(decimal(result), decimal(result) + "km"),
+                    decimal(first) + " − " + decimal(second) + " = " + decimal(result) + " km.");
+        }
         return exercise("Wykonaj działanie na liczbach dziesiętnych.", decimal(first) + op + decimal(second) + " = ?", difficulty,
                 "Zapisz przecinek pod przecinkiem.", answers(decimal(result)),
                 "Po wyrównaniu miejsc po przecinku otrzymujemy " + decimal(result) + ".");
@@ -280,6 +361,18 @@ class PracticeExerciseFactory {
                     "Cena " + base + " zł zmieniła się o " + percent + "%. Jaka jest nowa cena po " + (increase ? "podwyżce" : "obniżce") + "?", difficulty,
                     "Najpierw oblicz wartość zmiany, potem ją dodaj albo odejmij.", answers(String.valueOf(result), result + "zł"),
                     percent + "% z " + base + " zł to " + change + " zł. Nowa cena: " + base + (increase ? " + " : " − ") + change + " = " + result + " zł.");
+        }
+        if (variant % 3 == 1) {
+            return exercise("Oblicz część grupy.",
+                    "W szkole jest " + base + " uczniów. " + percent + "% z nich bierze udział w konkursie. Ilu to uczniów?", difficulty,
+                    "Oblicz wskazany procent liczby wszystkich uczniów.", answers(String.valueOf(part)),
+                    percent + "/100 · " + base + " = " + part + ". W konkursie bierze udział " + part + " uczniów.");
+        }
+        if (variant % 3 == 2) {
+            return exercise("Oblicz wartość rabatu.",
+                    "Cena wynosi " + base + " zł, a rabat " + percent + "%. Ile złotych wynosi sam rabat?", difficulty,
+                    "Policz procent ceny, bez odejmowania go od ceny.", answers(String.valueOf(part), part + "zł"),
+                    percent + "% z " + base + " zł to " + part + " zł.");
         }
         return exercise("Oblicz procent danej liczby.", "Ile wynosi " + percent + "% z " + base + "?", difficulty,
                 "Zamień procent na ułamek o mianowniku 100.", answers(String.valueOf(part)),
@@ -359,7 +452,8 @@ class PracticeExerciseFactory {
         int time = value(seed / 7, 2, 6);
         int distance = speed * time;
         if (lesson.contains("prędko") || lesson.contains("speed")) {
-            return exercise("Oblicz prędkość.", "Pojazd pokonał " + distance + " km w " + time + " h. Jaka była prędkość w km/h?", difficulty,
+            String vehicle = variant % 3 == 0 ? "Pociąg" : variant % 3 == 1 ? "Rowerzysta" : "Samochód";
+            return exercise("Oblicz prędkość.", vehicle + " pokonał " + distance + " km w " + time + " h. Jaka była średnia prędkość w km/h?", difficulty,
                     "Prędkość to droga podzielona przez czas.", answers(String.valueOf(speed), speed + "km/h"),
                     distance + " km : " + time + " h = " + speed + " km/h.");
         }
@@ -368,7 +462,8 @@ class PracticeExerciseFactory {
                     "Czas to droga podzielona przez prędkość.", answers(String.valueOf(time), time + "h"),
                     distance + " : " + speed + " = " + time + " h.");
         }
-        return exercise("Oblicz drogę.", "Jaką drogę pokona pojazd jadący " + speed + " km/h przez " + time + " h?", difficulty,
+        String traveler = variant % 3 == 0 ? "autobus" : variant % 3 == 1 ? "pociąg" : "samochód";
+        return exercise("Oblicz drogę.", "Jaką drogę pokona " + traveler + " jadący " + speed + " km/h przez " + time + " h?", difficulty,
                 "Droga to prędkość pomnożona przez czas.", answers(String.valueOf(distance), distance + "km"),
                 speed + " · " + time + " = " + distance + " km.");
     }
@@ -380,6 +475,11 @@ class PracticeExerciseFactory {
         if (lesson.contains("trójką") || lesson.contains("triangle")) {
             int base = a * 2;
             int result = base * h / 2;
+            if (variant % 3 == 1) {
+                return exercise("Wyznacz wysokość trójkąta.", "Pole trójkąta wynosi " + result + " cm², a podstawa " + base + " cm. Oblicz wysokość.", difficulty,
+                        "Przekształć wzór P = a · h : 2 do h = 2P : a.", answers(String.valueOf(h), h + "cm"),
+                        "h = 2 · " + result + " : " + base + " = " + h + " cm.");
+            }
             return exercise("Oblicz pole trójkąta.", "Podstawa ma " + base + " cm, a wysokość " + h + " cm. Ile wynosi pole?", difficulty,
                     "Pomnóż podstawę przez wysokość i podziel przez 2.", answers(String.valueOf(result), result + "cm²"),
                     "P = " + base + " · " + h + " : 2 = " + result + " cm².");
@@ -398,6 +498,16 @@ class PracticeExerciseFactory {
                     "P = " + a + " · " + h + " = " + result + " cm².");
         }
         int result = a * b;
+        if (variant % 3 == 1) {
+            return exercise("Wyznacz brakujący bok prostokąta.", "Pole prostokąta wynosi " + result + " cm², a jeden bok ma " + a + " cm. Ile ma drugi bok?", difficulty,
+                    "Podziel pole przez długość znanego boku.", answers(String.valueOf(b), b + "cm"),
+                    result + " : " + a + " = " + b + " cm.");
+        }
+        if (variant % 3 == 2) {
+            return exercise("Oblicz powierzchnię w sytuacji praktycznej.", "Prostokątna mata ma " + a + " m długości i " + b + " m szerokości. Jaką powierzchnię zajmuje?", difficulty,
+                    "Pomnóż długość przez szerokość.", answers(String.valueOf(result), result + "m²"),
+                    a + " · " + b + " = " + result + " m².");
+        }
         return exercise("Oblicz pole prostokąta.", "Boki prostokąta mają " + a + " cm i " + b + " cm. Oblicz pole.", difficulty,
                 "Pomnóż długości dwóch sąsiednich boków.", answers(String.valueOf(result), result + "cm²"),
                 "P = " + a + " · " + b + " = " + result + " cm².");
@@ -492,6 +602,17 @@ class PracticeExerciseFactory {
                     "Po policzeniu wskazanych elementów bryły otrzymujemy " + answer[index] + ".");
         }
         int volume = a * b * h;
+        if (variant % 3 == 1) {
+            int baseArea = a * b;
+            return exercise("Wyznacz wysokość prostopadłościanu.", "Objętość wynosi " + volume + " cm³, a pole podstawy " + baseArea + " cm². Oblicz wysokość.", difficulty,
+                    "Podziel objętość przez pole podstawy.", answers(String.valueOf(h), h + "cm"),
+                    volume + " : " + baseArea + " = " + h + " cm.");
+        }
+        if (variant % 3 == 2) {
+            return exercise("Oblicz pojemność pudełka.", "Pudełko ma wymiary " + a + " cm × " + b + " cm × " + h + " cm. Ile cm³ mieści?", difficulty,
+                    "Pomnóż trzy wymiary pudełka.", answers(String.valueOf(volume), volume + "cm³"),
+                    a + " · " + b + " · " + h + " = " + volume + " cm³.");
+        }
         return exercise("Oblicz objętość prostopadłościanu.", "Wymiary wynoszą " + a + " cm, " + b + " cm i " + h + " cm. Oblicz objętość.", difficulty,
                 "Pomnóż długość, szerokość i wysokość.", answers(String.valueOf(volume), volume + "cm³"),
                 "V = " + a + " · " + b + " · " + h + " = " + volume + " cm³.");
@@ -525,17 +646,32 @@ class PracticeExerciseFactory {
         }
         if (lesson.contains("masa") || lesson.contains("kilogram")) {
             int kilograms = value(seed, 2, 25);
+            if (variant % 2 == 1) {
+                return exercise("Zamień jednostki masy.", (kilograms * 1000) + " g to ile kilogramów?", difficulty,
+                        "1000 g = 1 kg, więc podziel przez 1000.", answers(String.valueOf(kilograms), kilograms + "kg"),
+                        (kilograms * 1000) + " : 1000 = " + kilograms + " kg.");
+            }
             return exercise("Zamień jednostki masy.", kilograms + " kg to ile gramów?", difficulty,
                     "1 kg = 1000 g.", answers(String.valueOf(kilograms * 1000), kilograms * 1000 + "g"),
                     kilograms + " · 1000 = " + (kilograms * 1000) + " g.");
         }
         if (lesson.contains("litr") || lesson.contains("pojem")) {
             int liters = value(seed, 2, 20);
+            if (variant % 2 == 1) {
+                return exercise("Zamień jednostki pojemności.", (liters * 1000) + " ml to ile litrów?", difficulty,
+                        "1000 ml = 1 l, więc podziel przez 1000.", answers(String.valueOf(liters), liters + "l"),
+                        (liters * 1000) + " : 1000 = " + liters + " l.");
+            }
             return exercise("Zamień jednostki pojemności.", liters + " l to ile mililitrów?", difficulty,
                     "1 l = 1000 ml.", answers(String.valueOf(liters * 1000), liters * 1000 + "ml"),
                     liters + " · 1000 = " + (liters * 1000) + " ml.");
         }
         int meters = value(seed, 2, 90);
+        if (variant % 2 == 1) {
+            return exercise("Zamień jednostki długości.", (meters * 100) + " cm to ile metrów?", difficulty,
+                    "100 cm = 1 m, więc podziel przez 100.", answers(String.valueOf(meters), meters + "m"),
+                    (meters * 100) + " : 100 = " + meters + " m.");
+        }
         return exercise("Zamień jednostki długości.", meters + " m to ile centymetrów?", difficulty,
                 "1 m = 100 cm.", answers(String.valueOf(meters * 100), meters * 100 + "cm"),
                 meters + " · 100 = " + (meters * 100) + " cm.");

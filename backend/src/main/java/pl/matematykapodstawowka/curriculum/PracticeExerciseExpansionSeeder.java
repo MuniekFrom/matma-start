@@ -31,7 +31,7 @@ import java.util.stream.Collectors;
 @Order(2)
 public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
 
-    static final int TARGET_EXERCISES_PER_LESSON = 10;
+    static final int TARGET_EXERCISES_PER_LESSON = 40;
     private static final Logger LOGGER = LoggerFactory.getLogger(PracticeExerciseExpansionSeeder.class);
 
     private final PracticeExerciseFactory exerciseFactory;
@@ -85,7 +85,7 @@ public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
             int attempt = 0;
 
             while (existing.size() + generatedExercisesForLesson(generatedExercises, lesson.getId())
-                    < TARGET_EXERCISES_PER_LESSON && attempt < 200) {
+                    < TARGET_EXERCISES_PER_LESSON && attempt < 2_000) {
                 PracticeExerciseFactory.GeneratedExercise generated = exerciseFactory.create(topic, lesson, attempt);
                 String normalizedQuestion = normalize(generated.question());
                 String exerciseId = "practice-auto-" + lesson.getId() + "-" + String.format(Locale.ROOT, "%03d", attempt + 1);

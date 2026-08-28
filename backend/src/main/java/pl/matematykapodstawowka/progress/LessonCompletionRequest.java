@@ -5,6 +5,10 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+import java.util.HashSet;
+import java.util.List;
 
 public record LessonCompletionRequest(
         @NotBlank(message = "Podaj tryb ćwiczeń")
@@ -25,12 +29,18 @@ public record LessonCompletionRequest(
         int assistedAnswers,
 
         @Min(value = 0, message = "Wynik nie może być ujemny")
-        int reviewAnswers
+        int reviewAnswers,
+
+        @Size(max = 10, message = "Sesja zawiera zbyt wiele identyfikatorów ćwiczeń")
+        List<@NotBlank(message = "Identyfikator ćwiczenia nie może być pusty") String> exerciseIds
 ) {
     @AssertTrue(message = "Podsumowanie sesji jest niespójne")
     public boolean isSummaryValid() {
         return correctAnswers <= totalExercises
                 && firstTryAnswers + assistedAnswers == correctAnswers
-                && correctAnswers + reviewAnswers <= totalExercises;
+                && correctAnswers + reviewAnswers <= totalExercises
+                && (exerciseIds == null || exerciseIds.isEmpty()
+                    || (exerciseIds.size() == totalExercises
+                        && new HashSet<>(exerciseIds).size() == exerciseIds.size()));
     }
 }
