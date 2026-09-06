@@ -90,7 +90,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/actuator/prometheus").permitAll()
                         .requestMatchers("/api/auth/csrf", "/api/auth/register", "/api/auth/login", "/api/auth/password/**", "/api/auth/verification/**", "/api/auth/verify-email", "/api/auth/guardian-consent", "/api/auth/admin-code").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/profile/**", "/api/progress/**", "/api/diagnostics/**", "/api/mistake-notebook/**", "/api/achievements", "/api/achievements/**", "/api/points", "/api/points/**").authenticated()
+                        .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/profile/**", "/api/progress/**", "/api/diagnostics/**", "/api/mistake-notebook/**", "/api/achievements", "/api/achievements/**", "/api/points", "/api/points/**", "/api/math-help/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/exercises/*/check").permitAll()
                         .requestMatchers("/api/**").denyAll()

@@ -674,6 +674,46 @@ body {
   .edu-practice-summary { padding: 42px 20px; }
 }
 
+/* Admin math-help reports */
+.edu-admin-feedback { display: grid; gap: 18px; }
+.edu-admin-feedback-intro { align-items: center; background: #fff; border: 1px solid #dce4ef; border-radius: 18px; display: flex; gap: 20px; justify-content: space-between; padding: 24px 26px; }
+.edu-admin-feedback-intro small { color: #71819a; font-size: .75rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.edu-admin-feedback-intro h2 { color: #243752; font-size: 1.55rem; margin: 5px 0 4px; }
+.edu-admin-feedback-intro p { color: #6e7d92; margin: 0; }
+.edu-admin-feedback-total { background: #f1f5ff; border: 1px solid #d9e3fa; border-radius: 14px; display: grid; min-width: 135px; padding: 12px 16px; text-align: center; }
+.edu-admin-feedback-total strong { color: #315fb8; font-size: 1.8rem; line-height: 1.1; }
+.edu-admin-feedback-total span,.edu-admin-feedback-count { color: #71819a; font-size: .78rem; }
+.edu-admin-feedback-toolbar { align-items: end; background: #fff; border: 1px solid #dce4ef; border-radius: 15px; display: flex; gap: 18px; justify-content: space-between; padding: 14px 18px; }
+.edu-admin-feedback-toolbar label { display: grid; gap: 5px; }
+.edu-admin-feedback-toolbar label > span { color: #6e7d92; font-size: .75rem; font-weight: 800; }
+.edu-admin-feedback-toolbar select { background: #f8fafd; border: 1px solid #d5dfec; border-radius: 9px; color: #2e4260; font: inherit; min-height: 38px; padding: 0 10px; }
+.edu-admin-feedback-list { display: grid; gap: 14px; }
+.edu-admin-feedback-card { background: #fff; border: 1px solid #dce4ef; border-radius: 17px; padding: 20px 22px; }
+.edu-admin-feedback-card > header { align-items: center; display: flex; gap: 12px; justify-content: space-between; }
+.edu-admin-feedback-card > header > div { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; }
+.edu-admin-feedback-card > header strong { color: #344966; font-size: .9rem; }
+.edu-admin-feedback-card time { color: #8390a2; font-size: .78rem; }
+.edu-admin-feedback-badge { border-radius: 99px; font-size: .73rem; font-weight: 900; padding: 6px 10px; }
+.edu-admin-feedback-badge.is-wrong { background: #fff0ef; color: #b94c45; }
+.edu-admin-feedback-badge.is-unclear { background: #fff6e7; color: #a36b1f; }
+.edu-admin-feedback-badge.is-unsupported { background: #f1edff; color: #6f51a9; }
+.edu-admin-feedback-user { align-items: center; border-bottom: 1px solid #edf0f5; color: #8390a2; display: flex; flex-wrap: wrap; font-size: .8rem; gap: 8px 14px; margin: 13px 0 15px; padding-bottom: 12px; }
+.edu-admin-feedback-user strong { color: #2b4161; }
+.edu-admin-feedback-user span + span { border-left: 1px solid #d8e0eb; padding-left: 14px; }
+.edu-admin-feedback-block,.edu-admin-feedback-comment { border-radius: 11px; margin-top: 10px; padding: 12px 14px; }
+.edu-admin-feedback-block { background: #f7f9fc; border: 1px solid #e7ecf3; }
+.edu-admin-feedback-comment { background: #fff9ec; border: 1px solid #f1dfbd; }
+.edu-admin-feedback-block small,.edu-admin-feedback-comment small { color: #77869b; display: block; font-size: .72rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+.edu-admin-feedback-block p,.edu-admin-feedback-comment p { color: #334a69; line-height: 1.5; margin: 5px 0 0; white-space: pre-wrap; }
+.edu-admin-feedback-comment p { color: #7d5d2f; }
+.edu-admin-feedback-list.is-loading { opacity: .5; pointer-events: none; }
+@media (max-width: 680px) {
+  .edu-admin-feedback-intro,.edu-admin-feedback-toolbar { align-items: stretch; flex-direction: column; }
+  .edu-admin-feedback-total { width: auto; }
+  .edu-admin-feedback-card > header { align-items: flex-start; flex-direction: column; }
+  .edu-admin-feedback-user span + span { border-left: 0; padding-left: 0; }
+}
+
 /* Account and student profile */
 .edu-header-action.is-profile { background: #eef8f5; color: #20765f; }
 .edu-header-action i { align-items: center; background: var(--edu-primary); border-radius: 8px; color: white; display: flex; font-size: .88rem; font-style: normal; height: 25px; justify-content: center; width: 25px; }
@@ -1490,7 +1530,7 @@ body {
 .edu-admin-safety > span { align-items: center; background: #dce9fc; border-radius: 50%; color: #456dbb; display: flex; flex: 0 0 auto; font-size: .8rem; font-weight: 900; height: 25px; justify-content: center; width: 25px; }
 .edu-admin-safety strong { display: block; font-size: .88rem; }
 .edu-admin-safety p { color: #6f7f96; font-size: .8rem; line-height: 1.55; margin: 4px 0 0; }
-.edu-admin-tabs { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin-bottom: 24px; }
+.edu-admin-tabs { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; }
 .edu-admin-tabs > button { align-items: center; background: white; border: 1px solid #dce2eb; border-radius: 15px; color: #53647c; cursor: pointer; display: grid; gap: 14px; grid-template-columns: 46px 1fr; padding: 16px 18px; text-align: left; }
 .edu-admin-tabs > button > span { align-items: center; background: #f0f3f8; border-radius: 10px; display: flex; font-weight: 900; height: 43px; justify-content: center; }
 .edu-admin-tabs strong,.edu-admin-tabs small { display: block; }
@@ -2261,3 +2301,282 @@ body {
   .edu-email-check-card > button,.edu-email-check-card > a { margin: 6px 0; justify-content: center; width: 100%; }
   .edu-auth-help-links { align-items: flex-end; flex-direction: column; }
 }
+
+.edu-math-help-page{background:#f4f7fb;min-height:100vh}.edu-math-help-hero{background:linear-gradient(125deg,#14233f,#1f4f79);color:#fff}.edu-math-help-hero .edu-container{padding:64px 20px}.edu-math-help-hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;margin:13px 0 18px}.edu-math-help-hero h1 em{color:#a9bcff;font-family:Georgia,serif;font-weight:400}.edu-math-help-hero p{color:#c7d4e5;max-width:660px}.edu-math-help-limit{align-items:center;background:#ffffff1c;border:1px solid #ffffff30;border-radius:16px;display:flex;gap:14px;margin-top:25px;padding:14px 18px;width:max-content}.edu-math-help-limit b{color:#7ce0c3;font-size:2rem}.edu-math-help-limit small{color:#c7d4e5}.edu-math-help-content{display:grid;gap:24px;padding-bottom:70px;padding-top:32px}.edu-math-help-card,.edu-math-help-history{background:#fff;border:1px solid #dfe5ee;border-radius:20px;padding:28px}.edu-math-help-card-heading,.edu-math-help-history header{align-items:start;display:flex;justify-content:space-between}.edu-math-help-card-heading h2,.edu-math-help-history h2{margin:5px 0 20px}.edu-math-help-card form{display:grid;gap:12px}.edu-math-help-card label{display:grid;gap:7px}.edu-math-help-card textarea{border:1px solid #ccd7e7;border-radius:13px;font:inherit;min-height:130px;padding:14px;resize:vertical}.edu-math-help-card form>button{background:#315fb8;border:0;border-radius:11px;color:#fff;cursor:pointer;font-weight:850;min-height:50px}.edu-math-help-card form>button:disabled{opacity:.5}.edu-math-help-examples{border-top:1px solid #e5eaf1;margin-top:20px;padding-top:18px}.edu-math-help-examples>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.edu-math-help-examples button,.edu-math-help-history header button{background:#f1f5fb;border:1px solid #dce4ef;border-radius:99px;color:#49617f;cursor:pointer;padding:8px 12px}.edu-math-help-scope{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}.edu-math-help-scope>div{background:#eaf8f3;border:1px solid #cce9de;border-radius:15px;padding:17px}.edu-math-help-scope strong{color:#2e6758}.edu-math-help-scope p{color:#5a7c70;margin:4px 0 0}.edu-math-help-history-list details{border-top:1px solid #e5eaf1;padding:14px 0}.edu-math-help-history summary{cursor:pointer;display:grid;gap:12px;grid-template-columns:32px 1fr 20px;list-style:none}.edu-math-help-history summary::-webkit-details-marker{display:none}.edu-math-help-history summary strong,.edu-math-help-history summary small{display:block}.edu-math-help-history summary small{color:#748198;margin-top:3px}.edu-math-help-answer{color:#55677f;padding:12px 20px 4px 44px}.edu-math-help-answer p{color:#263d63}.edu-math-help-answer aside{background:#f1f5ff;border-radius:11px;padding:11px 13px}@media(max-width:680px){.edu-math-help-card,.edu-math-help-history{padding:20px 17px}.edu-math-help-scope{grid-template-columns:1fr}.edu-math-help-answer{padding-left:0}.edu-math-help-history header{align-items:start;flex-direction:column;gap:12px}}
+
+
+/* Immediate math-help solution */
+.edu-math-help-result {
+  background: #fff;
+  border: 1px solid #d8e2f0;
+  border-left: 5px solid #315fb8;
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(33, 55, 91, .08);
+  scroll-margin-top: 92px;
+  overflow: hidden;
+}
+.edu-math-help-result > header {
+  align-items: flex-start;
+  background: linear-gradient(120deg, #f1f5ff, #f8fbff);
+  border-bottom: 1px solid #dfe7f3;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 28px 30px 24px;
+}
+.edu-math-help-result > header small {
+  color: #4263b8;
+  display: block;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.edu-math-help-result > header h2 {
+  color: #172a49;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  letter-spacing: -.035em;
+  margin: 6px 0 7px;
+}
+.edu-math-help-result > header p {
+  color: #60708a;
+  margin: 0;
+}
+.edu-math-help-result > header > span {
+  align-items: center;
+  background: #315fb8;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  flex: 0 0 auto;
+  font-size: 1.15rem;
+  font-weight: 900;
+  height: 46px;
+  justify-content: center;
+  width: 46px;
+}
+.edu-math-help-result-steps {
+  padding: 27px 30px 8px;
+}
+.edu-math-help-confidence { align-items: center; display: flex; gap: 11px; margin: 18px 30px 0; padding: 11px 14px; border: 1px solid #dce6f4; border-radius: 12px; background: #f7f9fd; }
+.edu-math-help-confidence > span { align-items: center; border-radius: 50%; display: flex; flex: 0 0 auto; font-weight: 900; height: 28px; justify-content: center; width: 28px; }
+.edu-math-help-confidence strong,.edu-math-help-confidence small { display: block; }
+.edu-math-help-confidence strong { color: #315fb8; font-size: .86rem; }
+.edu-math-help-confidence small { color: #6d7d94; margin-top: 2px; }
+.edu-math-help-confidence.is-high { background: #effaf5; border-color: #c9eadc; }
+.edu-math-help-confidence.is-high > span { background: #43ab83; color: #fff; }
+.edu-math-help-confidence.is-high strong { color: #26795d; }
+.edu-math-help-confidence.is-check { background: #fff8eb; border-color: #f0dcb7; }
+.edu-math-help-confidence.is-check > span { background: #d88a2d; color: #fff; }
+.edu-math-help-confidence.is-check strong { color: #a2611d; }
+.edu-math-help-confidence.is-insufficient { background: #fff8ed; border-color: #efd9ba; }
+.edu-math-help-confidence.is-insufficient > span { background: #d4832e; color: #fff; }
+.edu-math-help-confidence.is-insufficient strong { color: #8b561d; }
+.edu-math-help-result-steps h3 {
+  color: #243752;
+  font-size: 1.1rem;
+  margin: 0 0 16px;
+}
+.edu-math-help-result-steps ol {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.edu-math-help-result-steps li {
+  align-items: center;
+  background: #f7f9fc;
+  border: 1px solid #e4e9f1;
+  border-radius: 13px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding: 13px 16px;
+}
+.edu-math-help-result-steps li > span {
+  align-items: center;
+  background: #e3ebff;
+  border-radius: 10px;
+  color: #315fb8;
+  display: flex;
+  font-weight: 900;
+  height: 34px;
+  justify-content: center;
+}
+.edu-math-help-result-steps li p {
+  color: #42546d;
+  line-height: 1.55;
+  margin: 0;
+}
+.edu-math-help-final-answer {
+  align-items: center;
+  background: #e9f8f2;
+  border: 1px solid #c8eadc;
+  border-radius: 15px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  margin: 18px 30px;
+  padding: 18px 21px;
+}
+.edu-math-help-final-answer small {
+  color: #397565;
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.edu-math-help-final-answer strong {
+  color: #17634e;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  text-align: right;
+}
+.edu-math-help-result > aside {
+  align-items: center;
+  background: #f3f6fb;
+  border-top: 1px solid #e1e7f0;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding: 21px 30px;
+}
+.edu-math-help-result > aside small {
+  color: #75849a;
+  display: block;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.edu-math-help-result > aside strong {
+  color: #2f4260;
+}
+.edu-math-help-result > aside button {
+  background: #315fb8;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-weight: 850;
+  min-height: 44px;
+  padding: 0 16px;
+}
+.edu-math-help-result.is-unsupported {
+  border-left-color: #dc8a35;
+}
+.edu-math-help-result.is-unsupported > header {
+  background: #fff8ed;
+  border-bottom-color: #f2dfc2;
+}
+.edu-math-help-result.is-unsupported > header small {
+  color: #9a5c19;
+}
+.edu-math-help-result.is-unsupported > header > span {
+  background: #d4832e;
+}
+.edu-math-help-result.is-unsupported .edu-math-help-final-answer {
+  background: #fff8ed;
+  border-color: #efd9ba;
+}
+.edu-math-help-result.is-unsupported .edu-math-help-final-answer small,
+.edu-math-help-result.is-unsupported .edu-math-help-final-answer strong {
+  color: #8b561d;
+}
+.edu-math-help-card {
+  scroll-margin-top: 92px;
+}
+
+@media (max-width: 680px) {
+  .edu-math-help-result > header,
+  .edu-math-help-result-steps {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .edu-math-help-final-answer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+  .edu-math-help-confidence { margin-left: 18px; margin-right: 18px; }
+  .edu-math-help-final-answer strong {
+    text-align: left;
+  }
+  .edu-math-help-result > aside {
+    align-items: stretch;
+    flex-direction: column;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .edu-math-help-result > aside button {
+    width: 100%;
+  }
+}
+
+
+/* Guided math-help learning flow */
+.edu-math-help-coach-intro{align-items:center;background:#fff9e9;border-bottom:1px solid #f1e3bc;display:flex;gap:14px;padding:17px 30px}.edu-math-help-coach-intro>span{align-items:center;background:#f0b84f;border-radius:50%;color:#4a3510;display:flex;flex:0 0 auto;font-weight:900;height:34px;justify-content:center;width:34px}.edu-math-help-coach-intro strong{color:#5c451e}.edu-math-help-coach-intro p{color:#806d4c;margin:3px 0 0}.edu-math-help-hidden-note{background:#f7f9fc;border:1px dashed #ccd8e8;border-radius:12px;color:#667891;margin:0;padding:17px;text-align:center}.edu-math-help-step-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.edu-math-help-step-actions button,.edu-math-help-attempt button{background:#315fb8;border:1px solid #315fb8;border-radius:10px;color:#fff;cursor:pointer;font-weight:850;min-height:42px;padding:0 15px}.edu-math-help-step-actions button.is-secondary{background:#fff;color:#315fb8}.edu-math-help-step-actions button:disabled,.edu-math-help-attempt button:disabled{cursor:not-allowed;opacity:.5}
+.edu-math-help-attempt{background:#f8faff;border-block:1px solid #e1e8f3;padding:25px 30px}.edu-math-help-attempt small,.edu-math-help-similar small{color:#4263b8;font-size:.76rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.edu-math-help-attempt h3,.edu-math-help-similar h3{color:#1f3455;margin:5px 0}.edu-math-help-attempt>div>p{color:#687a93;margin:0}.edu-math-help-attempt form{align-items:stretch;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;margin-top:15px}.edu-math-help-attempt textarea{border:1px solid #cbd7e7;border-radius:12px;font:inherit;min-height:96px;padding:13px;resize:vertical}.edu-math-help-attempt-feedback{border:1px solid;border-radius:13px;margin-top:14px;padding:14px 16px}.edu-math-help-attempt-feedback strong{display:block;margin-bottom:4px}.edu-math-help-attempt-feedback p{margin:0 0 8px}.edu-math-help-attempt-feedback span{display:block;font-size:.9rem;font-weight:700}.edu-math-help-attempt-feedback.is-correct{background:#e9f8f2;border-color:#bce2d3;color:#17634e}.edu-math-help-attempt-feedback.is-almost{background:#fff8e8;border-color:#eed99d;color:#765615}.edu-math-help-attempt-feedback.is-incorrect{background:#fff1ee;border-color:#edc7be;color:#8b3f31}
+.edu-math-help-answer-locked{align-items:center;background:#f4f7fb;border:1px dashed #c9d5e5;border-radius:15px;color:#60718a;display:flex;gap:13px;margin:18px 30px;padding:16px 19px}.edu-math-help-answer-locked>span{align-items:center;background:#dfe7f3;border-radius:50%;color:#315fb8;display:flex;flex:0 0 auto;font-weight:900;height:34px;justify-content:center;width:34px}.edu-math-help-answer-locked p{margin:0}.edu-math-help-answer-locked strong{color:#2c4160}
+.edu-math-help-similar{background:#f3f6fb;border-top:1px solid #e1e7f0;margin-top:28px;padding:24px 30px}.edu-math-help-similar>header{align-items:center;display:flex;justify-content:space-between}.edu-math-help-similar>header>span{background:#e3ebff;border-radius:99px;color:#315fb8;font-size:.8rem;font-weight:850;padding:7px 10px}.edu-math-help-similar>div{display:grid;gap:11px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}.edu-math-help-similar article{background:#fff;border:1px solid #dce4ef;border-radius:14px;display:flex;flex-direction:column;min-height:170px;padding:15px}.edu-math-help-similar article>span{align-items:center;background:#edf2ff;border-radius:9px;color:#315fb8;display:flex;font-weight:900;height:30px;justify-content:center;width:30px}.edu-math-help-similar article p{color:#41546e;line-height:1.45;margin:12px 0;overflow-wrap:anywhere}.edu-math-help-similar article button{background:transparent;border:0;color:#315fb8;cursor:pointer;font-weight:850;margin:auto 0 0;padding:4px 0;text-align:left}
+@media(max-width:760px){.edu-math-help-coach-intro,.edu-math-help-attempt,.edu-math-help-similar{padding-left:18px;padding-right:18px}.edu-math-help-attempt form{grid-template-columns:1fr}.edu-math-help-attempt button{min-height:46px}.edu-math-help-similar>div{grid-template-columns:1fr}.edu-math-help-similar article{min-height:0}.edu-math-help-answer-locked{margin-left:18px;margin-right:18px}}
+
+/* Math-help quality feedback */
+.edu-math-help-feedback{background:#fff;border-top:1px solid #e1e7f0;padding:24px 30px}.edu-math-help-feedback>div:first-child small{color:#4263b8;font-size:.76rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.edu-math-help-feedback h3{color:#1f3455;margin:5px 0}.edu-math-help-feedback>div:first-child p{color:#687a93;line-height:1.55;margin:0;max-width:720px}.edu-math-help-report-button{background:#fff;border:1px solid #d4a749;border-radius:10px;color:#795814;cursor:pointer;font-weight:850;margin-top:16px;min-height:44px;padding:0 16px}.edu-math-help-report-button:hover,.edu-math-help-report-button:focus-visible{background:#fff9e9;outline:2px solid #f3d58e;outline-offset:2px}.edu-math-help-feedback form{background:#f8faff;border:1px solid #dce5f1;border-radius:15px;display:grid;gap:16px;margin-top:18px;padding:18px}.edu-math-help-feedback fieldset{border:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0}.edu-math-help-feedback legend{color:#344862;font-weight:850;margin-bottom:10px}.edu-math-help-feedback fieldset label{align-items:start;background:#fff;border:1px solid #dce4ef;border-radius:12px;cursor:pointer;display:grid;gap:10px;grid-template-columns:auto minmax(0,1fr);padding:14px}.edu-math-help-feedback fieldset label.is-selected{background:#eff4ff;border-color:#6f91dc;box-shadow:0 0 0 2px rgba(77,116,201,.12)}.edu-math-help-feedback fieldset input{accent-color:#315fb8;margin-top:3px}.edu-math-help-feedback fieldset strong,.edu-math-help-feedback fieldset small{display:block}.edu-math-help-feedback fieldset strong{color:#2a3e5c}.edu-math-help-feedback fieldset small{color:#718097;line-height:1.4;margin-top:3px}.edu-math-help-feedback-comment{display:grid;gap:7px}.edu-math-help-feedback-comment>span{color:#3e506b;font-weight:800}.edu-math-help-feedback-comment>span small{color:#8290a3;font-weight:500}.edu-math-help-feedback-comment textarea{border:1px solid #cbd7e7;border-radius:11px;font:inherit;min-height:92px;padding:12px;resize:vertical}.edu-math-help-feedback-comment>small{color:#8290a3;text-align:right}.edu-math-help-feedback-actions{display:flex;gap:9px;justify-content:flex-end}.edu-math-help-feedback-actions button{background:#fff;border:1px solid #ccd7e7;border-radius:10px;color:#526681;cursor:pointer;font-weight:850;min-height:42px;padding:0 15px}.edu-math-help-feedback-actions button[type=submit]{background:#315fb8;border-color:#315fb8;color:#fff}.edu-math-help-feedback-actions button:disabled{cursor:not-allowed;opacity:.5}.edu-math-help-feedback-error{background:#fff0ed;border:1px solid #efc9c0;border-radius:10px;color:#8e4335;margin:0;padding:11px 13px}.edu-math-help-feedback-success{align-items:center;background:#e9f8f2;border:1px solid #c2e5d8;border-radius:13px;display:grid;gap:11px;grid-template-columns:34px minmax(0,1fr) auto;margin-top:16px;padding:13px 15px}.edu-math-help-feedback-success>span{align-items:center;background:#2c8a6c;border-radius:50%;color:#fff;display:flex;font-weight:900;height:32px;justify-content:center}.edu-math-help-feedback-success p{color:#286b58;margin:0}.edu-math-help-feedback-success button{background:transparent;border:0;color:#315fb8;cursor:pointer;font-weight:850}.edu-math-help-similar{margin-top:0}
+@media(max-width:680px){.edu-math-help-feedback{padding-left:18px;padding-right:18px}.edu-math-help-feedback fieldset{grid-template-columns:1fr}.edu-math-help-feedback-actions{flex-direction:column-reverse}.edu-math-help-feedback-actions button{width:100%}.edu-math-help-feedback-success{align-items:start;grid-template-columns:32px 1fr}.edu-math-help-feedback-success button{grid-column:2;justify-self:start;padding:0}}
+
+/* Premium collectible medals and compact unsupported state */
+.edu-math-help-result.is-unsupported>header{padding:20px 26px 18px}
+.edu-math-help-result.is-unsupported>header h2{font-size:clamp(1.35rem,2.4vw,1.7rem);margin:5px 0 6px}
+.edu-math-help-result.is-unsupported>header>span{font-size:.95rem;height:38px;width:38px}
+.edu-math-help-result.is-unsupported .edu-math-help-result-steps{padding:18px 26px 2px}
+.edu-math-help-result.is-unsupported .edu-math-help-result-steps h3{font-size:1rem;margin-bottom:11px}
+.edu-math-help-result.is-unsupported .edu-math-help-result-steps ol{gap:7px}
+.edu-math-help-result.is-unsupported .edu-math-help-result-steps li{border-radius:11px;gap:11px;grid-template-columns:30px minmax(0,1fr);padding:9px 12px}
+.edu-math-help-result.is-unsupported .edu-math-help-result-steps li>span{border-radius:8px;font-size:.82rem;height:28px}
+.edu-math-help-result.is-unsupported .edu-math-help-result-steps li p{font-size:.9rem;line-height:1.45}
+.edu-math-help-result.is-unsupported .edu-math-help-final-answer{align-items:flex-start;display:grid;gap:3px;justify-content:initial;margin:14px 26px 18px;padding:12px 15px}
+.edu-math-help-result.is-unsupported .edu-math-help-final-answer small{font-size:.68rem}
+.edu-math-help-result.is-unsupported .edu-math-help-final-answer strong{font-size:.95rem;font-weight:750;line-height:1.45;text-align:left}
+.edu-math-help-result.is-unsupported>aside{margin-top:0;padding:16px 26px}
+.edu-achievement-series{border-color:#d9e0ea;box-shadow:0 18px 48px rgba(30,45,75,.07)}
+.edu-achievement-series>header{background:linear-gradient(115deg,#fbfcff,#f4f7fc);padding:19px 22px}
+.edu-achievement-series>header>div>span{background:linear-gradient(145deg,#eef3ff,#dfe8fb);border:1px solid #d6e0f5;box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(62,91,153,.1)}
+.edu-achievement-card{--medal-main:#a65d2f;--medal-dark:#714020;--medal-light:#efbd8d;--medal-soft:#fff3e7;--medal-glow:rgba(180,100,48,.2);background:radial-gradient(circle at 50% 3%,var(--medal-soft),transparent 42%),#fff;border-top:3px solid color-mix(in srgb,var(--medal-main) 78%,white);min-height:390px;overflow:hidden;padding:19px 21px 20px;transition:box-shadow .2s ease,transform .2s ease}
+.edu-achievement-card:hover{box-shadow:0 18px 34px rgba(30,45,75,.1);transform:translateY(-3px);z-index:2}
+.edu-achievement-card.tier-silver{--medal-main:#8b98a8;--medal-dark:#596574;--medal-light:#f5f8fb;--medal-soft:#f2f5f9;--medal-glow:rgba(124,143,164,.22)}
+.edu-achievement-card.tier-gold{--medal-main:#d49a20;--medal-dark:#8f5d08;--medal-light:#ffe79a;--medal-soft:#fff8dc;--medal-glow:rgba(224,164,32,.25)}
+.edu-achievement-card.tier-diamond{--medal-main:#3d8ed1;--medal-dark:#23558b;--medal-light:#c6f5ff;--medal-soft:#eaf8ff;--medal-glow:rgba(48,157,218,.25)}
+.edu-achievement-state{align-self:flex-end;background:color-mix(in srgb,var(--medal-main) 10%,white);border:1px solid color-mix(in srgb,var(--medal-main) 20%,white);border-radius:999px;color:var(--medal-dark);font-size:.65rem;font-weight:900;letter-spacing:.06em;padding:5px 8px;position:absolute;right:17px;text-transform:uppercase;top:16px}
+.edu-medal-emblem{align-items:flex-start;background:transparent;border:0;border-radius:0;display:flex;height:112px;justify-content:center;margin:6px auto 14px;position:relative;width:104px}
+.edu-medal-emblem::before{background:linear-gradient(90deg,var(--medal-dark) 0 42%,transparent 42% 58%,var(--medal-main) 58%);bottom:2px;clip-path:polygon(8% 0,92% 0,82% 100%,50% 72%,18% 100%);content:"";height:54px;left:20px;opacity:.96;position:absolute;width:64px}
+.edu-medal-emblem::after{background:conic-gradient(from 20deg,var(--medal-light),var(--medal-main),var(--medal-dark),var(--medal-main),var(--medal-light));border:4px solid color-mix(in srgb,var(--medal-light) 75%,white);border-radius:50%;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--medal-dark) 35%,transparent),inset -7px -8px 14px color-mix(in srgb,var(--medal-dark) 27%,transparent),inset 7px 7px 13px rgba(255,255,255,.45),0 12px 25px var(--medal-glow);content:"";height:78px;left:9px;position:absolute;top:0;width:78px}
+.edu-medal-emblem>span{background:radial-gradient(circle at 35% 27%,rgba(255,255,255,.82) 0 4%,transparent 5%),linear-gradient(145deg,var(--medal-light),var(--medal-main) 58%,var(--medal-dark));border:2px solid color-mix(in srgb,var(--medal-dark) 42%,transparent);box-shadow:inset 0 0 0 4px rgba(255,255,255,.18);color:#fff;font-size:1.48rem;height:62px;margin-top:12px;position:relative;text-shadow:0 2px 5px rgba(26,31,43,.28);width:62px;z-index:2}
+.edu-medal-emblem>i{background:linear-gradient(145deg,#fff,var(--medal-soft));border:2px solid var(--medal-light);bottom:18px;box-shadow:0 5px 10px rgba(35,47,68,.17);color:var(--medal-dark);height:25px;right:5px;width:25px;z-index:3}
+.edu-achievement-copy{text-align:center}.edu-achievement-copy small{color:var(--medal-dark);letter-spacing:.045em}.edu-achievement-copy h4{font-size:1.13rem;margin-top:7px}.edu-achievement-copy p{line-height:1.5}
+.edu-achievement-progress>div:last-child{box-shadow:inset 0 1px 2px rgba(30,45,75,.09);height:7px}.edu-achievement-progress>div:last-child span{background:linear-gradient(90deg,var(--medal-dark),var(--medal-main),var(--medal-light))}
+.edu-achievement-card.is-earned{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--medal-main) 12%,transparent)}.edu-achievement-card.is-earned .edu-medal-emblem{filter:saturate(1.12)}
+.edu-achievement-card.is-earned>button:not(:disabled){background:color-mix(in srgb,var(--medal-main) 8%,white);box-shadow:0 6px 14px var(--medal-glow)}
+.edu-achievement-card.is-selected{background:radial-gradient(circle at 50% 3%,var(--medal-soft),transparent 50%),linear-gradient(180deg,#fff,#fbfcff);box-shadow:inset 0 4px 0 var(--medal-main),0 16px 32px var(--medal-glow)}
+.edu-achievement-card.is-locked{filter:none;opacity:1}.edu-achievement-card.is-locked .edu-medal-emblem,.edu-achievement-card.is-locked .edu-achievement-copy{filter:grayscale(.72);opacity:.66}
+.edu-achievement-card.is-locked .edu-achievement-state{background:#f2f4f7;border-color:#e1e5eb;color:#7f8997}.edu-achievement-card.is-locked>button{background:#f5f7fa;color:#8b95a3}
+.edu-showcase-slots>button{background:linear-gradient(135deg,var(--medal-soft),#fff);box-shadow:0 8px 18px color-mix(in srgb,var(--medal-main) 12%,transparent);transition:transform .18s ease,box-shadow .18s ease}
+.edu-showcase-slots>button:hover{box-shadow:0 12px 22px color-mix(in srgb,var(--medal-main) 19%,transparent);transform:translateY(-2px)}
+.edu-showcase-slots i{background:radial-gradient(circle at 32% 25%,var(--medal-light,#fff),var(--medal-main));box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 5px 10px color-mix(in srgb,var(--medal-main) 20%,transparent)}
+@media(prefers-reduced-motion:reduce){.edu-achievement-card,.edu-showcase-slots>button{transition:none}}
+@media(max-width:700px){.edu-achievement-card{min-height:365px}.edu-math-help-result.is-unsupported>header,.edu-math-help-result.is-unsupported .edu-math-help-result-steps,.edu-math-help-result.is-unsupported>aside{padding-left:16px;padding-right:16px}.edu-math-help-result.is-unsupported .edu-math-help-final-answer{margin-left:16px;margin-right:16px}}
+/* Symmetrical medal geometry */
+.edu-medal-emblem{align-items:center;background:conic-gradient(from 20deg,var(--medal-light),var(--medal-main),var(--medal-dark),var(--medal-main),var(--medal-light));border:4px solid color-mix(in srgb,var(--medal-light) 75%,white);border-radius:50%;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--medal-dark) 35%,transparent),inset -7px -8px 14px color-mix(in srgb,var(--medal-dark) 27%,transparent),inset 7px 7px 13px rgba(255,255,255,.45),0 12px 25px var(--medal-glow);height:86px;isolation:isolate;margin:9px auto 36px;overflow:visible;width:86px}
+.edu-medal-emblem::before,.edu-medal-emblem::after{background:linear-gradient(90deg,var(--medal-dark),var(--medal-main));border:0;border-radius:0;bottom:-29px;box-shadow:none;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);content:"";height:43px;position:absolute;top:auto;width:23px;z-index:-1}
+.edu-medal-emblem::before{left:12px}.edu-medal-emblem::after{left:auto;right:12px}
+.edu-medal-emblem>span{height:62px;margin:0;width:62px}
+.edu-medal-emblem>i{bottom:-7px;right:-11px}
+.edu-math-help-history-item{align-items:start;border-top:1px solid #e5eaf1;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto}
+.edu-math-help-history-list>.edu-math-help-history-item details{border-top:0;min-width:0;padding:14px 0}
+.edu-math-help-history-delete{align-self:start;background:#fff7f7;border:1px solid #efcaca;border-radius:10px;color:#a63d3d;cursor:pointer;font-weight:750;margin-top:11px;padding:8px 12px;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.edu-math-help-history-delete:hover:not(:disabled){background:#ffeded;border-color:#df9f9f;transform:translateY(-1px)}
+.edu-math-help-history-delete:focus-visible{outline:3px solid #efb1b1;outline-offset:2px}
+.edu-math-help-history-delete:disabled{cursor:wait;opacity:.55}
+@media(max-width:520px){.edu-math-help-history-item{grid-template-columns:1fr}.edu-math-help-history-delete{justify-self:start;margin:-4px 0 12px 44px}}

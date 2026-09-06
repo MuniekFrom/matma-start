@@ -5,6 +5,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useAuth } from "../../components/AuthContext";
 import { LearningHeader } from "../../components/LearningHeader";
 import { AdminContentPanel } from "../../components/AdminContentPanel";
+import { AdminMathHelpFeedbackPanel } from "../../components/AdminMathHelpFeedbackPanel";
 import { AdminOverview, AdminUser, AdminUsersResponse, api } from "../../lib/api";
 
 type UserRole = AdminUser["role"];
@@ -93,7 +94,7 @@ function AdminUserRow({
 
 export default function AdminPage() {
   const { user, loading } = useAuth();
-  const [activeTab, setActiveTab] = useState<"users" | "content">("content");
+  const [activeTab, setActiveTab] = useState<"users" | "content" | "feedback">("content");
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [result, setResult] = useState<AdminUsersResponse | null>(null);
   const [query, setQuery] = useState("");
@@ -202,9 +203,12 @@ export default function AdminPage() {
         <nav className="edu-admin-tabs" aria-label="Sekcje panelu administratora">
           <button type="button" className={activeTab === "content" ? "active" : ""} onClick={() => setActiveTab("content")}><span>01</span><div><strong>Treści edukacyjne</strong><small>Lekcje, zadania i odpowiedzi</small></div></button>
           <button type="button" className={activeTab === "users" ? "active" : ""} onClick={() => { setActiveTab("users"); setPanelLoading(true); }}><span>02</span><div><strong>Użytkownicy</strong><small>Role, blokowanie i usuwanie</small></div></button>
+          <button type="button" className={activeTab === "feedback" ? "active" : ""} onClick={() => setActiveTab("feedback")}><span>03</span><div><strong>Zgłoszenia błędów</strong><small>Problemy z odpowiedziami</small></div></button>
         </nav>
 
         {activeTab === "content" && <AdminContentPanel />}
+
+        {activeTab === "feedback" && <AdminMathHelpFeedbackPanel />}
 
         {activeTab === "users" && <>
         <section className="edu-admin-overview" aria-label="Statystyki użytkowników">

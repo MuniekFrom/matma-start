@@ -109,6 +109,7 @@ export default function MedalsPage() {
               <div className="edu-achievement-grid">
                 {group.medals.map((medal) => (
                   <article className={`edu-achievement-card tier-${medal.tier.toLowerCase()} ${medal.earned ? "is-earned" : "is-locked"} ${medal.selected ? "is-selected" : ""}`} key={medal.id}>
+                    <span className="edu-achievement-state">{medal.earned ? "Zdobyty" : "Do zdobycia"}</span>
                     <div className="edu-medal-emblem"><span>{medal.icon}</span><i>{medal.level}</i></div>
                     <div className="edu-achievement-copy"><small>Poziom {medal.level} · {TIER_LABELS[medal.tier]}</small><h4>{medal.title}</h4><p>{medal.description}</p></div>
                     <div className="edu-achievement-progress"><div><span>{medal.earned ? "Zdobyty" : `${medal.currentValue} z ${medal.requirement}`}</span><b>{medal.progressPercent}%</b></div><div><span style={{ width: `${medal.progressPercent}%` }} /></div></div>

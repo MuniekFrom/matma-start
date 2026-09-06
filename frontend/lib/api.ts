@@ -408,6 +408,30 @@ export type AdminOverview = {
   tutors: number;
 };
 
+export type AdminMathHelpFeedback = {
+  id: number;
+  requestId: number;
+  userId: number;
+  nickname: string;
+  email: string;
+  type: "WRONG_ANSWER" | "UNCLEAR_EXPLANATION" | "UNSUPPORTED_TYPE";
+  typeLabel: string;
+  question: string;
+  givenAnswer: string;
+  comment: string | null;
+  reportedAt: string;
+  updatedAt: string;
+};
+
+export type AdminMathHelpFeedbackPage = {
+  reports: AdminMathHelpFeedback[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  totalReports: number;
+};
+
 export type AdminContentOverview = {
   topics: number;
   lessons: number;
