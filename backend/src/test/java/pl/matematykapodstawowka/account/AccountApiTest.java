@@ -9,10 +9,13 @@ import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.context.WebApplicationContext;
 import pl.matematykapodstawowka.account.persistence.UserAccountEntity;
 import pl.matematykapodstawowka.account.persistence.UserAccountRepository;
@@ -54,14 +57,23 @@ class AccountApiTest {
     @Autowired
     private RequestRateLimitRepository requestRateLimitRepository;
 
+    @Autowired
+    private PlatformTransactionManager transactionManager;
+
     private MockMvc mockMvc;
 
     @BeforeEach
     void setUp() {
-        requestRateLimitRepository.deleteAll();
+        clearRateLimitsInSeparateTransaction();
         mockMvc = MockMvcBuilders.webAppContextSetup(applicationContext)
                 .apply(SecurityMockMvcConfigurers.springSecurity())
                 .build();
+    }
+
+    private void clearRateLimitsInSeparateTransaction() {
+        TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+        transaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        transaction.executeWithoutResult(status -> requestRateLimitRepository.deleteAll());
     }
 
     @Test
