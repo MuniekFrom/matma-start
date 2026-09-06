@@ -18,6 +18,7 @@ import pl.matematykapodstawowka.account.persistence.UserAccountEntity;
 import pl.matematykapodstawowka.account.persistence.UserAccountRepository;
 import pl.matematykapodstawowka.curriculum.persistence.ExerciseRepository;
 import pl.matematykapodstawowka.curriculum.persistence.ExerciseType;
+import pl.matematykapodstawowka.account.security.ratelimit.RequestRateLimitRepository;
 import pl.matematykapodstawowka.support.LearningTestSupport;
 
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -50,10 +51,14 @@ class AccountApiTest {
     @Autowired
     private ExerciseRepository exerciseRepository;
 
+    @Autowired
+    private RequestRateLimitRepository requestRateLimitRepository;
+
     private MockMvc mockMvc;
 
     @BeforeEach
     void setUp() {
+        requestRateLimitRepository.deleteAll();
         mockMvc = MockMvcBuilders.webAppContextSetup(applicationContext)
                 .apply(SecurityMockMvcConfigurers.springSecurity())
                 .build();
