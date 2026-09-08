@@ -1,26 +1,17 @@
-"use client";
-
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
 import { LearningHeader } from "../../../components/LearningHeader";
-import { api, Lesson, Topic } from "../../../lib/api";
+import { getTopicBundle } from "../../../lib/curriculum-seo";
+import { getSearchGuide } from "../../../lib/search-guides";
+import { SearchGuideContent } from "../../../components/SearchGuideContent";
 
-export default function TopicPage() {
-  const params = useParams<{ topicId: string }>();
-  const [topic, setTopic] = useState<Topic | null>(null);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const practiceCount = useMemo(() => lessons.reduce((sum, lesson) => sum + lesson.exerciseCount, 0), [lessons]);
-
-  useEffect(() => {
-    Promise.all([
-      api<Topic>(`/api/topics/${params.topicId}`),
-      api<Lesson[]>(`/api/topics/${params.topicId}/lessons`),
-    ])
-      .then(([topicData, lessonData]) => { setTopic(topicData); setLessons(lessonData); })
-      .catch((reason) => setError(reason instanceof Error ? reason.message : "Nie udało się pobrać działu."));
-  }, [params.topicId]);
+export default async function TopicPage({ params }: { params: Promise<{ topicId: string }> }) {
+  const { topicId } = await params;
+  const bundle = await getTopicBundle(topicId);
+  const topic = bundle?.topic ?? null;
+  const lessons = bundle?.lessons ?? [];
+  const guide = topic ? getSearchGuide(`/dzial/${topicId}`) : undefined;
+  const error = !bundle ? "Spróbuj odświeżyć stronę za chwilę." : null;
+  const practiceCount = lessons.reduce((sum, lesson) => sum + lesson.exerciseCount, 0);
 
   return (
     <main className="edu-app">
@@ -32,7 +23,7 @@ export default function TopicPage() {
           {!topic && !error && <div className="edu-state dark">Przygotowuję materiał…</div>}
           {topic && (
             <div className="edu-topic-hero-grid">
-              <div><span className="edu-eyebrow light"><i /> Klasa {topic.gradeNumber}</span><h1>{topic.title}</h1><p>{topic.description}</p></div>
+              <div><span className="edu-eyebrow light"><i /> Klasa {topic.gradeNumber}</span><h1>{guide?.heading ?? topic.title}</h1><p>{guide?.introduction ?? topic.description}</p></div>
               <div className="edu-topic-stats"><div><strong>{lessons.length}</strong><span>lekcji</span></div><div><strong>{practiceCount}</strong><span>ćwiczeń</span></div><div><strong>{topic.exerciseCount}</strong><span>pytań w teście</span></div></div>
             </div>
           )}
@@ -43,7 +34,7 @@ export default function TopicPage() {
         <section className="edu-section edu-topic-content">
           <div className="edu-container edu-topic-layout">
             <div>
-              <div className="edu-section-heading"><span className="edu-eyebrow"><i /> Ucz się po kolei</span><h2>Lekcje w tym dziale</h2><p>Każdy podpunkt zawiera prostą metodę, rozwiązane przykłady oraz 8 ćwiczeń.</p></div>
+              <div className="edu-section-heading"><span className="edu-eyebrow"><i /> Ucz się po kolei</span><h2>Lekcje w tym dziale</h2><p>Każdy podpunkt zawiera prostą metodę, rozwiązane przykłady oraz ćwiczenia z podpowiedziami.</p></div>
               <div className="edu-lesson-list">
                 {lessons.map((lesson, index) => (
                   <Link className="edu-lesson-row" href={`/lekcja/${lesson.id}`} key={lesson.id}>
@@ -53,6 +44,7 @@ export default function TopicPage() {
                   </Link>
                 ))}
               </div>
+              {guide && <SearchGuideContent guide={guide} />}
             </div>
             <aside className="edu-test-aside">
               <span className="edu-aside-icon">★</span><small>Po ukończeniu lekcji</small><h2>Test całego działu</h2>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StructuredData } from "../../../components/StructuredData";
 import { getLessonBundle } from "../../../lib/curriculum-seo";
 import { breadcrumbs, detailMetadata, organization, typicalAgeRange, unavailableMetadata } from "../../../lib/seo";
+import { getSearchGuide } from "../../../lib/search-guides";
 import { getSiteUrl } from "../../../lib/site-url";
 
 type LessonLayoutProps = {
@@ -20,9 +21,10 @@ export async function generateMetadata({ params }: LessonLayoutProps): Promise<M
   if (!bundle) return unavailableMetadata("Lekcja matematyki | Matma Start");
 
   const { lesson, topic } = bundle;
+  const guide = getSearchGuide(`/lekcja/${lessonId}`);
   return detailMetadata(
-    `${lesson.title} – klasa ${topic.gradeNumber} | Matma Start`,
-    description(lesson.title, lesson.introduction, topic.gradeNumber),
+    guide?.title ?? `${lesson.title} – klasa ${topic.gradeNumber} | Matma Start`,
+    guide?.description ?? description(lesson.title, lesson.introduction, topic.gradeNumber),
     `${await getSiteUrl()}/lekcja/${lesson.id}`,
   );
 }
@@ -34,6 +36,7 @@ export default async function LessonLayout({ children, params }: LessonLayoutPro
 
   const { lesson, topic } = bundle;
   const canonicalUrl = `${siteUrl}/lekcja/${lesson.id}`;
+  const guide = getSearchGuide(`/lekcja/${lessonId}`);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -41,8 +44,8 @@ export default async function LessonLayout({ children, params }: LessonLayoutPro
         "@type": ["WebPage", "LearningResource"],
         "@id": `${canonicalUrl}#lekcja`,
         url: canonicalUrl,
-        name: lesson.title,
-        description: lesson.introduction,
+        name: guide?.heading ?? lesson.title,
+        description: guide?.description ?? lesson.introduction,
         inLanguage: "pl-PL",
         educationalLevel: `Klasa ${topic.gradeNumber} szkoły podstawowej`,
         typicalAgeRange: typicalAgeRange(topic.gradeNumber),

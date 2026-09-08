@@ -1,0 +1,174 @@
+{
+  "/lekcja/l2-tens-ones": {
+    "queries": ["dziesiątki i jedności klasa 2"],
+    "title": "Dziesiątki i jedności – klasa 2 | Przykłady i ćwiczenia",
+    "description": "Czym są dziesiątki i jedności? Zobacz proste przykłady, zadania oraz rozwiązania krok po kroku dla uczniów klasy 2.",
+    "heading": "Dziesiątki i jedności – matematyka dla klasy 2",
+    "introduction": "Liczba 47 składa się z 4 dziesiątek i 7 jedności. Naucz się rozkładać liczby do 100, odczytywać wartość cyfr i układać liczby z dziesiątek oraz jedności.",
+    "sections": [
+      {"heading": "Co oznaczają dziesiątki i jedności?", "paragraphs": ["Jedność to jeden element, na przykład jeden patyczek. Dziesięć jedności tworzy jedną dziesiątkę. Zamiast liczyć 47 patyczków pojedynczo, możesz ułożyć 4 paczki po 10 i zostawić 7 patyczków luzem.", "W liczbie dwucyfrowej cyfra po lewej oznacza liczbę dziesiątek, a cyfra po prawej liczbę jedności. W zapisie 47 cyfra 4 ma wartość 40, natomiast cyfra 7 ma wartość 7. Dlatego 47 = 40 + 7."]},
+      {"heading": "Jak rozłożyć liczbę na dziesiątki i jedności?", "paragraphs": ["Przeczytaj liczbę i wskaż jej ostatnią cyfrę. To cyfra jedności. Cyfrę stojącą przed nią pomnóż przez 10. Na końcu dodaj obie części: 63 = 60 + 3, czyli 6 dziesiątek i 3 jedności.", "Zero też zajmuje miejsce w liczbie. W liczbie 80 są 8 dziesiątek i 0 jedności. Nie zapisuj 8 zamiast 80: 8 oznacza osiem pojedynczych elementów, a 80 osiem grup po dziesięć. Liczba 100 ma już trzy cyfry: 1 setkę, 0 dziesiątek i 0 jedności."]},
+      {"heading": "Porównywanie liczb do 100", "paragraphs": ["Najpierw porównaj dziesiątki: 52 > 49, ponieważ 5 dziesiątek to więcej niż 4. Jeśli dziesiątek jest tyle samo, porównaj jedności: 54 < 57, bo 4 < 7. Pomocne jest rozłożenie obu liczb na paczki po 10 i pojedyncze elementy."]}
+    ],
+    "exercises": [
+      {"question": "Rozłóż liczbę 56 na dziesiątki i jedności.", "steps": ["Cyfra 5 stoi na miejscu dziesiątek: 5 · 10 = 50.", "Cyfra jedności to 6.", "Dodaj części: 50 + 6 = 56."], "answer": "56 to 5 dziesiątek i 6 jedności."},
+      {"question": "Jaką liczbę tworzą 3 dziesiątki i 8 jedności?", "steps": ["3 dziesiątki to 30.", "Do 30 dodaj 8 jedności: 30 + 8 = 38."], "answer": "To liczba 38."},
+      {"question": "Ile dziesiątek i jedności ma liczba 90?", "steps": ["9 oznacza 9 grup po 10.", "Ostatnia cyfra to 0, więc nie ma pojedynczych jedności poza pełnymi dziesiątkami."], "answer": "90 to 9 dziesiątek i 0 jedności."}
+    ],
+    "faq": [{"question": "Czy 10 jedności to jedna dziesiątka?", "answer": "Tak. 10 pojedynczych elementów można zamienić na jedną grupę po 10. Dlatego 10 jedności = 1 dziesiątka."}, {"question": "Czy 47 i 74 mają te same wartości?", "answer": "Nie. W liczbie 47 są 4 dziesiątki, a w 74 jest ich 7. Miejsce cyfry decyduje o jej wartości."}],
+    "related": [{"href": "/lekcja/l4-decimal-system", "label": "Co to jest cyfra jedności?"}, {"href": "/lekcja/l3-hundreds-tens-ones", "label": "Setki, dziesiątki i jedności"}]
+  },
+  "/lekcja/l8-center-symmetry": {
+    "queries": ["środek symetrii"],
+    "title": "Środek symetrii – definicja, przykłady i ćwiczenia",
+    "description": "Poznaj definicję środka symetrii. Sprawdź przykłady figur, obrót o 180° oraz zadania z wyznaczaniem środka odcinka i rozwiązaniami.",
+    "heading": "Środek symetrii – definicja i przykłady",
+    "introduction": "Środek symetrii figury to punkt, względem którego każdy punkt figury ma swój symetryczny odpowiednik należący do tej samej figury. Obrót o 180° wokół tego punktu nakłada figurę na siebie.",
+    "sections": [
+      {"heading": "Jak rozpoznać środek symetrii?", "paragraphs": ["Wybierz punkt S i dowolny punkt A figury. Jego odpowiednik A′ powinien leżeć na prostej AS, po drugiej stronie S i w takiej samej odległości od S. Punkt S jest wtedy środkiem odcinka AA′. Sam punkt S podczas przekształcenia pozostaje na miejscu.", "Warunek musi działać dla wszystkich punktów figury. Jedna pasująca para nie wystarcza, aby dowieść symetrii całej figury. Dla wielokąta sprawdź pary przeciwległych wierzchołków i odpowiadające im boki."]},
+      {"heading": "Które figury mają środek symetrii?", "paragraphs": ["Odcinek ma środek symetrii w połowie długości. Równoległobok, prostokąt, romb i kwadrat mają go w punkcie przecięcia przekątnych. Koło i okrąg mają środek symetrii w swoim środku.", "Trójkąt nie ma środka symetrii. Dotyczy to także trójkąta równobocznego: ma on osie symetrii, ale po obrocie o 180° nie pokrywa się z położeniem początkowym. Oś symetrii jest prostą, a środek symetrii punktem — to różne pojęcia."]},
+      {"heading": "Środek symetrii w układzie współrzędnych", "paragraphs": ["Aby znaleźć środek odcinka o końcach A i A′, oblicz średnią współrzędnych x oraz średnią współrzędnych y. Dla A = (2, 3) i A′ = (8, 9) otrzymujesz S = (5, 6). Jeśli znasz S i A, współrzędne A′ obliczysz, odejmując współrzędne A od podwojonych współrzędnych S."]}
+    ],
+    "exercises": [
+      {"question": "Wyznacz środek symetrii punktów A = (2, 3) i A′ = (8, 9).", "steps": ["Oblicz (2 + 8) : 2 = 5.", "Oblicz (3 + 9) : 2 = 6.", "Od punktu S do obu końców przesunięcia mają tę samą długość i przeciwne zwroty."], "answer": "S = (5, 6)."},
+      {"question": "Znajdź obraz punktu A = (1, 4) względem S = (3, 2).", "steps": ["Współrzędna x obrazu: 2 · 3 − 1 = 5.", "Współrzędna y obrazu: 2 · 2 − 4 = 0.", "Średnie współrzędnych A i A′ wynoszą 3 i 2."], "answer": "A′ = (5, 0)."},
+      {"question": "Czy trójkąt równoboczny ma środek symetrii?", "steps": ["Wyobraź sobie obrót o pół obrotu, czyli 180°.", "Wierzchołki obróconego trójkąta nie pokrywają się z wierzchołkami wyjściowymi."], "answer": "Nie. Trójkąt równoboczny ma trzy osie symetrii, ale nie ma środka symetrii."}
+    ],
+    "faq": [{"question": "Gdzie jest środek symetrii prostokąta?", "answer": "W punkcie przecięcia jego przekątnych. Ten punkt jest jednocześnie środkiem obu przekątnych."}, {"question": "Czy środek symetrii musi należeć do figury?", "answer": "Nie. Środek okręgu jest jego środkiem symetrii, ale nie leży na okręgu. Należy natomiast do koła."}],
+    "related": [{"href": "/lekcja/l8-line-symmetry", "label": "Symetria względem prostej"}, {"href": "/lekcja/l4-lines-segments", "label": "Odcinek i jego końce"}]
+  },
+  "/dzial/g5-natural-properties": {
+    "queries": ["własności liczb naturalnych", "własności liczb naturalnych klasa 5"],
+    "title": "Własności liczb naturalnych – klasa 5 | Zadania i przykłady",
+    "description": "Własności liczb naturalnych w klasie 5: dzielniki, wielokrotności, cechy podzielności, liczby pierwsze, NWD i NWW. Przykłady i zadania z rozwiązaniami.",
+    "heading": "Własności liczb naturalnych – klasa 5",
+    "introduction": "Poznaj dzielniki, wielokrotności, cechy podzielności i liczby pierwsze. Zobacz, jak rozkładać liczby na czynniki oraz obliczać NWD i NWW, a następnie przećwicz każdy temat w lekcjach tego działu.",
+    "sections": [
+      {"heading": "Liczby naturalne, dzielniki i wielokrotności", "paragraphs": ["Liczby naturalne służą między innymi do liczenia przedmiotów. W tym materiale przyjmujemy zapis 0, 1, 2, 3, …; w zadaniach wymagających liczb dodatnich zaczynamy od 1. Dodawanie i mnożenie liczb naturalnych daje liczbę naturalną, ale odejmowanie i dzielenie nie zawsze: 3 − 5 jest ujemne, a 3 : 2 nie jest liczbą naturalną.", "Dodatni dzielnik liczby dzieli ją bez reszty. Dzielniki 12 to 1, 2, 3, 4, 6 i 12. Wielokrotności 12 otrzymujemy przez mnożenie 12 przez kolejne liczby naturalne: 0, 12, 24, 36, … . Dzielników dodatniej liczby jest skończenie wiele, a jej wielokrotności nieskończenie wiele."]},
+      {"heading": "Cechy podzielności przez 2, 3, 5, 9 i 10", "paragraphs": ["Liczba jest podzielna przez 2, gdy jej cyfra jedności to 0, 2, 4, 6 lub 8. Przez 5 dzielą się liczby zakończone cyfrą 0 lub 5, a przez 10 liczby zakończone zerem.", "O podzielności przez 3 i 9 decyduje suma cyfr. Dla 345 suma wynosi 3 + 4 + 5 = 12, więc 345 jest podzielne przez 3, ale nie przez 9. Sama ostatnia cyfra nie wystarczy do sprawdzenia tych dwóch cech."]},
+      {"heading": "Liczby pierwsze i złożone", "paragraphs": ["Liczba pierwsza jest większa od 1 i ma dokładnie dwa dodatnie dzielniki: 1 i samą siebie. Przykłady to 2, 3, 5, 7, 11 i 13. Liczba złożona jest większa od 1 i ma więcej niż dwa dodatnie dzielniki, na przykład 12. Liczby 0 i 1 nie są ani pierwsze, ani złożone."]},
+      {"heading": "Jak obliczać NWD i NWW?", "paragraphs": ["NWD to największy wspólny dzielnik. Użyj go, gdy dzielisz dwie ilości na jednakowe, możliwie duże grupy bez reszty. NWW to najmniejsza wspólna dodatnia wielokrotność. Pomaga ustalić, kiedy dwa powtarzające się zdarzenia wystąpią jednocześnie.", "Możesz wypisać dzielniki lub wielokrotności, a dla większych liczb zastosować rozkład na czynniki pierwsze. Przy NWD wybieraj wspólne czynniki w najmniejszych liczbach wystąpień. Przy NWW uwzględnij wszystkie czynniki w największych liczbach wystąpień."]}
+    ],
+    "exercises": [
+      {"question": "Czy 4572 dzieli się przez 3 i przez 9?", "steps": ["Dodaj cyfry: 4 + 5 + 7 + 2 = 18.", "18 dzieli się bez reszty przez 3 i przez 9."], "answer": "4572 jest podzielne zarówno przez 3, jak i przez 9."},
+      {"question": "Oblicz NWD(18, 24).", "steps": ["Dzielniki 18: 1, 2, 3, 6, 9, 18.", "Dzielniki 24: 1, 2, 3, 4, 6, 8, 12, 24.", "Wspólne dzielniki to 1, 2, 3 i 6. Wybierz największy."], "answer": "NWD(18, 24) = 6."},
+      {"question": "Dzwonki dzwonią co 6 i co 8 minut. Za ile minut zadzwonią znów razem?", "steps": ["Dodatnie wielokrotności 6: 6, 12, 18, 24, … .", "Dodatnie wielokrotności 8: 8, 16, 24, … .", "Pierwsza wspólna wartość to 24."], "answer": "Za 24 minuty, ponieważ NWW(6, 8) = 24."}
+    ],
+    "faq": [{"question": "Czy 1 jest liczbą pierwszą?", "answer": "Nie. Ma tylko jeden dodatni dzielnik, a liczba pierwsza musi mieć dokładnie dwa."}, {"question": "Czym różnią się NWD i NWW?", "answer": "NWD dzieli obie liczby bez reszty i jest największą taką liczbą. NWW jest podzielne przez obie liczby i jest najmniejszą dodatnią liczbą o tej własności."}],
+    "related": [{"href": "/lekcja/l5-divisors", "label": "Dzielniki liczb naturalnych"}, {"href": "/lekcja/l5-divisibility", "label": "Cechy podzielności"}, {"href": "/lekcja/l5-factorization-nwd-nww", "label": "Rozkład na czynniki pierwsze, NWD i NWW"}]
+  },
+  "/lekcja/l4-decimal-system": {
+    "queries": ["co to jest cyfra jedności"],
+    "title": "Co to jest cyfra jedności? | Definicja i przykłady",
+    "description": "Cyfra jedności to ostatnia cyfra liczby naturalnej. Sprawdź, jak ją znaleźć, czym różni się od cyfry dziesiątek i jaką ma wartość. Zadania z odpowiedziami.",
+    "heading": "Co to jest cyfra jedności? System dziesiątkowy",
+    "introduction": "Cyfra jedności zajmuje pierwsze miejsce od prawej w zapisie liczby naturalnej. W liczbie 347 cyfrą jedności jest 7, cyfrą dziesiątek 4, a cyfrą setek 3.",
+    "sections": [
+      {"heading": "Jak znaleźć cyfrę jedności?", "paragraphs": ["W liczbie naturalnej spójrz na ostatnią cyfrę po prawej stronie. W liczbie 82 jest nią 2, w 150 jest nią 0, a w liczbie jednocyfrowej 6 jest nią 6. W zapisie dziesiętnym z przecinkiem cyfra jedności stoi bezpośrednio przed przecinkiem: w 24,7 jest nią 4.", "Nie myl cyfry jedności z liczbą wszystkich pojedynczych elementów. Zbiór 47 patyczków zawiera 47 pojedynczych patyczków, ale cyfra jedności liczby 47 to 7. Pozostałe 40 elementów tworzy cztery pełne dziesiątki."]},
+      {"heading": "Cyfra a jej wartość w liczbie", "paragraphs": ["Cyfry to znaki od 0 do 9, z których zapisujemy liczby. Ta sama cyfra może oznaczać różną wartość: w 555 pierwsza 5 oznacza 500, druga 50, a ostatnia 5. Kolejne miejsca od prawej to jedności, dziesiątki, setki, tysiące.", "System jest dziesiątkowy, ponieważ dziesięć jednostek jednego rzędu tworzy jednostkę następnego rzędu. Dziesięć jedności to dziesiątka, a dziesięć dziesiątek to setka. Rozkład 4582 = 4000 + 500 + 80 + 2 pokazuje wartość każdej cyfry."]},
+      {"heading": "Do czego przydaje się cyfra jedności?", "paragraphs": ["Pozwala szybko ustalić, czy liczba naturalna jest parzysta: kończy się wtedy na 0, 2, 4, 6 lub 8. Liczba zakończona na 0 lub 5 dzieli się przez 5. Cyfra jedności przydaje się też w działaniach pisemnych, gdzie jedności zapisujemy pod jednościami."]}
+    ],
+    "exercises": [
+      {"question": "Jaka jest cyfra jedności liczby 708?", "steps": ["Przeczytaj cyfry od prawej: 8, 0, 7.", "Pierwsza z nich zajmuje miejsce jedności."], "answer": "Cyfra jedności to 8."},
+      {"question": "Podaj cyfrę jedności i cyfrę dziesiątek liczby 150.", "steps": ["Ostatnia cyfra to 0 — oznacza jedności.", "Przed nią stoi 5 — oznacza pięć dziesiątek, czyli 50."], "answer": "Cyfra jedności: 0. Cyfra dziesiątek: 5."},
+      {"question": "Jaka jest wartość cyfry 3 w liczbie 632?", "steps": ["Cyfra 2 zajmuje miejsce jedności.", "Cyfra 3 stoi o jedno miejsce dalej, na pozycji dziesiątek.", "Oblicz 3 · 10 = 30."], "answer": "Cyfra 3 ma wartość 30."}
+    ],
+    "faq": [{"question": "Czy cyfrą jedności może być zero?", "answer": "Tak. Na przykład w liczbach 20, 150 i 3000 cyfra jedności to 0."}, {"question": "Gdzie jest cyfra jedności w liczbie 12,35?", "answer": "Bezpośrednio przed przecinkiem, czyli jest nią 2. Cyfry 3 i 5 po przecinku oznaczają dziesiąte i setne części jedności."}],
+    "related": [{"href": "/lekcja/l2-tens-ones", "label": "Dziesiątki i jedności – klasa 2"}, {"href": "/dzial/g5-natural-properties", "label": "Własności liczb naturalnych i podzielność"}]
+  },
+  "/lekcja/l8-powers-roots-operations": {
+    "queries": ["pierwiastki"],
+    "title": "Pierwiastki – klasa 8 | Zadania z rozwiązaniami",
+    "description": "Pierwiastki w klasie 8: definicja, wyłączanie czynnika, dodawanie i mnożenie. Poznaj przykłady i zadania z rozwiązaniami krok po kroku.",
+    "heading": "Pierwiastki – klasa 8, zadania z rozwiązaniami",
+    "introduction": "Pierwiastek kwadratowy z liczby nieujemnej to nieujemna liczba, której kwadrat daje liczbę pod pierwiastkiem. Na przykład √49 = 7, ponieważ 7² = 49.",
+    "sections": [
+      {"heading": "Pierwiastek kwadratowy i sześcienny", "paragraphs": ["Zapis √a oznacza pierwiastek kwadratowy. Dla liczb rzeczywistych a musi być nieujemne, a wynik również jest nieujemny. Dlatego √36 = 6, a nie −6. Równanie x² = 36 ma natomiast dwa rozwiązania: 6 i −6. To inne pytanie niż obliczenie √36.", "Pierwiastek sześcienny ∛a to liczba, której trzecia potęga wynosi a. Może dotyczyć także liczb ujemnych: ∛(−8) = −2, ponieważ (−2)³ = −8. W obu przypadkach sprawdzaj wynik przez potęgowanie."]},
+      {"heading": "Wyłączanie czynnika przed znak pierwiastka", "paragraphs": ["Szukaj kwadratu liczby naturalnej będącego dzielnikiem liczby pod pierwiastkiem. Ponieważ 72 = 36 · 2, mamy √72 = √36 · √2 = 6√2. Największy możliwy kwadrat skraca liczbę potrzebnych kroków.", "Możesz też włączyć dodatni czynnik pod pierwiastek: 3√5 = √9 · √5 = √45. Przed włączeniem czynnika pod pierwiastek kwadratowy trzeba go podnieść do kwadratu."]},
+      {"heading": "Dodawanie, mnożenie i szacowanie pierwiastków", "paragraphs": ["Dodawaj współczynniki przy jednakowych pierwiastkach: 3√2 + 5√2 = 8√2. Wyrażeń √2 + √3 nie wolno zastąpić przez √5. Najpierw uprość pierwiastki, jeśli nie są jednakowe: √8 + √18 = 2√2 + 3√2 = 5√2.", "Dla a i b nieujemnych można stosować √a · √b = √(a · b). Przy dzieleniu dodatkowo b musi być dodatnie. Aby oszacować √20, znajdź sąsiednie kwadraty: 16 < 20 < 25, więc 4 < √20 < 5."]}
+    ],
+    "exercises": [
+      {"question": "Uprość √108.", "steps": ["Rozłóż 108 = 36 · 3.", "Zapisz √108 = √36 · √3.", "Oblicz √36 = 6."], "answer": "√108 = 6√3."},
+      {"question": "Oblicz √8 + √18.", "steps": ["√8 = √(4 · 2) = 2√2.", "√18 = √(9 · 2) = 3√2.", "Dodaj współczynniki: (2 + 3)√2."], "answer": "√8 + √18 = 5√2."},
+      {"question": "Między jakimi kolejnymi liczbami całkowitymi leży √50?", "steps": ["7² = 49, a 8² = 64.", "49 < 50 < 64.", "Porównaj pierwiastki tych liczb."], "answer": "7 < √50 < 8."}
+    ],
+    "faq": [{"question": "Czy √9 ma dwa wyniki?", "answer": "Nie. √9 = 3. Dwa rozwiązania, 3 i −3, ma równanie x² = 9."}, {"question": "Czy można dodawać liczby pod pierwiastkami?", "answer": "Nie ma takiej ogólnej reguły. Na przykład √9 + √16 = 3 + 4 = 7, natomiast √(9 + 16) = √25 = 5."}],
+    "related": [{"href": "/lekcja/l7-square-roots", "label": "Pierwiastki – podstawy z klasy 7"}, {"href": "/lekcja/l7-natural-powers", "label": "Potęgi o wykładniku naturalnym"}]
+  },
+  "/lekcja/l4-lines-segments": {
+    "queries": ["co to jest odcinek"],
+    "title": "Co to jest odcinek? | Definicja, długość i przykłady",
+    "description": "Odcinek to część prostej między dwoma punktami wraz z końcami. Poznaj oznaczenia, mierzenie długości i różnice między odcinkiem, prostą a półprostą.",
+    "heading": "Co to jest odcinek? Definicja i przykłady",
+    "introduction": "Odcinek to część prostej pomiędzy dwoma punktami wraz z tymi punktami. Punkty nazywamy końcami odcinka, na przykład A i B, a odcinek oznaczamy AB.",
+    "sections": [
+      {"heading": "Odcinek AB i jego długość", "paragraphs": ["Odcinek ma dwa końce i określoną długość. Narysuj punkty A i B, a następnie połącz je przy linijce. Zaznaczony prosty fragment jest odcinkiem AB. Zapis BA oznacza ten sam odcinek — zmiana kolejności liter nie zmienia jego długości.", "Długość odcinka wyrażamy w jednostkach, na przykład w milimetrach lub centymetrach. Możesz zapisać |AB| = 5 cm. Sam odcinek jest figurą geometryczną, a 5 cm to jego długość."]},
+      {"heading": "Jak zmierzyć i narysować odcinek?", "paragraphs": ["Przyłóż zero podziałki linijki do jednego końca odcinka. Linijka powinna leżeć wzdłuż niego. Odczytaj wartość przy drugim końcu, pamiętając o jednostce. Początek plastikowej linijki nie zawsze pokrywa się z zerem skali.", "Aby narysować odcinek długości 4 cm, zaznacz punkt przy 0 oraz punkt przy 4 cm i połącz je wzdłuż linijki. Jeśli jeden koniec leży na podziałce 2 cm, a drugi na 7 cm, długość wynosi 7 cm − 2 cm = 5 cm."]},
+      {"heading": "Odcinek, półprosta i prosta — różnice", "paragraphs": ["Odcinek ma dwa końce. Półprosta ma początek i biegnie bez końca w jednym kierunku. Prosta nie ma końców i biegnie bez końca w obie strony. Rysunek prostej na kartce jest tylko jej fragmentem.", "Środek odcinka dzieli go na dwie równe części. Jeśli AB ma 10 cm i S jest jego środkiem, to AS i SB mają po 5 cm. Przy dodawaniu długości sprawdź, czy punkt pośredni rzeczywiście leży między końcami odcinka."]}
+    ],
+    "exercises": [
+      {"question": "Końce odcinka wypadają na podziałkach 3 cm i 9 cm. Jaka jest jego długość?", "steps": ["Odczytaj większą i mniejszą wartość podziałki.", "Oblicz różnicę: 9 cm − 3 cm = 6 cm."], "answer": "Odcinek ma długość 6 cm."},
+      {"question": "S jest środkiem odcinka AB długości 8 cm. Ile wynosi AS?", "steps": ["Środek dzieli odcinek na dwie części tej samej długości.", "Oblicz 8 cm : 2 = 4 cm."], "answer": "AS ma 4 cm."},
+      {"question": "Punkt C leży między A i B. AC = 3 cm, CB = 5 cm. Oblicz AB.", "steps": ["Odcinki AC i CB razem tworzą cały odcinek AB.", "Dodaj długości: 3 cm + 5 cm = 8 cm."], "answer": "AB ma 8 cm."}
+    ],
+    "faq": [{"question": "Ile końców ma odcinek?", "answer": "Dwa. Oba należą do odcinka."}, {"question": "Czy odcinek może być zakrzywiony?", "answer": "Nie. Odcinek jest częścią prostej. Linia zakrzywiona łącząca dwa punkty nie jest odcinkiem."}],
+    "related": [{"href": "/lekcja/l5-lines-angles", "label": "Płaszczyzna, proste i półproste – klasa 5"}, {"href": "/lekcja/l8-center-symmetry", "label": "Środek odcinka i środek symetrii"}]
+  },
+  "/lekcja/l5-lines-angles": {
+    "queries": ["płaszczyzna proste i półproste klasa 5"],
+    "title": "Płaszczyzna, proste i półproste – klasa 5 | Przykłady",
+    "description": "Płaszczyzna, prosta, półprosta i odcinek w klasie 5. Poznaj definicje, oznaczenia, proste równoległe i prostopadłe oraz zadania z odpowiedziami.",
+    "heading": "Płaszczyzna, proste i półproste – klasa 5",
+    "introduction": "Płaszczyznę wyobrażamy sobie jako płaską powierzchnię rozciągającą się bez końca. Na niej zaznaczamy punkty, rysujemy fragmenty prostych, półprostych, odcinki i kąty.",
+    "sections": [
+      {"heading": "Punkty i proste na płaszczyźnie", "paragraphs": ["Kartka lub tablica pomaga wyobrazić sobie płaszczyznę, ale ma brzegi. Płaszczyzna geometryczna nie ma brzegów. Punkt opisuje położenie i nie ma wymiarów; kropka na rysunku tylko go przedstawia. Punkty oznaczamy wielkimi literami, na przykład A, B i C.", "Przez dwa różne punkty przechodzi dokładnie jedna prosta. Możesz nazwać ją prostą AB lub małą literą, na przykład k. Prosta nie ma początku ani końca. Nie mierzymy jej całej długości, bo rozciąga się nieskończenie daleko."]},
+      {"heading": "Jak rozpoznać półprostą i odcinek?", "paragraphs": ["Punkt A dzieli prostą na dwie półproste o wspólnym początku A. Półprosta AB zaczyna się w A i biegnie przez B dalej bez końca. Kolejność liter ma znaczenie: półprosta BA zaczyna się w B i biegnie w stronę A.", "Odcinek AB obejmuje fragment między A i B wraz z oboma końcami. Odcinki AB i BA są identyczne. Na schematach końce oznacza się punktami, a dalszy kierunek półprostej często strzałką. O rozpoznaniu figury decyduje też opis zadania, ponieważ każdy rysunek ma ograniczone rozmiary."]},
+      {"heading": "Proste równoległe, prostopadłe i kąty", "paragraphs": ["Dwie różne proste na płaszczyźnie są równoległe, gdy nie mają punktów wspólnych. Zapisujemy k ∥ l. Proste prostopadłe przecinają się pod kątem prostym, czyli 90°; zapisujemy k ⟂ l. Nie każde przecinające się proste są prostopadłe.", "Dwie półproste o wspólnym początku są ramionami kąta, a ich początek jest jego wierzchołkiem. W nazwie kąta ABC środkowa litera B wskazuje wierzchołek. Do sprawdzania kąta prostego użyj ekierki, a do pomiaru innych kątów kątomierza."]}
+    ],
+    "exercises": [
+      {"question": "Ile prostych można poprowadzić przez dwa różne punkty A i B?", "steps": ["Zaznacz oba punkty.", "Ustaw linijkę tak, aby jej krawędź przechodziła przez A i B."], "answer": "Dokładnie jedną prostą."},
+      {"question": "Czym różnią się półproste AB i BA?", "steps": ["W półprostej AB początkiem jest A, a B wskazuje kierunek.", "W półprostej BA początkiem jest B, a A wskazuje kierunek."], "answer": "Mają różne początki i przeciwne kierunki, więc nie są tą samą półprostą."},
+      {"question": "Proste przecinają się pod kątem 90°. Jak je nazywamy?", "steps": ["90° to kąt prosty.", "Proste tworzące kąt prosty są prostopadłe."], "answer": "To proste prostopadłe."}
+    ],
+    "faq": [{"question": "Czy prosta ma dwa końce?", "answer": "Nie. Dwa końce ma odcinek. Prosta rozciąga się bez końca w obu kierunkach."}, {"question": "Czy dwie różne proste na płaszczyźnie mogą mieć dwa punkty wspólne?", "answer": "Nie. Przez dwa różne punkty przechodzi jedna prosta, więc takie proste musiałyby się pokrywać."}],
+    "related": [{"href": "/lekcja/l4-lines-segments", "label": "Co to jest odcinek i jak go mierzyć?"}, {"href": "/dzial/g5-plane-figures", "label": "Wszystkie lekcje o figurach na płaszczyźnie"}]
+  },
+  "/lekcja/l7-solve-linear-equations": {
+    "queries": ["równania klasa 7"],
+    "title": "Równania – klasa 7 | Przykłady krok po kroku",
+    "description": "Naucz się rozwiązywać równania w klasie 7. Przykłady z niewiadomą, nawiasami i ułamkami, sprawdzanie wyników oraz zadania z rozwiązaniami.",
+    "heading": "Równania – klasa 7, przykłady krok po kroku",
+    "introduction": "Rozwiązać równanie to znaleźć wszystkie wartości niewiadomej, dla których lewa i prawa strona są równe. W równaniu 3x + 4 = 25 rozwiązaniem jest x = 7, bo 3 · 7 + 4 = 25.",
+    "sections": [
+      {"heading": "Co wolno zrobić po obu stronach równania?", "paragraphs": ["Wyobraź sobie wagę w równowadze. Do obu stron równania możesz dodać tę samą liczbę lub to samo wyrażenie albo je odjąć. Możesz także pomnożyć lub podzielić obie strony przez tę samą liczbę różną od zera. W ten sposób zachowujesz równość.", "Zapis o przenoszeniu wyrazu na drugą stronę ze zmienionym znakiem jest skrótem odejmowania lub dodawania tego wyrazu po obu stronach. W równaniu x + 5 = 12 odejmujesz 5 po obu stronach, otrzymując x = 7."]},
+      {"heading": "Jak rozwiązać równanie krok po kroku?", "paragraphs": ["Najpierw usuń nawiasy zgodnie z rozdzielnością mnożenia. Zredukuj wyrazy podobne, potem zbierz wyrazy z x po jednej stronie i liczby po drugiej. Podziel obie strony przez współczynnik przy x, jeśli jest różny od zera.", "Jeśli występują ułamki o liczbowych mianownikach, możesz pomnożyć całe równanie przez wspólną wielokrotność mianowników. Pamiętaj o każdym składniku po obu stronach. Na koniec podstaw wynik do równania początkowego, ponieważ to ono określa warunki zadania."]},
+      {"heading": "Najczęstsze błędy i szczególne przypadki", "paragraphs": ["Uważaj na minus przed nawiasem: −(x − 3) = −x + 3. Przy zapisie 2(x + 4) trzeba pomnożyć przez 2 oba składniki, otrzymując 2x + 8. Nie dziel przez zero i nie pomijaj sprawdzenia.", "Nie każde równanie ma jedno rozwiązanie. Po uproszczeniu x + 1 = x + 2 otrzymujesz 1 = 2, więc nie ma rozwiązania. Z równania 2(x + 1) = 2x + 2 wynika 2 = 2, więc każda liczba rzeczywista jest rozwiązaniem."]}
+    ],
+    "exercises": [
+      {"question": "Rozwiąż 3x + 4 = 25.", "steps": ["Odejmij 4 od obu stron: 3x = 21.", "Podziel obie strony przez 3: x = 7.", "Sprawdź: 3 · 7 + 4 = 25."], "answer": "x = 7."},
+      {"question": "Rozwiąż 2(x − 3) = x + 5.", "steps": ["Usuń nawias: 2x − 6 = x + 5.", "Odejmij x i dodaj 6 po obu stronach: x = 11.", "Sprawdź: 2 · (11 − 3) = 16 oraz 11 + 5 = 16."], "answer": "x = 11."},
+      {"question": "Rozwiąż x : 3 + 2 = 5.", "steps": ["Odejmij 2 od obu stron: x : 3 = 3.", "Pomnóż obie strony przez 3: x = 9.", "Sprawdź: 9 : 3 + 2 = 3 + 2 = 5."], "answer": "x = 9."}
+    ],
+    "faq": [{"question": "Jak sprawdzić rozwiązanie równania?", "answer": "Podstaw otrzymaną liczbę za niewiadomą w równaniu początkowym. Oblicz osobno obie strony i sprawdź, czy są równe."}, {"question": "Czy zawsze zmieniam znak przy przenoszeniu wyrazu?", "answer": "Zmiana znaku wynika z dodania lub odjęcia tego wyrazu po obu stronach. Nie stosuj tej reguły do przenoszenia czynnika: na przykład z 3x = 12 otrzymujesz x = 12 : 3."}],
+    "related": [{"href": "/lekcja/l7-equations-both-sides", "label": "Równania z niewiadomą po obu stronach"}, {"href": "/lekcja/l7-equation-word-problems", "label": "Zadania tekstowe z równaniami"}]
+  },
+  "/lekcja/l5-negative-number-line": {
+    "queries": ["liczby dodatnie i ujemne"],
+    "title": "Liczby dodatnie i ujemne | Oś liczbowa i zadania",
+    "description": "Poznaj liczby dodatnie i ujemne, ich położenie na osi, porównywanie i liczby przeciwne. Przykłady z temperaturą oraz zadania z rozwiązaniami.",
+    "heading": "Liczby dodatnie i ujemne – przykłady i oś liczbowa",
+    "introduction": "Liczby dodatnie są większe od zera, a liczby ujemne mniejsze od zera. Na osi liczbowej dodatnie leżą po prawej stronie zera, a ujemne po lewej. Zero nie jest ani dodatnie, ani ujemne.",
+    "sections": [
+      {"heading": "Gdzie spotykamy liczby dodatnie i ujemne?", "paragraphs": ["Temperatura +4°C oznacza cztery stopnie powyżej zera, a −4°C cztery stopnie poniżej zera. Podobnie opisujemy piętra podziemne, wysokości poniżej poziomu morza lub ujemny stan konta. Znak plus przed dodatnią liczbą często pomijamy: +5 = 5.", "Liczby całkowite obejmują liczby naturalne i liczby do nich przeciwne: …, −3, −2, −1, 0, 1, 2, 3, … . Dodatnie i ujemne mogą być też ułamki, na przykład 0,5 i −0,5, ale nie są one liczbami całkowitymi."]},
+      {"heading": "Jak porównywać liczby na osi?", "paragraphs": ["Na osi liczbowej wartości rosną w prawo. Dlatego −2 > −7, chociaż 2 < 7. Wśród liczb ujemnych większa jest ta bliżej zera. Każda liczba dodatnia jest większa od każdej ujemnej, a zero jest większe od wszystkich liczb ujemnych.", "Ustal stałą odległość między kolejnymi jednostkami osi i zaznacz zero. Przesuwając się o trzy jednostki w lewo, docierasz do −3, a o trzy w prawo do 3. Nie zmieniaj wielkości podziałki w obrębie tej samej osi."]},
+      {"heading": "Liczby przeciwne i odległość od zera", "paragraphs": ["Liczby przeciwne leżą po przeciwnych stronach zera i w tej samej odległości od niego, na przykład 6 i −6. Ich suma wynosi zero. Liczbą przeciwną do zera jest zero.", "Wartość bezwzględna oznacza odległość od zera: |−6| = 6 i |6| = 6. Odległość nie jest ujemna. Przy dodawaniu liczb o różnych znakach możesz poruszać się po osi: start z −3 i pięć kroków w prawo daje −3 + 5 = 2."]}
+    ],
+    "exercises": [
+      {"question": "Uporządkuj rosnąco liczby 3, −5, 0 i −2.", "steps": ["Najbardziej na lewo leży −5, następnie −2.", "Po prawej od liczb ujemnych jest 0, a dalej 3."], "answer": "−5 < −2 < 0 < 3."},
+      {"question": "Temperatura wynosiła 2°C i spadła o 6°C. Ile wynosi teraz?", "steps": ["Zapisz zmianę jako odejmowanie: 2 − 6.", "Od 2 przesuń się o 2 do zera, a potem jeszcze o 4 w lewo."], "answer": "Temperatura wynosi −4°C."},
+      {"question": "Podaj liczbę przeciwną do −8 i odległość −8 od zera.", "steps": ["Liczba przeciwna leży po drugiej stronie zera w tej samej odległości.", "Od −8 do 0 jest osiem jednostek."], "answer": "Liczba przeciwna to 8, a odległość od zera wynosi 8."}
+    ],
+    "faq": [{"question": "Czy zero jest liczbą dodatnią?", "answer": "Nie. Zero nie jest ani dodatnie, ani ujemne. Jest natomiast liczbą nieujemną i niedodatnią."}, {"question": "Która liczba jest większa: −3 czy −8?", "answer": "−3 jest większe, bo na osi liczbowej leży bardziej na prawo niż −8. Można to porównać z temperaturą: −3°C to cieplej niż −8°C."}],
+    "related": [{"href": "/lekcja/l5-compare-integers", "label": "Porównywanie liczb całkowitych"}, {"href": "/lekcja/l5-add-sub-integers", "label": "Dodawanie i odejmowanie liczb całkowitych"}, {"href": "/lekcja/l5-mul-div-integers", "label": "Mnożenie i dzielenie liczb całkowitych"}]
+  }
+}

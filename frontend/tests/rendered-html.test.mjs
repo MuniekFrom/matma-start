@@ -79,6 +79,18 @@ const seoLesson = {
   exerciseCount: 10,
 };
 
+const searchGuides = JSON.parse(await readFile(new URL("../content/search-guides.json", import.meta.url), "utf8"));
+const guideApiResponses = {};
+for (const path of Object.keys(searchGuides)) {
+  const id = path.split("/").at(-1);
+  const gradeNumber = Number(id[1]);
+  const topic = { ...seoTopic, id: path.startsWith("/dzial/") ? id : `g${gradeNumber}-guide-${id}`, gradeNumber };
+  const lesson = { ...seoLesson, id, topicId: topic.id };
+  guideApiResponses[`/api/topics/${topic.id}`] = topic;
+  guideApiResponses[`/api/topics/${topic.id}/lessons`] = [lesson];
+  if (path.startsWith("/lekcja/")) guideApiResponses[`/api/lessons/${id}`] = lesson;
+}
+
 async function withMockedPublicApi(action) {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
@@ -86,6 +98,7 @@ async function withMockedPublicApi(action) {
     if (requestUrl.origin !== testApiOrigin) return originalFetch(input, init);
 
     const responses = {
+      ...guideApiResponses,
       "/api/grades/4/topics": [seoTopic],
       "/api/topics/g4-fractions": seoTopic,
       "/api/topics/g4-fractions/lessons": [seoLesson],
@@ -232,7 +245,7 @@ test("keeps starter preview code out of the finished product", async () => {
     readFile(new URL("../app/redesign.css", import.meta.url), "utf8"),
     readFile(new URL("../app/mapa-postepu/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../lib/api.ts", import.meta.url), "utf8"),
-    readFile(new URL("../app/lekcja/[lessonId]/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/lekcja/[lessonId]/LessonView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/zeszyt-bledow/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/medale/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/profil/page.tsx", import.meta.url), "utf8"),
@@ -322,4 +335,76 @@ test("keeps starter preview code out of the finished product", async () => {
 
   await assert.rejects(access(new URL("app/_sites-preview/SkeletonPreview.tsx", templateRoot)));
   await assert.rejects(access(new URL("public/_sites-preview", templateRoot)));
+});
+
+function htmlText(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+}
+
+// Inspect actual HTML, excluding scripts/RSC payloads: the crawler must receive visible content.
+for (const [path, guide] of Object.entries(searchGuides)) {
+  test(`renders Search Console content and metadata in initial HTML: ${path}`, async () => {
+    await withMockedPublicApi(async () => {
+      const response = await renderPath(path);
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      const visibleHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+      assert.equal((visibleHtml.match(/<h1\b/g) ?? []).length, 1);
+      assert.ok(visibleHtml.includes(`<h1>${guide.heading}</h1>`));
+      assert.ok(visibleHtml.includes(guide.introduction));
+      assert.ok(visibleHtml.includes(`<title>${guide.title}</title>`));
+      assert.match(visibleHtml, new RegExp(`<meta[^>]+name="description"[^>]+content="${escaped(guide.description)}"`));
+      assert.match(visibleHtml, new RegExp(`<link[^>]+rel="canonical"[^>]+href="${escaped(normalizedTestSiteUrl + path)}"`));
+      assert.ok(visibleHtml.includes(`property="og:title" content="${guide.title}"`));
+      assert.ok(visibleHtml.includes(`name="twitter:description" content="${guide.description}"`));
+      for (const section of guide.sections) {
+        assert.ok(visibleHtml.includes(section.heading));
+        for (const paragraph of section.paragraphs) assert.ok(visibleHtml.includes(htmlText(paragraph)));
+      }
+      for (const exercise of guide.exercises) {
+        assert.ok(visibleHtml.includes(htmlText(exercise.question)));
+        assert.ok(visibleHtml.includes(htmlText(exercise.answer)));
+        for (const step of exercise.steps) assert.ok(visibleHtml.includes(htmlText(step)));
+      }
+      for (const faq of guide.faq) {
+        assert.ok(visibleHtml.includes(htmlText(faq.question)));
+        assert.ok(visibleHtml.includes(htmlText(faq.answer)));
+      }
+      for (const link of guide.related) assert.ok(visibleHtml.includes(`href="${link.href}"`));
+      const graph = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+        .flatMap(match => JSON.parse(match[1])["@graph"] ?? []);
+      const resource = graph.find(item => item.url === normalizedTestSiteUrl + path);
+      assert.equal(resource?.name, guide.heading);
+      assert.equal(resource?.description, guide.description);
+      assert.doesNotMatch(visibleHtml, /Przygotowuję lekcję|Przygotowuję materiał|noindex/);
+      if (path.startsWith("/lekcja/")) assert.ok(visibleHtml.includes(`href="/cwiczenia/${path.split("/").at(-1)}?nr=1"`));
+    });
+  });
+}
+
+test("preserves unavailable metadata and does not publish guides when the API has no lesson", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("Unavailable", { status: 503 });
+  try {
+    const response = await renderPath("/lekcja/l2-tens-ones");
+    const html = await response.text();
+    assert.match(html, /noindex/);
+    assert.match(html, /Nie udało się otworzyć lekcji/);
+    assert.doesNotMatch(html, /id="rozszerzenie"/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("covers the ten agreed queries with existing curriculum routes and valid related links", async () => {
+  const queries = Object.values(searchGuides).flatMap(guide => guide.queries);
+  assert.equal(queries.length, 10);
+  assert.equal(new Set(queries).size, 10);
+  const curriculum = await readFile(new URL("../../backend/src/main/java/pl/matematykapodstawowka/curriculum/CurriculumService.java", import.meta.url), "utf8");
+  for (const [path, guide] of Object.entries(searchGuides)) {
+    for (const route of [path, ...guide.related.map(link => link.href)]) {
+      assert.match(route, /^\/(lekcja|dzial)\/[a-z0-9-]+$/);
+      assert.ok(curriculum.includes('"' + route.split("/").at(-1) + '"'), route);
+    }
+  }
 });

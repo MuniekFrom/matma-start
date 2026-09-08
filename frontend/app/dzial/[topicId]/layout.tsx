@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StructuredData } from "../../../components/StructuredData";
 import { getTopicBundle } from "../../../lib/curriculum-seo";
 import { breadcrumbs, detailMetadata, organization, typicalAgeRange, unavailableMetadata } from "../../../lib/seo";
+import { getSearchGuide } from "../../../lib/search-guides";
 import { getSiteUrl } from "../../../lib/site-url";
 
 type TopicLayoutProps = {
@@ -19,9 +20,10 @@ export async function generateMetadata({ params }: TopicLayoutProps): Promise<Me
   if (!bundle) return unavailableMetadata("Dział matematyki | Matma Start");
 
   const { topic, lessons } = bundle;
+  const guide = getSearchGuide(`/dzial/${topicId}`);
   return detailMetadata(
-    `${topic.title} – matematyka klasa ${topic.gradeNumber} | Matma Start`,
-    description(topic.title, topic.gradeNumber, lessons.length),
+    guide?.title ?? `${topic.title} – matematyka klasa ${topic.gradeNumber} | Matma Start`,
+    guide?.description ?? description(topic.title, topic.gradeNumber, lessons.length),
     `${await getSiteUrl()}/dzial/${topic.id}`,
   );
 }
@@ -33,6 +35,7 @@ export default async function TopicLayout({ children, params }: TopicLayoutProps
 
   const { topic, lessons } = bundle;
   const canonicalUrl = `${siteUrl}/dzial/${topic.id}`;
+  const guide = getSearchGuide(`/dzial/${topicId}`);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -40,8 +43,8 @@ export default async function TopicLayout({ children, params }: TopicLayoutProps
         "@type": ["CollectionPage", "LearningResource"],
         "@id": `${canonicalUrl}#dzial`,
         url: canonicalUrl,
-        name: topic.title,
-        description: topic.description,
+        name: guide?.heading ?? topic.title,
+        description: guide?.description ?? topic.description,
         inLanguage: "pl-PL",
         educationalLevel: `Klasa ${topic.gradeNumber} szkoły podstawowej`,
         typicalAgeRange: typicalAgeRange(topic.gradeNumber),
