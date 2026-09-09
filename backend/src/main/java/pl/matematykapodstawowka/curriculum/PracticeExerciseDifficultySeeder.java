@@ -45,7 +45,7 @@ public class PracticeExerciseDifficultySeeder implements ApplicationRunner {
 
             for (int index = 0; index < exercises.size(); index++) {
                 ExerciseEntity exercise = exercises.get(index);
-                if (exercise.isAdminManaged()) {
+                if (exercise.isAdminManaged() || exercise.getStructureFamily() != null) {
                     continue;
                 }
                 String expectedDifficulty = difficultyFor(index, exercises.size());

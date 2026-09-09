@@ -63,6 +63,7 @@ public class ExerciseSessionSelector {
         Set<String> recentlyAttempted = recentExerciseIds(principal, lessonId);
         Comparator<ExerciseEntity> order = Comparator
                 .comparingInt((ExerciseEntity exercise) -> recentlyAttempted.contains(exercise.getId()) ? 1 : 0)
+                .thenComparingInt(exercise -> exercise.getStructureFamily() == null ? 1 : 0)
                 .thenComparingLong(exercise -> stableHash(stableSessionKey + ":" + exercise.getId()));
         List<ExerciseEntity> ordered = candidates.stream().sorted(order).toList();
 
@@ -98,7 +99,7 @@ public class ExerciseSessionSelector {
     }
 
     static String structureFamily(ExerciseEntity exercise) {
-        return normalizeStructure(exercise.getInstruction()) + "|" + normalizeStructure(exercise.getQuestion());
+        return exercise.getStructureFamily() != null ? exercise.getStructureFamily() : ExerciseSimilarity.structure(exercise.getQuestion());
     }
 
     private ExerciseEntity bestCandidate(
@@ -117,6 +118,8 @@ public class ExerciseSessionSelector {
             if (strictDiversity && (family.equals(previousFamily) || familyCounts.getOrDefault(family, 0) >= 2)) {
                 continue;
             }
+            if (strictDiversity && selected.stream().anyMatch(previous ->
+                    ExerciseSimilarity.similar(previous.getQuestion(), candidate.getQuestion()))) continue;
             return candidate;
         }
         return null;
@@ -156,14 +159,6 @@ public class ExerciseSessionSelector {
         return Set.of("ADAPTIVE", "EASY", "MEDIUM", "HARD").contains(normalized)
                 ? normalized
                 : "ADAPTIVE";
-    }
-
-    private static String normalizeStructure(String value) {
-        return value.toLowerCase(Locale.ROOT)
-                .replaceAll("\\b[ivxlcdm]+\\b", "r")
-                .replaceAll("\\d+(?:[.,]\\d+)?", "#")
-                .replaceAll("\\s+", " ")
-                .trim();
     }
 
     private long stableHash(String value) {

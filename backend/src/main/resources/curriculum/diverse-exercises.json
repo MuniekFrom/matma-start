@@ -1,0 +1,5061 @@
+{
+  "lessons": {
+    "l1-addition-meaning": [
+      "mean"
+    ],
+    "l1-basic-shapes": [
+      "geometry"
+    ],
+    "l1-calendar": [
+      "time"
+    ],
+    "l1-centimeter": [
+      "logic"
+    ],
+    "l1-clock-full-hours": [
+      "time"
+    ],
+    "l1-coins": [
+      "money"
+    ],
+    "l1-compare-20": [
+      "compare"
+    ],
+    "l1-count-tens": [
+      "place"
+    ],
+    "l1-counting-objects": [
+      "count"
+    ],
+    "l1-directions": [
+      "geometry"
+    ],
+    "l1-drawing-problem": [
+      "add"
+    ],
+    "l1-fair-sharing": [
+      "div"
+    ],
+    "l1-four-parts": [
+      "fraction"
+    ],
+    "l1-half": [
+      "half"
+    ],
+    "l1-half-hour": [
+      "half"
+    ],
+    "l1-half-practical": [
+      "half"
+    ],
+    "l1-how-many-more": [
+      "logic"
+    ],
+    "l1-inverse-actions": [
+      "logic"
+    ],
+    "l1-kilogram-liter": [
+      "measurement"
+    ],
+    "l1-logic": [
+      "logic"
+    ],
+    "l1-long-short": [
+      "logic"
+    ],
+    "l1-making-ten": [
+      "add"
+    ],
+    "l1-number-order": [
+      "compare"
+    ],
+    "l1-patterns": [
+      "sequence"
+    ],
+    "l1-segments": [
+      "geometry"
+    ],
+    "l1-sets": [
+      "logic"
+    ],
+    "l1-simple-data": [
+      "data"
+    ],
+    "l1-story-addition": [
+      "add"
+    ],
+    "l1-story-subtraction": [
+      "sub"
+    ],
+    "l1-subtraction-meaning": [
+      "mean"
+    ],
+    "l1-symmetry": [
+      "symmetry"
+    ],
+    "l1-temperature": [
+      "measurement"
+    ],
+    "l1-tens": [
+      "place"
+    ],
+    "l1-tens-actions": [
+      "place"
+    ],
+    "l1-two-digit-intro": [
+      "logic"
+    ],
+    "l1-zero-and-numbers": [
+      "count"
+    ],
+    "l2-add-crossing-ten": [
+      "logic"
+    ],
+    "l2-add-without-crossing": [
+      "logic"
+    ],
+    "l2-calendar": [
+      "time"
+    ],
+    "l2-capacity-temperature": [
+      "measurement"
+    ],
+    "l2-classify": [
+      "logic"
+    ],
+    "l2-clock": [
+      "time"
+    ],
+    "l2-compare-lengths": [
+      "measurement"
+    ],
+    "l2-compare-numbers": [
+      "compare"
+    ],
+    "l2-counting-steps": [
+      "count"
+    ],
+    "l2-division-sharing": [
+      "div"
+    ],
+    "l2-draw-check": [
+      "logic"
+    ],
+    "l2-equal-groups": [
+      "logic"
+    ],
+    "l2-equal-parts": [
+      "fraction"
+    ],
+    "l2-half": [
+      "half"
+    ],
+    "l2-half-quarter-practical": [
+      "half"
+    ],
+    "l2-hundreds-intro": [
+      "place"
+    ],
+    "l2-inverse-missing": [
+      "logic"
+    ],
+    "l2-length": [
+      "measurement"
+    ],
+    "l2-logic": [
+      "logic"
+    ],
+    "l2-mass": [
+      "measurement"
+    ],
+    "l2-money": [
+      "money"
+    ],
+    "l2-more-less": [
+      "compare"
+    ],
+    "l2-mul-div-inverse": [
+      "mul"
+    ],
+    "l2-patterns": [
+      "sequence"
+    ],
+    "l2-problem-parts": [
+      "add"
+    ],
+    "l2-quarter": [
+      "quarter"
+    ],
+    "l2-segments-broken-lines": [
+      "geometry"
+    ],
+    "l2-shapes": [
+      "geometry"
+    ],
+    "l2-simple-perimeter": [
+      "perimeter"
+    ],
+    "l2-subtraction-100": [
+      "sub"
+    ],
+    "l2-symmetry-directions": [
+      "symmetry"
+    ],
+    "l2-tables": [
+      "data"
+    ],
+    "l2-tens-ones": [
+      "place"
+    ],
+    "l2-time-passing": [
+      "time"
+    ],
+    "l2-times-2-5-10": [
+      "mul"
+    ],
+    "l2-two-step-story": [
+      "add"
+    ],
+    "l3-bar-charts": [
+      "data"
+    ],
+    "l3-basic-shapes": [
+      "geometry"
+    ],
+    "l3-calendar": [
+      "time"
+    ],
+    "l3-capacity-units": [
+      "measurement"
+    ],
+    "l3-clock": [
+      "time"
+    ],
+    "l3-coding-logic": [
+      "logic"
+    ],
+    "l3-column-calculations": [
+      "add"
+    ],
+    "l3-compare-order": [
+      "compare"
+    ],
+    "l3-compare-simple-fractions": [
+      "fractioncmp"
+    ],
+    "l3-create-equation": [
+      "equation"
+    ],
+    "l3-division-meaning": [
+      "mean"
+    ],
+    "l3-division-remainder": [
+      "div"
+    ],
+    "l3-estimate-check": [
+      "rounding"
+    ],
+    "l3-fraction-whole-parts": [
+      "fraction"
+    ],
+    "l3-fractions-set": [
+      "fraction"
+    ],
+    "l3-halves-quarters": [
+      "quarter"
+    ],
+    "l3-hundreds-tens-ones": [
+      "place"
+    ],
+    "l3-length-units": [
+      "measurement"
+    ],
+    "l3-mass-units": [
+      "measurement"
+    ],
+    "l3-mental-addition": [
+      "add"
+    ],
+    "l3-mental-subtraction": [
+      "sub"
+    ],
+    "l3-missing-number": [
+      "count"
+    ],
+    "l3-money": [
+      "money"
+    ],
+    "l3-multiplication-meaning": [
+      "mean"
+    ],
+    "l3-number-line-rounding": [
+      "geometry"
+    ],
+    "l3-number-patterns": [
+      "sequence"
+    ],
+    "l3-perimeter": [
+      "perimeter"
+    ],
+    "l3-problem-data-question": [
+      "add"
+    ],
+    "l3-read-write-numbers": [
+      "count"
+    ],
+    "l3-roman-calendar": [
+      "roman"
+    ],
+    "l3-segments": [
+      "geometry"
+    ],
+    "l3-symmetry": [
+      "symmetry"
+    ],
+    "l3-tables": [
+      "data"
+    ],
+    "l3-temperature": [
+      "measurement"
+    ],
+    "l3-times-table-strategies": [
+      "data"
+    ],
+    "l3-two-step-problems": [
+      "add"
+    ],
+    "l4-angles-polygons": [
+      "perimeter"
+    ],
+    "l4-area-meaning": [
+      "mean"
+    ],
+    "l4-area-units": [
+      "measurement"
+    ],
+    "l4-check-calculations": [
+      "add"
+    ],
+    "l4-cuboid-elements": [
+      "volume"
+    ],
+    "l4-cuboid-nets": [
+      "surface"
+    ],
+    "l4-decimal-add-sub": [
+      "decimal"
+    ],
+    "l4-decimal-compare": [
+      "decimal"
+    ],
+    "l4-decimal-different-forms": [
+      "decimal"
+    ],
+    "l4-decimal-notation": [
+      "decimal"
+    ],
+    "l4-decimal-system": [
+      "decimal"
+    ],
+    "l4-fraction-comparison": [
+      "fractioncmp"
+    ],
+    "l4-fraction-operations": [
+      "fractionadd"
+    ],
+    "l4-fractions-basics": [
+      "fraction"
+    ],
+    "l4-large-numbers": [
+      "count"
+    ],
+    "l4-lines-segments": [
+      "geometry"
+    ],
+    "l4-mental-add-sub": [
+      "add"
+    ],
+    "l4-mental-mul-div": [
+      "mul"
+    ],
+    "l4-mixed-numbers": [
+      "count"
+    ],
+    "l4-number-line": [
+      "geometry"
+    ],
+    "l4-operation-order": [
+      "add"
+    ],
+    "l4-parallel-perpendicular": [
+      "logic"
+    ],
+    "l4-rectangle-area": [
+      "rectangle"
+    ],
+    "l4-rectangles-circles-scale": [
+      "measurement"
+    ],
+    "l4-roman-numerals": [
+      "roman"
+    ],
+    "l4-surface-area": [
+      "surface"
+    ],
+    "l4-units": [
+      "measurement"
+    ],
+    "l4-written-add-sub": [
+      "add"
+    ],
+    "l4-written-division": [
+      "div"
+    ],
+    "l4-written-multiply": [
+      "mul"
+    ],
+    "l5-add-sub-fractions": [
+      "fractionadd"
+    ],
+    "l5-add-sub-integers": [
+      "signed"
+    ],
+    "l5-angle-sums": [
+      "angle"
+    ],
+    "l5-area-units": [
+      "measurement"
+    ],
+    "l5-compare-fractions": [
+      "fractioncmp"
+    ],
+    "l5-compare-integers": [
+      "signed"
+    ],
+    "l5-composite-areas": [
+      "rectangle"
+    ],
+    "l5-cube-volume": [
+      "volume"
+    ],
+    "l5-cuboid-volume": [
+      "volume"
+    ],
+    "l5-decimal-add-sub": [
+      "decimal"
+    ],
+    "l5-decimal-division-estimation": [
+      "decimal"
+    ],
+    "l5-decimal-multiplication": [
+      "decimal"
+    ],
+    "l5-decimal-notation-compare": [
+      "decimal"
+    ],
+    "l5-decimal-powers-ten": [
+      "decimal"
+    ],
+    "l5-decimal-units": [
+      "decimal"
+    ],
+    "l5-divisibility": [
+      "natural"
+    ],
+    "l5-divisors": [
+      "natural"
+    ],
+    "l5-factorization-nwd-nww": [
+      "natural"
+    ],
+    "l5-fraction-quotient-line": [
+      "fraction"
+    ],
+    "l5-lines-angles": [
+      "angle"
+    ],
+    "l5-liters": [
+      "measurement"
+    ],
+    "l5-mental-add-sub": [
+      "add"
+    ],
+    "l5-mental-mul-div": [
+      "mul"
+    ],
+    "l5-mixed-fractions": [
+      "mixed"
+    ],
+    "l5-mul-div-fractions": [
+      "fractionmul"
+    ],
+    "l5-mul-div-integers": [
+      "signedmul"
+    ],
+    "l5-multiples": [
+      "natural"
+    ],
+    "l5-negative-number-line": [
+      "signed"
+    ],
+    "l5-number-notation": [
+      "count"
+    ],
+    "l5-operation-order": [
+      "add"
+    ],
+    "l5-parallelogram-rhombus-area": [
+      "parallelogram"
+    ],
+    "l5-polygons": [
+      "perimeter"
+    ],
+    "l5-prime-numbers": [
+      "natural"
+    ],
+    "l5-quadrilaterals": [
+      "angle"
+    ],
+    "l5-rectangle-square-area": [
+      "rectangle"
+    ],
+    "l5-simplify-expand": [
+      "logic"
+    ],
+    "l5-symmetry": [
+      "symmetry"
+    ],
+    "l5-triangle-trapezoid-area": [
+      "trapezoid"
+    ],
+    "l5-triangles": [
+      "angle"
+    ],
+    "l5-volume-units": [
+      "measurement"
+    ],
+    "l5-written-operations": [
+      "logic"
+    ],
+    "l6-angles-in-figures": [
+      "angle"
+    ],
+    "l6-calendar-time": [
+      "time"
+    ],
+    "l6-common-fraction-operations": [
+      "fractionadd"
+    ],
+    "l6-composite-polygons": [
+      "perimeter"
+    ],
+    "l6-decimal-expansions": [
+      "decimal"
+    ],
+    "l6-decimal-written": [
+      "decimal"
+    ],
+    "l6-distance": [
+      "speed"
+    ],
+    "l6-equation-word-problems": [
+      "equation"
+    ],
+    "l6-increases-base": [
+      "percent"
+    ],
+    "l6-lines-circles": [
+      "circle"
+    ],
+    "l6-mental-calculations": [
+      "add"
+    ],
+    "l6-motion-problems": [
+      "speed"
+    ],
+    "l6-parallelogram-rhombus-area": [
+      "parallelogram"
+    ],
+    "l6-percent-diagrams": [
+      "data"
+    ],
+    "l6-percent-meaning": [
+      "mean"
+    ],
+    "l6-percent-of-number": [
+      "percent"
+    ],
+    "l6-prism-nets": [
+      "surface"
+    ],
+    "l6-prism-volume": [
+      "volume"
+    ],
+    "l6-prisms": [
+      "volume"
+    ],
+    "l6-quadrilaterals-polygons": [
+      "perimeter"
+    ],
+    "l6-rectangle-area": [
+      "rectangle"
+    ],
+    "l6-rounding-calculator": [
+      "rounding"
+    ],
+    "l6-signed-add-sub": [
+      "signed"
+    ],
+    "l6-signed-applications": [
+      "signed"
+    ],
+    "l6-signed-compare": [
+      "signed"
+    ],
+    "l6-signed-mul-div": [
+      "signedmul"
+    ],
+    "l6-solve-equations": [
+      "equation"
+    ],
+    "l6-speed": [
+      "speed"
+    ],
+    "l6-surface-area": [
+      "surface"
+    ],
+    "l6-tables-charts": [
+      "data"
+    ],
+    "l6-time": [
+      "logic"
+    ],
+    "l6-trapezoid-area": [
+      "trapezoid"
+    ],
+    "l6-triangle-area": [
+      "triangle"
+    ],
+    "l6-triangles": [
+      "angle"
+    ],
+    "l6-units-scale": [
+      "measurement"
+    ],
+    "l6-value-simplify": [
+      "logic"
+    ],
+    "l6-volume-units": [
+      "measurement"
+    ],
+    "l6-what-percent": [
+      "percent"
+    ],
+    "l6-write-equations": [
+      "equation"
+    ],
+    "l6-write-expressions": [
+      "expression"
+    ],
+    "l7-add-sub-signed": [
+      "signed"
+    ],
+    "l7-algebraic-sums": [
+      "expression"
+    ],
+    "l7-arithmetic-axis": [
+      "logic"
+    ],
+    "l7-arithmetic-mean": [
+      "mean"
+    ],
+    "l7-collect-data": [
+      "data"
+    ],
+    "l7-coordinate-system": [
+      "geometry"
+    ],
+    "l7-decimal-expansions-rounding": [
+      "decimal"
+    ],
+    "l7-equation-meaning": [
+      "mean"
+    ],
+    "l7-equation-word-problems": [
+      "equation"
+    ],
+    "l7-equations-both-sides": [
+      "equation"
+    ],
+    "l7-expression-purpose": [
+      "expression"
+    ],
+    "l7-expression-values": [
+      "expression"
+    ],
+    "l7-increases-decreases": [
+      "percent"
+    ],
+    "l7-lines-angles": [
+      "angle"
+    ],
+    "l7-monomials": [
+      "expression"
+    ],
+    "l7-mul-div-signed": [
+      "signedmul"
+    ],
+    "l7-multiply-sums": [
+      "expression"
+    ],
+    "l7-natural-powers": [
+      "power"
+    ],
+    "l7-percent-base-points": [
+      "percent"
+    ],
+    "l7-percent-diagrams": [
+      "data"
+    ],
+    "l7-percent-fractions": [
+      "fraction"
+    ],
+    "l7-percent-part": [
+      "percent"
+    ],
+    "l7-power-of-power": [
+      "power"
+    ],
+    "l7-power-products-quotients": [
+      "power"
+    ],
+    "l7-prism-nets-area": [
+      "surface"
+    ],
+    "l7-prism-properties": [
+      "volume"
+    ],
+    "l7-prism-volume": [
+      "volume"
+    ],
+    "l7-quadrilaterals": [
+      "angle"
+    ],
+    "l7-random-events": [
+      "probability"
+    ],
+    "l7-rational-numbers": [
+      "count"
+    ],
+    "l7-read-statistics": [
+      "data"
+    ],
+    "l7-regular-polygons-areas": [
+      "perimeter"
+    ],
+    "l7-scientific-notation": [
+      "power"
+    ],
+    "l7-solve-linear-equations": [
+      "equation"
+    ],
+    "l7-square-roots": [
+      "root"
+    ],
+    "l7-transform-formulas": [
+      "expression"
+    ],
+    "l7-triangles-congruence": [
+      "angle"
+    ],
+    "l7-volume-units": [
+      "measurement"
+    ],
+    "l8-algebra-transformations": [
+      "expression"
+    ],
+    "l8-banking": [
+      "percent"
+    ],
+    "l8-basic-probability": [
+      "probability"
+    ],
+    "l8-bisectors": [
+      "symmetry"
+    ],
+    "l8-center-symmetry": [
+      "symmetry"
+    ],
+    "l8-circle-area": [
+      "circle"
+    ],
+    "l8-circle-positions": [
+      "circle"
+    ],
+    "l8-circle-tangent": [
+      "circle"
+    ],
+    "l8-circumference-pi": [
+      "circle"
+    ],
+    "l8-compare-numbers": [
+      "compare"
+    ],
+    "l8-coordinate-proofs": [
+      "geometry"
+    ],
+    "l8-diagrams-graphs": [
+      "data"
+    ],
+    "l8-direct-proportion": [
+      "ratio"
+    ],
+    "l8-equations": [
+      "equation"
+    ],
+    "l8-figure-axes": [
+      "geometry"
+    ],
+    "l8-line-symmetry": [
+      "symmetry"
+    ],
+    "l8-multistage-probability": [
+      "probability"
+    ],
+    "l8-natural-properties": [
+      "natural"
+    ],
+    "l8-number-operations": [
+      "add"
+    ],
+    "l8-outcomes-events": [
+      "probability"
+    ],
+    "l8-percent-applications": [
+      "percent"
+    ],
+    "l8-point-symmetry": [
+      "symmetry"
+    ],
+    "l8-powers-roots-operations": [
+      "root"
+    ],
+    "l8-prism-area-volume": [
+      "volume"
+    ],
+    "l8-prism-sections": [
+      "volume"
+    ],
+    "l8-proportional-division": [
+      "ratio"
+    ],
+    "l8-proportions": [
+      "ratio"
+    ],
+    "l8-pyramid-nets-area": [
+      "pyramid"
+    ],
+    "l8-pyramid-types": [
+      "pyramid"
+    ],
+    "l8-pyramid-volume": [
+      "pyramid"
+    ],
+    "l8-pythagoras-applications": [
+      "pythagoras"
+    ],
+    "l8-pythagorean-theorem-full": [
+      "pythagoras"
+    ],
+    "l8-roman-system": [
+      "roman"
+    ],
+    "l8-special-triangles": [
+      "pythagoras"
+    ],
+    "l8-square-diagonal-height": [
+      "pythagoras"
+    ],
+    "l8-taxes": [
+      "percent"
+    ],
+    "l8-triangles-quadrilaterals": [
+      "angle"
+    ]
+  },
+  "profiles": {
+    "add": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "sum",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a} + {b}.",
+          "answer": "=a+b",
+          "hint": "Połącz obie liczby.",
+          "explanation": "Dodajemy {a} i {b}: {a}+{b}={a+b}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do pewnej liczby dodano {b} i otrzymano {a+b}. Jaka to liczba?",
+          "answer": "=a",
+          "hint": "Cofnij dodawanie.",
+          "explanation": "Od wyniku odejmujemy znany składnik: {a+b}−{b}={a}."
+        },
+        {
+          "id": "join",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na jednej kartce są {b} naklejki, na drugiej {a}. Ile naklejek jest na obu kartkach razem?",
+          "answer": "=a+b",
+          "hint": "Policz obie grupy.",
+          "explanation": "Grupy łączymy: {b}+{a}={a+b}."
+        },
+        {
+          "id": "check",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zapisał {a}+{b}={a+b+1}. O ile jego wynik jest za duży?",
+          "answer": "=1",
+          "hint": "Najpierw policz poprawnie.",
+          "explanation": "Poprawny wynik to {a+b}. Różnica: {a+b+1}−{a+b}=1."
+        },
+        {
+          "id": "three",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do pudełka z {a} klockami dołożono {b}, a potem jeszcze {c}. Ile jest teraz?",
+          "answer": "=a+b+c",
+          "hint": "Połącz trzy grupy.",
+          "explanation": "Najpierw {a}+{b}={a+b}, następnie {a+b}+{c}={a+b+c}."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ola ma {a} punktów w pierwszej rundzie i {b} w drugiej. Gra ma 4 rundy. Ile punktów zdobyła w tych dwóch rundach?",
+          "answer": "=a+b",
+          "hint": "Liczba wszystkich rund nie jest potrzebna.",
+          "explanation": "Dodajemy tylko wyniki rozegranych rund: {a}+{b}={a+b}."
+        },
+        {
+          "id": "balance",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij okienko: {a}+{b}=□+{b-1}.",
+          "answer": "=a+1",
+          "hint": "Obie strony muszą mieć ten sam wynik.",
+          "explanation": "Drugi składnik zmalał o 1, więc pierwszy trzeba zwiększyć o 1: {a+1}+{b-1}={a+b}."
+        },
+        {
+          "id": "measure",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trasa do bramy ma {a} m, a od bramy do ławki {b} m. Ile metrów przejdziesz do ławki?",
+          "answer": "=a+b",
+          "hint": "Obie długości są w metrach.",
+          "explanation": "Dodajemy odcinki trasy: {a}+{b}={a+b} m."
+        }
+      ]
+    },
+    "angle": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "right",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na planszy są {a} kąty proste. Ile stopni wynosi suma ich miar?",
+          "answer": "=90*a",
+          "hint": "Każdy kąt prosty ma 90°.",
+          "explanation": "{a}·90°={90*a}°."
+        },
+        {
+          "id": "straight",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rysunek zawiera {a} kąty półpełne. Ile stopni wynosi suma ich miar?",
+          "answer": "=180*a",
+          "hint": "Każdy kąt półpełny ma 180°.",
+          "explanation": "{a}·180°={180*a}°."
+        },
+        {
+          "id": "complement",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jeden kąt ma {10*a}°. Ile stopni brakuje do kąta prostego?",
+          "answer": "=90-10*a",
+          "hint": "Odejmij od 90°.",
+          "explanation": "90−{10*a}={90-10*a}°."
+        },
+        {
+          "id": "triangle",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dwa kąty trójkąta mają {10*a}° i {10*b}°. Ile ma trzeci?",
+          "answer": "=180-10*a-10*b",
+          "hint": "Suma kątów trójkąta to 180°.",
+          "explanation": "180−{10*a}−{10*b}={180-10*a-10*b}°."
+        },
+        {
+          "id": "around",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wokół punktu są kąty {10*a}°, {10*b}° i trzeci. Ile stopni ma trzeci?",
+          "answer": "=360-10*a-10*b",
+          "hint": "Pełny obrót ma 360°.",
+          "explanation": "360−{10*a}−{10*b}={360-10*a-10*b}°."
+        },
+        {
+          "id": "double",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Drugi kąt jest dwa razy większy od kąta {10*a}°. Ile stopni różnicy jest między nimi?",
+          "answer": "=10*a",
+          "hint": "Podwojenie zwiększa wartość o wartość początkową.",
+          "explanation": "Różnica to {10*a}°."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "{a} uczniów podało 100° jako miarę kąta prostego. Ile stopni wynosi suma ich błędów?",
+          "answer": "=10*a",
+          "hint": "Każdy wynik porównaj z 90°.",
+          "explanation": "{a}·(100−90)={10*a}°."
+        },
+        {
+          "id": "clock",
+          "reasoning": "MODEL",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wskazówka obróciła się o {30*a}°. Ile pełnych odcinków po 30° pokonała?",
+          "answer": "=a",
+          "hint": "Podziel obrót przez 30°.",
+          "explanation": "{30*a}:30={a}."
+        }
+      ]
+    },
+    "circle": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "radius",
+          "reasoning": "INVERSE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Średnica koła ma {2*a} cm. Ile cm ma promień?",
+          "answer": "=a",
+          "hint": "Promień to połowa średnicy.",
+          "explanation": "{2*a}:2={a} cm."
+        },
+        {
+          "id": "diameter",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Promień okręgu ma {a} cm. Ile cm ma średnica?",
+          "answer": "=2*a",
+          "hint": "Średnica ma dwa promienie.",
+          "explanation": "2·{a}={2*a} cm."
+        },
+        {
+          "id": "circumference",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Okrąg ma promień {a} cm. Długość to k·π cm. Podaj k.",
+          "answer": "=2*a",
+          "hint": "Użyj wzoru 2πr.",
+          "explanation": "k=2·{a}={2*a}."
+        },
+        {
+          "id": "area",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Koło ma promień {a} cm. Pole to k·π cm². Podaj k.",
+          "answer": "=a*a",
+          "hint": "Użyj wzoru πr².",
+          "explanation": "k={a}²={a*a}."
+        },
+        {
+          "id": "inverse-area",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pole koła to {a*a}π cm². Podaj promień w cm.",
+          "answer": "=a",
+          "hint": "Wyciągnij pierwiastek ze współczynnika.",
+          "explanation": "r=√{a*a}={a} cm."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Promień zwiększono z {a} do {a+1} cm. O ile wzrósł współczynnik przy π w polu?",
+          "answer": "=2*a+1",
+          "hint": "Odejmij kwadraty promieni.",
+          "explanation": "{(a+1)*(a+1)}−{a*a}={2*a+1}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń uznał, że średnica przy promieniu {a} cm wynosi {a} cm. Podaj poprawną średnicę.",
+          "answer": "=2*a",
+          "hint": "Średnica obejmuje dwa promienie.",
+          "explanation": "d={2*a} cm."
+        },
+        {
+          "id": "wheel",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Koło o promieniu {a} cm wykonuje {b} obrotów. Droga to k·π cm. Podaj k.",
+          "answer": "=2*a*b",
+          "hint": "Jeden obwód to 2πr.",
+          "explanation": "k=2·{a}·{b}={2*a*b}."
+        }
+      ]
+    },
+    "compare": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "larger",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Która liczba jest większa: {a} czy {a+b}? Wpisz większą.",
+          "answer": "=a+b",
+          "hint": "Porównaj odległość od zera.",
+          "explanation": "{a+b} jest większe o {b}."
+        },
+        {
+          "id": "smaller",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj najmniejszą z liczb: {a+b}, {a}, {a+b+c}.",
+          "answer": "=a",
+          "hint": "Wskaż pierwszą na osi od lewej.",
+          "explanation": "{a} < {a+b} < {a+b+c}."
+        },
+        {
+          "id": "gap",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "O ile liczba {a+b} jest większa od {a}?",
+          "answer": "=b",
+          "hint": "Oblicz różnicę.",
+          "explanation": "{a+b}−{a}={b}."
+        },
+        {
+          "id": "middle",
+          "reasoning": "ORDER",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Po uporządkowaniu rosnąco liczb {a+b+c}, {a}, {a+b}, która jest środkowa?",
+          "answer": "=a+b",
+          "hint": "Najpierw znajdź najmniejszą i największą.",
+          "explanation": "Kolejność: {a}, {a+b}, {a+b+c}."
+        },
+        {
+          "id": "bound",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj najmniejszą liczbę naturalną większą od {a+b}.",
+          "answer": "=a+b+1",
+          "hint": "Szukaj następnej liczby naturalnej.",
+          "explanation": "Następnikiem jest {a+b}+1={a+b+1}."
+        },
+        {
+          "id": "balance",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ola ma {a+b} punktów, Bartek {a}. Ile punktów potrzebuje Bartek, żeby mieli tyle samo?",
+          "answer": "=b",
+          "hint": "Uzupełnij mniejszą ilość do większej.",
+          "explanation": "{a+b}−{a}={b}."
+        },
+        {
+          "id": "false",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń mówi: „{a+b} jest mniejsze od {a}”. Jaką liczbę powinien wskazać jako mniejszą?",
+          "answer": "=a",
+          "hint": "Sprawdź położenie obu liczb na osi.",
+          "explanation": "Mniejszą liczbą jest {a}, bo {a}+{b}={a+b}."
+        },
+        {
+          "id": "measure",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Sznurek ma {a} cm, wstążka {a+b} cm, pasek {a+b+c} cm. Ile centymetrów ma najdłuższy element?",
+          "answer": "=a+b+c",
+          "hint": "Wszystkie długości zapisano w tej samej jednostce.",
+          "explanation": "Najdłuższy jest pasek: {a+b+c} cm."
+        }
+      ]
+    },
+    "count": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "join",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W rzędzie jest {a} czerwonych i {b} niebieskich klocków. Ile jest wszystkich?",
+          "answer": "=a+b",
+          "hint": "Policz obie grupy.",
+          "explanation": "{a}+{b}={a+b}."
+        },
+        {
+          "id": "zero",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na tacy było {a} ciastek. Zjedzono wszystkie {a}. Ile zostało?",
+          "answer": "=0",
+          "hint": "Gdy nic nie zostaje, zapisujemy zero.",
+          "explanation": "{a}−{a}=0."
+        },
+        {
+          "id": "next",
+          "reasoning": "ORDER",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jaka liczba jest bezpośrednio po {a+b}?",
+          "answer": "=a+b+1",
+          "hint": "Dodaj jeden.",
+          "explanation": "{a+b}+1={a+b+1}."
+        },
+        {
+          "id": "before",
+          "reasoning": "ORDER",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jaka liczba jest bezpośrednio przed {a+b}?",
+          "answer": "=a+b-1",
+          "hint": "Odejmij jeden.",
+          "explanation": "{a+b}−1={a+b-1}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W pudełku ma być {a+b} kulek. Jest {a}. Ilu kulek brakuje?",
+          "answer": "=b",
+          "hint": "Oblicz, ile trzeba dołożyć.",
+          "explanation": "{a+b}−{a}={b}."
+        },
+        {
+          "id": "ordinal",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W kolejce jest {a+b} osób. Przed Olą stoją {a} osoby. Która w kolejce jest Ola?",
+          "answer": "=a+1",
+          "hint": "Do liczby osób przed Olą dodaj 1.",
+          "explanation": "Ola zajmuje miejsce {a}+1={a+1}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń liczył {a+b} klocków, ale jeden policzył dwa razy. Jaki wynik podał?",
+          "answer": "=a+b+1",
+          "hint": "Jeden klocek został doliczony dodatkowo.",
+          "explanation": "{a+b}+1={a+b+1}."
+        },
+        {
+          "id": "between",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile liczb całkowitych jest większych od {a} i mniejszych od {a+b+1}?",
+          "answer": "=b",
+          "hint": "Nie licz podanych końców.",
+          "explanation": "Są to liczby od {a+1} do {a+b}; jest ich {b}."
+        }
+      ]
+    },
+    "data": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "sum",
+          "reasoning": "DATA",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Tabela wypożyczeń: poniedziałek {a}, wtorek {b}, środa {c}. Ile wypożyczeń było łącznie?",
+          "answer": "=a+b+c",
+          "hint": "Dodaj trzy wartości.",
+          "explanation": "{a}+{b}+{c}={a+b+c}."
+        },
+        {
+          "id": "read",
+          "reasoning": "DATA",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W tabeli zapisano: czerwone {a}, zielone {b}, niebieskie {c}. Ile jest zielonych elementów?",
+          "answer": "=b",
+          "hint": "Znajdź właściwą etykietę.",
+          "explanation": "Przy etykiecie „zielone” jest liczba {b}."
+        },
+        {
+          "id": "difference",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Diagram pokazuje: klasa A {a}, klasa B {a+b} głosów. O ile więcej głosów ma klasa B?",
+          "answer": "=b",
+          "hint": "Porównaj wysokości słupków.",
+          "explanation": "{a+b}−{a}={b}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Łącznie oddano {a+b+c} głosów. A dostało {a}, B dostało {b}. Ile głosów dostało C, jeśli innych odpowiedzi nie było?",
+          "answer": "=c",
+          "hint": "Od sumy odejmij znane części.",
+          "explanation": "{a+b+c}−{a}−{b}={c}."
+        },
+        {
+          "id": "scale",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na diagramie jedna kratka oznacza {b} osoby. Słupek ma {a} kratek. Ile osób przedstawia?",
+          "answer": "=a*b",
+          "hint": "Uwzględnij skalę diagramu.",
+          "explanation": "{a}·{b}={a*b} osób."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Słupek ma {a} kratek, każda oznacza 2 książki. Uczeń odczytał {a} książek. Podaj poprawną liczbę.",
+          "answer": "=2*a",
+          "hint": "Jedna kratka nie musi oznaczać jednej sztuki.",
+          "explanation": "{a}·2={2*a} książek."
+        },
+        {
+          "id": "update",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wynik ankiety to {a} głosów na A i {b} na B. Dopisano {c} głosów na A. Ile głosów jest teraz łącznie?",
+          "answer": "=a+b+c",
+          "hint": "Zaktualizuj wynik A, potem podsumuj.",
+          "explanation": "A ma {a+c}, B ma {b}; łącznie {a+b+c}."
+        },
+        {
+          "id": "labels",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W tabeli są {a} chłopców i {b} dziewczynek. Każda osoba oddała dokładnie jeden głos. Ile głosów powinno być w zestawieniu?",
+          "answer": "=a+b",
+          "hint": "Sprawdź zgodność liczby osób i głosów.",
+          "explanation": "Każda osoba daje jeden głos, więc suma to {a}+{b}={a+b}."
+        }
+      ]
+    },
+    "decimal": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "tenths",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczba 0,{a} ma ile części dziesiątych?",
+          "answer": "=a",
+          "hint": "Cyfra po przecinku oznacza dziesiąte.",
+          "explanation": "To {a} dziesiątych."
+        },
+        {
+          "id": "fraction",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zapisz 0,{a} jako liczbę części dziesiątych. Podaj licznik ułamka o mianowniku 10.",
+          "answer": "=a",
+          "hint": "Odczytaj cyfrę dziesiątych.",
+          "explanation": "0,{a}={a}/10."
+        },
+        {
+          "id": "sum",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile dziesiątych zawiera suma 0,{a} + 0,{b}?",
+          "answer": "=a+b",
+          "hint": "Dodaj liczby części dziesiątych.",
+          "explanation": "{a}/10+{b}/10={a+b}/10."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do 0,{a} dodano pewną liczbę dziesiątych i otrzymano {a+b}/10. Ile dziesiątych dodano?",
+          "answer": "=b",
+          "hint": "Odejmij liczbę początkową.",
+          "explanation": "{a+b}−{a}={b} dziesiątych."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Która liczba ma więcej dziesiątych: 0,{a} czy 0,{a+1}? Podaj liczbę dziesiątych większej.",
+          "answer": "=a+1",
+          "hint": "Porównaj cyfry po przecinku.",
+          "explanation": "Większa ma {a+1} dziesiątych."
+        },
+        {
+          "id": "money",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwota 0,{a}0 zł to ile groszy?",
+          "answer": "=10*a",
+          "hint": "Jedna dziesiąta złotego to 10 groszy.",
+          "explanation": "0,{a}0 zł={10*a} gr."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń mówi, że 0,{a} oznacza {a} setnych. Ile dziesiątych naprawdę oznacza?",
+          "answer": "=a",
+          "hint": "Pierwsze miejsce po przecinku to dziesiąte.",
+          "explanation": "0,{a} ma {a} części dziesiątych."
+        },
+        {
+          "id": "scale",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pomnożono 0,{a} przez 10, a potem dodano {b}. Podaj wynik.",
+          "answer": "=a+b",
+          "hint": "Mnożenie przez 10 przesuwa przecinek.",
+          "explanation": "0,{a}·10={a}; dalej {a}+{b}={a+b}."
+        }
+      ]
+    },
+    "div": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "quotient",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a*b} : {b}.",
+          "answer": "=a",
+          "hint": "Sprawdź mnożeniem.",
+          "explanation": "{a}·{b}={a*b}, więc {a*b}:{b}={a}."
+        },
+        {
+          "id": "share",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "{a*b} kart rozdzielono równo między {b} osób. Ile kart dostała każda?",
+          "answer": "=a",
+          "hint": "Podziel całość na tyle grup, ile jest osób.",
+          "explanation": "{a*b}:{b}={a} kart."
+        },
+        {
+          "id": "groups",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a*b} kwiatów robimy bukiety po {a} kwiatów. Ile bukietów powstanie?",
+          "answer": "=b",
+          "hint": "Szukasz liczby grup, nie wielkości grupy.",
+          "explanation": "{a*b}:{a}={b} bukietów."
+        },
+        {
+          "id": "divisor",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij dzielnik: {a*b} : □ = {a}.",
+          "answer": "=b",
+          "hint": "Dzielną podziel przez iloraz.",
+          "explanation": "{a*b}:{a}={b}. Sprawdzenie: {a*b}:{b}={a}."
+        },
+        {
+          "id": "dividend",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Po podzieleniu pewnej liczby przez {b} otrzymano {a}. Podaj tę liczbę.",
+          "answer": "=a*b",
+          "hint": "Cofnij dzielenie mnożeniem.",
+          "explanation": "{a}·{b}={a*b}."
+        },
+        {
+          "id": "twostep",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Mamy {a*b+c} żetonów. Odkładamy {c}, a resztę dzielimy między {b} osób. Ile dostanie każda?",
+          "answer": "=a",
+          "hint": "Najpierw odejmij odłożone żetony.",
+          "explanation": "{a*b+c}−{c}={a*b}; {a*b}:{b}={a}."
+        },
+        {
+          "id": "check",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podał iloraz {a+1} w działaniu {a*b}:{b}. Jaki powinien być poprawny iloraz?",
+          "answer": "=a",
+          "hint": "Pomnóż propozycję przez dzielnik.",
+          "explanation": "({a}+1)·{b} jest za duże. Poprawnie: {a}·{b}={a*b}."
+        },
+        {
+          "id": "unit",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Taśmę długości {a*b} cm podzielono na równe kawałki po {b} cm. Ile kawałków otrzymano?",
+          "answer": "=a",
+          "hint": "Dziel długość całości przez długość kawałka.",
+          "explanation": "{a*b}:{b}={a} kawałków."
+        }
+      ]
+    },
+    "equation": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "linear",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozwiąż równanie {b}x + {c} = {a*b+c}. Wpisz wartość x.",
+          "answer": "=a",
+          "hint": "Odejmij wyraz wolny, potem podziel.",
+          "explanation": "{b}x={a*b+c}−{c}={a*b}, więc x={a}."
+        },
+        {
+          "id": "reverse",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Równanie {b}x + □ = {a*b+c} ma rozwiązanie x={a}. Co wpiszesz w okienko?",
+          "answer": "=c",
+          "hint": "Podstaw znane rozwiązanie.",
+          "explanation": "Brakująca liczba to {a*b+c}−{b}·{a}={c}."
+        },
+        {
+          "id": "brackets",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozwiąż {b}(x−{c}) = {a*b}. Wpisz x.",
+          "answer": "=a+c",
+          "hint": "Podziel obie strony, potem dodaj odjętą liczbę.",
+          "explanation": "x−{c}={a}, więc x={a+c}."
+        },
+        {
+          "id": "both",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozwiąż {b+1}x−{c}={b}x+{a}. Wpisz x.",
+          "answer": "=a+c",
+          "hint": "Zbierz niewiadome po jednej stronie.",
+          "explanation": "Po odjęciu {b}x: x−{c}={a}. Zatem x={a+c}."
+        },
+        {
+          "id": "story",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Za {b} jednakowych zeszytów i długopis za {c} zł zapłacono {a*b+c} zł. Ile złotych kosztuje zeszyt?",
+          "answer": "=a",
+          "hint": "Odejmij cenę długopisu, podziel przez liczbę zeszytów.",
+          "explanation": "{a*b+c}−{c}={a*b}; {a*b}:{b}={a} zł."
+        },
+        {
+          "id": "check",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podał x={a+1} dla {b}x={a*b}. Podaj właściwą wartość x.",
+          "answer": "=a",
+          "hint": "Sprawdź mnożeniem.",
+          "explanation": "{b}·{a}={a*b}, a {b}·{a+1}={a*b+b}, więc poprawne x={a}."
+        },
+        {
+          "id": "fraction",
+          "reasoning": "CALCULATE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozwiąż x/{b}+{c}={a+c}. Wpisz x.",
+          "answer": "=a*b",
+          "hint": "Najpierw odejmij wyraz wolny.",
+          "explanation": "x/{b}={a}, więc x={a*b}."
+        },
+        {
+          "id": "order",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczba {a*b+c} jest wynikiem zwiększenia {b}-krotności x o {c}. Znajdź x.",
+          "answer": "=a",
+          "hint": "Przetłumacz opis na równanie.",
+          "explanation": "{b}x+{c}={a*b+c}; x=({a*b+c}−{c}):{b}={a}."
+        }
+      ]
+    },
+    "equivalent": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "reduce",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Skróć {a*b}/{(a+1)*b}. Zapisz ułamek w najprostszej postaci.",
+          "answer": "=a/(a+1)",
+          "hint": "Podziel licznik i mianownik przez wspólny czynnik.",
+          "explanation": "Dzielimy obie liczby przez {b}: {a}/{a+1}."
+        },
+        {
+          "id": "expand",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij licznik: {a}/{a+1} = □/{(a+1)*b}.",
+          "answer": "=a*b",
+          "hint": "Ten sam mnożnik zastosuj do obu liczb.",
+          "explanation": "Licznik: {a}·{b}={a*b}."
+        },
+        {
+          "id": "den",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij mianownik: {a}/{a+1} = {a*b}/□.",
+          "answer": "=(a+1)*b",
+          "hint": "Licznik pomnożono przez drugi czynnik.",
+          "explanation": "Mianownik: {a+1}·{b}={(a+1)*b}."
+        },
+        {
+          "id": "factor",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Przez jaką liczbę rozszerzono {a}/{a+1}, otrzymując {a*b}/{(a+1)*b}?",
+          "answer": "=b",
+          "hint": "Porównaj liczniki.",
+          "explanation": "{a*b}:{a}={b}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozszerzając {a}/{a+1} przez {b}, uczeń zmienił tylko licznik. Jaki powinien być nowy mianownik?",
+          "answer": "=(a+1)*b",
+          "hint": "Trzeba pomnożyć również mianownik.",
+          "explanation": "{a+1}·{b}={(a+1)*b}."
+        },
+        {
+          "id": "unit",
+          "reasoning": "MODEL",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pasek podzielono na {(a+1)*b} pól, z czego {a*b} zamalowano. Podaj zamalowaną część jako nieskracalny ułamek.",
+          "answer": "=a/(a+1)",
+          "hint": "Zapisz udział i skróć.",
+          "explanation": "{a*b}/{(a+1)*b} = {a}/{a+1}."
+        },
+        {
+          "id": "chain",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ułamek {a}/{a+1} rozszerzono przez 2, a potem przez {b}. Jaki jest końcowy licznik?",
+          "answer": "=2*a*b",
+          "hint": "Oba rozszerzenia dotyczą licznika.",
+          "explanation": "Licznik: {a}·2·{b}={2*a*b}."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile wynosi różnica {a*b}/{(a+1)*b} − {a}/{a+1}?",
+          "answer": "=0",
+          "hint": "Oba zapisy oznaczają tę samą liczbę.",
+          "explanation": "Po skróceniu otrzymujemy ten sam ułamek, więc różnica wynosi 0."
+        }
+      ]
+    },
+    "expression": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "value",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz wartość {b}x+{c} dla x={a}.",
+          "answer": "=b*a+c",
+          "hint": "Podstaw liczbę w miejsce litery.",
+          "explanation": "{b}·{a}+{c}={b*a+c}."
+        },
+        {
+          "id": "coefficient",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zredukuj {a}x+{b}x. Podaj współczynnik stojący przy x.",
+          "answer": "=a+b",
+          "hint": "Dodaj współczynniki podobnych wyrazów.",
+          "explanation": "{a}x+{b}x={a+b}x."
+        },
+        {
+          "id": "subtract",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uprość {a+b}x−{b}x. Podaj współczynnik przy x.",
+          "answer": "=a",
+          "hint": "Odejmij współczynniki.",
+          "explanation": "{a+b}−{b}={a}."
+        },
+        {
+          "id": "model",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Bilet kosztuje x zł. Kupujesz {a} biletów i napój za {b} zł. Podaj koszt, gdy x={c}.",
+          "answer": "=a*c+b",
+          "hint": "Zapisz najpierw wyrażenie kosztu.",
+          "explanation": "Koszt to {a}x+{b}; po podstawieniu {a}·{c}+{b}={a*c+b}."
+        },
+        {
+          "id": "bracket",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozwiń {a}(x+{b}). Jaką liczbę otrzymasz jako wyraz bez x?",
+          "answer": "=a*b",
+          "hint": "Pomnóż każdy składnik nawiasu.",
+          "explanation": "{a}(x+{b})={a}x+{a*b}."
+        },
+        {
+          "id": "minus",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń napisał −(x−{a})=−x−{a}. Jaki powinien być wyraz bez x po poprawnym usunięciu nawiasu?",
+          "answer": "=a",
+          "hint": "Minus zmienia znaki obu składników.",
+          "explanation": "Poprawnie: −(x−{a})=−x+{a}."
+        },
+        {
+          "id": "change",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wyrażenie ma postać {b}x+{c}. O ile wzrośnie jego wartość, gdy x wzrośnie o {a}?",
+          "answer": "=a*b",
+          "hint": "Wyraz wolny nie zmienia się.",
+          "explanation": "Zmiana wynosi {b}·{a}={a*b}."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dla x=1 wyrażenie kx+{b} ma wartość {a+b}. Ile wynosi k?",
+          "answer": "=a",
+          "hint": "Podstaw 1 i odejmij znany składnik.",
+          "explanation": "k+{b}={a+b}, więc k={a}."
+        }
+      ]
+    },
+    "fraction": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "part",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Całość podzielono na {a+b} równych części. Wybrano {a}. Jaki ułamek całości wybrano?",
+          "answer": "=a/(a+b)",
+          "hint": "Licznik liczy wybrane części.",
+          "explanation": "Wybrano {a} spośród {a+b} równych części: {a}/{a+b}."
+        },
+        {
+          "id": "rest",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a+b} równych części tabliczki zostało {b}. Jaki ułamek tabliczki zjedzono?",
+          "answer": "=a/(a+b)",
+          "hint": "Policz brakujące części.",
+          "explanation": "Zjedzono {a+b}−{b}={a} części, czyli {a}/{a+b} całości."
+        },
+        {
+          "id": "set",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile wynosi 1/{b} z {a*b} przedmiotów?",
+          "answer": "=a",
+          "hint": "Podziel zbiór na równe grupy.",
+          "explanation": "{a*b}:{b}={a}."
+        },
+        {
+          "id": "whole",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "1/{b} pewnej liczby to {a}. Jaka jest cała liczba?",
+          "answer": "=a*b",
+          "hint": "Złóż całość z jednakowych części.",
+          "explanation": "Całość ma {b} części po {a}: {b}·{a}={a*b}."
+        },
+        {
+          "id": "numerator",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W ułamku {a}/{a+b} wskaż licznik. Wpisz samą liczbę.",
+          "answer": "=a",
+          "hint": "Licznik znajduje się nad kreską.",
+          "explanation": "Nad kreską zapisano {a}."
+        },
+        {
+          "id": "denominator",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na ile równych części podzielono całość opisaną ułamkiem {a}/{a+b}?",
+          "answer": "=a+b",
+          "hint": "Odczytaj mianownik.",
+          "explanation": "Mianownik {a+b} wskazuje liczbę wszystkich równych części."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a+b} równych pól pokolorowano {a}. Uczeń zamienił licznik z mianownikiem. Podaj poprawny ułamek pokolorowanej części.",
+          "answer": "=a/(a+b)",
+          "hint": "Najpierw liczba wybranych, potem wszystkich pól.",
+          "explanation": "Poprawny zapis to {a}/{a+b}."
+        },
+        {
+          "id": "ribbon",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Taśma ma {a*b} cm. Wykorzystano 1/{b} jej długości. Ile centymetrów pozostało?",
+          "answer": "=a*b-a",
+          "hint": "Oblicz wykorzystaną część, potem ją odejmij.",
+          "explanation": "Wykorzystano {a*b}:{b}={a} cm. Zostało {a*b}−{a}={a*b-a} cm."
+        }
+      ]
+    },
+    "fractionadd": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "sum",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a}/{a+b+2} + {b}/{a+b+2}.",
+          "answer": "=(a+b)/(a+b+2)",
+          "hint": "Dodaj liczniki; mianownik zostaje.",
+          "explanation": "Licznik sumy to {a}+{b}={a+b}, mianownik {a+b+2}."
+        },
+        {
+          "id": "sub",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a+b}/{a+b+2} − {a}/{a+b+2}.",
+          "answer": "=b/(a+b+2)",
+          "hint": "Odejmij liczniki.",
+          "explanation": "Różnica liczników: {a+b}−{a}={b}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij ułamek: □ + {b}/{a+b+2} = {a+b}/{a+b+2}.",
+          "answer": "=a/(a+b+2)",
+          "hint": "Od sumy odejmij znany składnik.",
+          "explanation": "Brakujący licznik: {a+b}−{b}={a}."
+        },
+        {
+          "id": "whole",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Od całej wstążki odcięto {a}/{a+b+2}. Jaka część całej wstążki pozostała?",
+          "answer": "=(b+2)/(a+b+2)",
+          "hint": "Jedność zapisz jako ułamek.",
+          "explanation": "{a+b+2}/{a+b+2}−{a}/{a+b+2}={b+2}/{a+b+2}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń dodając {a}/{a+b+2} i {b}/{a+b+2} dodał również mianowniki. Podaj poprawny wynik.",
+          "answer": "=(a+b)/(a+b+2)",
+          "hint": "Rozmiar części przy dodawaniu nie zmienia się.",
+          "explanation": "Dodajemy {a}+{b}, zachowując mianownik {a+b+2}."
+        },
+        {
+          "id": "three",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a}/{a+b+2} + {b}/{a+b+2} − 1/{a+b+2}.",
+          "answer": "=(a+b-1)/(a+b+2)",
+          "hint": "Działaj kolejno na licznikach.",
+          "explanation": "Nowy licznik: {a}+{b}−1={a+b-1}."
+        },
+        {
+          "id": "unit",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do taśmy długości {a}/{a+b+2} m dołączono {b}/{a+b+2} m. Ile metrów ma cała taśma?",
+          "answer": "=(a+b)/(a+b+2)",
+          "hint": "Obie długości dotyczą metrów.",
+          "explanation": "Łącznie {a+b}/{a+b+2} m."
+        },
+        {
+          "id": "different",
+          "reasoning": "CALCULATE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ułamki mają różne mianowniki. Oblicz 1/{a} + 1/{a*b}.",
+          "answer": "=(b+1)/(a*b)",
+          "hint": "Pierwszy ułamek rozszerz przez drugi czynnik mianownika.",
+          "explanation": "1/{a}={b}/{a*b}. Suma to {b+1}/{a*b}."
+        }
+      ]
+    },
+    "fractioncmp": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "larger",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Który ułamek jest większy: {a}/{a+b+1} czy {a+1}/{a+b+1}? Wpisz większy.",
+          "answer": "=(a+1)/(a+b+1)",
+          "hint": "Przy równych mianownikach porównaj liczniki.",
+          "explanation": "{a+1} > {a}, więc wybieramy {a+1}/{a+b+1}."
+        },
+        {
+          "id": "gap",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "O ile ułamek {a+1}/{a+b+1} jest większy od {a}/{a+b+1}?",
+          "answer": "=1/(a+b+1)",
+          "hint": "Odejmij liczniki.",
+          "explanation": "Różnica liczników to 1; mianownik zostaje {a+b+1}."
+        },
+        {
+          "id": "unit",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Który ułamek jest mniejszy: 1/{a+1} czy 1/{a+2}? Wpisz mniejszy.",
+          "answer": "=1/(a+2)",
+          "hint": "Więcej równych części oznacza mniejsze części.",
+          "explanation": "1/{a+2} < 1/{a+1}."
+        },
+        {
+          "id": "equal",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij licznik: □/{2*(a+b)} = {a}/{a+b}.",
+          "answer": "=2*a",
+          "hint": "Mianownik pomnożono przez 2.",
+          "explanation": "Licznik też mnożymy przez 2: {a}·2={2*a}."
+        },
+        {
+          "id": "one",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile trzeba dodać do {a}/{a+b}, aby otrzymać 1?",
+          "answer": "=b/(a+b)",
+          "hint": "Zapisz jedność z tym samym mianownikiem.",
+          "explanation": "1={a+b}/{a+b}. Brakuje {b}/{a+b}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń twierdzi, że 1/{a+2} > 1/{a+1}. Który z tych ułamków jest naprawdę większy?",
+          "answer": "=1/(a+1)",
+          "hint": "Przy liczniku 1 porównaj wielkość jednej części.",
+          "explanation": "Większy ułamek ma mniejszy mianownik: 1/{a+1}."
+        },
+        {
+          "id": "route",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ola przeszła {a}/{a+b+1} km, a Bartek {a+1}/{a+b+1} km. Ile kilometrów musi dojść Ola, by zrównać dystans?",
+          "answer": "=1/(a+b+1)",
+          "hint": "Odejmij przebyte odległości.",
+          "explanation": "Różnica to ({a+1}−{a})/{a+b+1}=1/{a+b+1} km."
+        },
+        {
+          "id": "middle",
+          "reasoning": "ORDER",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj środkowy ułamek po uporządkowaniu: 1/{a+2}, 1/{a}, 1/{a+1}.",
+          "answer": "=1/(a+1)",
+          "hint": "Przy liczniku 1 większy mianownik oznacza mniejszą liczbę.",
+          "explanation": "Porządek: 1/{a+2} < 1/{a+1} < 1/{a}."
+        }
+      ]
+    },
+    "fractionmul": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "product",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a}/{a+1} · 1/{b}.",
+          "answer": "=a/((a+1)*b)",
+          "hint": "Mnożymy liczniki i mianowniki.",
+          "explanation": "Wynik przed skróceniem: {a}/{(a+1)*b}."
+        },
+        {
+          "id": "quotient",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a}/{a+1} : 1/{b}.",
+          "answer": "=a*b/(a+1)",
+          "hint": "Pomnóż przez odwrotność dzielnika.",
+          "explanation": "{a}/{a+1} · {b} = {a*b}/{a+1}."
+        },
+        {
+          "id": "portion",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Masz {a}/{a+1} kg orzechów. Wykorzystasz 1/{b} tej ilości. Ile kilogramów wykorzystasz?",
+          "answer": "=a/((a+1)*b)",
+          "hint": "Część ilości obliczamy przez mnożenie.",
+          "explanation": "Mnożymy {a}/{a+1} przez 1/{b}."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "1/{b} pewnej ilości wynosi {a}/{a+1} l. Ile litrów wynosi całość?",
+          "answer": "=a*b/(a+1)",
+          "hint": "Całość ma tyle równych części, ile wskazuje mianownik.",
+          "explanation": "{a}/{a+1} · {b} = {a*b}/{a+1} l."
+        },
+        {
+          "id": "reciprocal",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Przez jaki ułamek trzeba pomnożyć {a}/{a+1}, żeby otrzymać 1?",
+          "answer": "=(a+1)/a",
+          "hint": "Użyj liczby odwrotnej.",
+          "explanation": "{a}/{a+1} · {a+1}/{a} = 1."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "{a} uczniów zamieniło dzielenie przez 1/{b} na mnożenie przez 1/{b}. Przez jaką liczbę powinien mnożyć każdy z nich?",
+          "answer": "=b",
+          "hint": "Dzielenie zamieniamy na mnożenie przez odwrotność.",
+          "explanation": "Odwrotność 1/{b} to {b}."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile razy {a}/{a+1} jest większe od {a}/{(a+1)*b}?",
+          "answer": "=b",
+          "hint": "Większą liczbę podziel przez mniejszą.",
+          "explanation": "Iloraz {a}/{a+1} i {a}/{(a+1)*b} wynosi {b}."
+        },
+        {
+          "id": "rest",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W zbiorniku jest {a*b} l. Zużyto 1/{b} tej ilości, potem połowę reszty. Ile litrów zostało?",
+          "answer": "=(a*b-a)/2",
+          "hint": "Najpierw oblicz pierwsze zużycie.",
+          "explanation": "Zużyto {a} l, zostało {a*b-a} l. Po drugim zużyciu zostaje połowa: {(a*b-a)/2} l."
+        }
+      ]
+    },
+    "geometry": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "segment",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Odcinek ma końce na podziałkach {a} cm i {a+b} cm. Jaka jest długość?",
+          "answer": "=b",
+          "hint": "Odejmij współrzędne końców.",
+          "explanation": "{a+b}−{a}={b} cm."
+        },
+        {
+          "id": "midpoint",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "S jest środkiem odcinka długości {2*a} cm. Ile cm ma jedna połowa?",
+          "answer": "=a",
+          "hint": "Środek dzieli odcinek równo.",
+          "explanation": "{2*a}:2={a} cm."
+        },
+        {
+          "id": "parts",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Łamana ma odcinki {a} cm, {b} cm i {c} cm. Jaka jest jej długość?",
+          "answer": "=a+b+c",
+          "hint": "Dodaj długości części.",
+          "explanation": "Suma to {a+b+c} cm."
+        },
+        {
+          "id": "ray",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Narysowano {a} półprostych. Ile łącznie mają punktów początkowych?",
+          "answer": "=a",
+          "hint": "Każda półprosta ma jeden początek.",
+          "explanation": "{a} półprostych ma {a} punktów początkowych."
+        },
+        {
+          "id": "line",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Narysowano {a} prostych. Ile łącznie mają końców?",
+          "answer": "=0",
+          "hint": "Prosta biegnie bez końca w obu kierunkach.",
+          "explanation": "Proste nie mają końców."
+        },
+        {
+          "id": "parallel",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Narysowano {a} par różnych prostych równoległych. Ile punktów wspólnych ma łącznie każda para?",
+          "answer": "=0",
+          "hint": "Proste równoległe się nie przecinają.",
+          "explanation": "Każda para ma zero punktów wspólnych."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podał, że odcinek od {a} do {a+b} ma długość {a+b}. Podaj poprawną długość.",
+          "answer": "=b",
+          "hint": "Długość to różnica końców.",
+          "explanation": "{a+b}−{a}={b}."
+        },
+        {
+          "id": "scale",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Odcinek ma {10*a} mm. Ile ma centymetrów?",
+          "answer": "=a",
+          "hint": "10 mm = 1 cm.",
+          "explanation": "{10*a}:10={a} cm."
+        }
+      ]
+    },
+    "half": {
+      "variables": {
+        "b": "2"
+      },
+      "recipes": [
+        {
+          "id": "part",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Całość podzielono na {a+b} równych części. Wybrano {a}. Jaki ułamek całości wybrano?",
+          "answer": "=a/(a+b)",
+          "hint": "Licznik liczy wybrane części.",
+          "explanation": "Wybrano {a} spośród {a+b} równych części: {a}/{a+b}."
+        },
+        {
+          "id": "rest",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a+b} równych części tabliczki zostało {b}. Jaki ułamek tabliczki zjedzono?",
+          "answer": "=a/(a+b)",
+          "hint": "Policz brakujące części.",
+          "explanation": "Zjedzono {a+b}−{b}={a} części, czyli {a}/{a+b} całości."
+        },
+        {
+          "id": "set",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile wynosi 1/{b} z {a*b} przedmiotów?",
+          "answer": "=a",
+          "hint": "Podziel zbiór na równe grupy.",
+          "explanation": "{a*b}:{b}={a}."
+        },
+        {
+          "id": "whole",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "1/{b} pewnej liczby to {a}. Jaka jest cała liczba?",
+          "answer": "=a*b",
+          "hint": "Złóż całość z jednakowych części.",
+          "explanation": "Całość ma {b} części po {a}: {b}·{a}={a*b}."
+        },
+        {
+          "id": "numerator",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W ułamku {a}/{a+b} wskaż licznik. Wpisz samą liczbę.",
+          "answer": "=a",
+          "hint": "Licznik znajduje się nad kreską.",
+          "explanation": "Nad kreską zapisano {a}."
+        },
+        {
+          "id": "denominator",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na ile równych części podzielono całość opisaną ułamkiem {a}/{a+b}?",
+          "answer": "=a+b",
+          "hint": "Odczytaj mianownik.",
+          "explanation": "Mianownik {a+b} wskazuje liczbę wszystkich równych części."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a+b} równych pól pokolorowano {a}. Uczeń zamienił licznik z mianownikiem. Podaj poprawny ułamek pokolorowanej części.",
+          "answer": "=a/(a+b)",
+          "hint": "Najpierw liczba wybranych, potem wszystkich pól.",
+          "explanation": "Poprawny zapis to {a}/{a+b}."
+        },
+        {
+          "id": "ribbon",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Taśma ma {a*b} cm. Wykorzystano 1/{b} jej długości. Ile centymetrów pozostało?",
+          "answer": "=a*b-a",
+          "hint": "Oblicz wykorzystaną część, potem ją odejmij.",
+          "explanation": "Wykorzystano {a*b}:{b}={a} cm. Zostało {a*b}−{a}={a*b-a} cm."
+        }
+      ]
+    },
+    "logic": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "pattern",
+          "reasoning": "ORDER",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ciąg ma regułę +{b}: {a}, {a+b}, {a+2*b}. Podaj następny wyraz.",
+          "answer": "=a+3*b",
+          "hint": "Dodaj ten sam krok.",
+          "explanation": "Następny wyraz {a+3*b}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij □: {a}+□={a+b}.",
+          "answer": "=b",
+          "hint": "Od sumy odejmij znaną liczbę.",
+          "explanation": "□={b}."
+        },
+        {
+          "id": "condition",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj najmniejszą liczbę naturalną większą od {a}, ale mniejszą lub równą {a+b}.",
+          "answer": "=a+1",
+          "hint": "Wybierz następną liczbę.",
+          "explanation": "To {a+1}."
+        },
+        {
+          "id": "code",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kod liczby to jej podwojenie i dodanie {c}. Jaki kod ma {a}?",
+          "answer": "=2*a+c",
+          "hint": "Wykonaj regułę w podanej kolejności.",
+          "explanation": "2·{a}+{c}={2*a+c}."
+        },
+        {
+          "id": "reverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kod powstał przez dodanie {b} do liczby i wynosi {a+b}. Jaka była liczba?",
+          "answer": "=a",
+          "hint": "Cofnij kodowanie odejmowaniem.",
+          "explanation": "{a+b}−{b}={a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Reguła to +{b}, ale uczeń po {a+b} wpisał {a+2*b+1}. Podaj poprawny wyraz.",
+          "answer": "=a+2*b",
+          "hint": "Dodaj dokładnie {b}.",
+          "explanation": "{a+b}+{b}={a+2*b}."
+        },
+        {
+          "id": "two",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zacznij od {a}, dodaj {b}, potem pomnóż przez {c}. Podaj wynik.",
+          "answer": "=(a+b)*c",
+          "hint": "Zachowaj kolejność poleceń.",
+          "explanation": "({a}+{b})·{c}={(a+b)*c}."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Są {a} czerwone, {b} zielone i {c} niebieskie klocki. Ile trzeba odłożyć, aby zostały tylko czerwone?",
+          "answer": "=b+c",
+          "hint": "Czerwonych nie odkładamy.",
+          "explanation": "Odkładamy {b}+{c}={b+c}."
+        }
+      ]
+    },
+    "mean": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "mean",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz średnią liczb {a}, {a+2}, {a+4}.",
+          "answer": "=a+2",
+          "hint": "Sumę podziel przez liczbę danych.",
+          "explanation": "Suma {3*a+6}; średnia {3*a+6}:3={a+2}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Średnia trzech liczb to {a+2}. Dwie z nich to {a} i {a+1}. Podaj trzecią.",
+          "answer": "=a+5",
+          "hint": "Najpierw oblicz sumę wszystkich liczb.",
+          "explanation": "Suma to {3*a+6}. Trzecia liczba: {3*a+6}−{a}−{a+1}={a+5}."
+        },
+        {
+          "id": "sum",
+          "reasoning": "INVERSE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Średnia {b} liczb wynosi {a}. Jaka jest ich suma?",
+          "answer": "=a*b",
+          "hint": "Pomnóż średnią przez liczebność.",
+          "explanation": "Suma={a}·{b}={a*b}."
+        },
+        {
+          "id": "repeat",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wynik {a} wystąpił 2 razy, a wynik {a+3} jeden raz. Oblicz średnią.",
+          "answer": "=a+1",
+          "hint": "Powtarzające się wyniki trzeba policzyć osobno.",
+          "explanation": "({a}+{a}+{a+3}):3={a+1}."
+        },
+        {
+          "id": "change",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Każdy z czterech wyników zwiększono o {a}. O ile wzrosła średnia?",
+          "answer": "=a",
+          "hint": "Suma wzrosła czterokrotnie bardziej niż jeden wynik.",
+          "explanation": "Suma wzrosła o {4*a}; po podzieleniu przez 4 średnia wzrosła o {a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podzielił sumę liczb {a}, {a+2}, {a+4} przez 2. Podaj poprawną średnią.",
+          "answer": "=a+2",
+          "hint": "Dzielimy przez liczbę danych, nie odstępów.",
+          "explanation": "Są trzy dane: {3*a+6}:3={a+2}."
+        },
+        {
+          "id": "append",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Średnia trzech wyników wynosi {a}. Dopisano czwarty wynik {a+4}. Podaj nową średnią.",
+          "answer": "=a+1",
+          "hint": "Odtwórz sumę trzech wyników i dodaj czwarty.",
+          "explanation": "Nowa suma {3*a}+{a+4}={4*a+4}; średnia {a+1}."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trzy pomiary długości to {a} cm, {a+1} cm i {a+2} cm. Podaj średnią długość w centymetrach.",
+          "answer": "=a+1",
+          "hint": "Wszystkie pomiary są w tej samej jednostce.",
+          "explanation": "({a}+{a+1}+{a+2}):3={a+1} cm."
+        }
+      ]
+    },
+    "measurement": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "forward",
+          "reasoning": "UNITS",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zamień {a} m na centymetry.",
+          "answer": "=100*a",
+          "hint": "Użyj przelicznika 1 m = 100 cm.",
+          "explanation": "{a}·100={100*a} cm."
+        },
+        {
+          "id": "reverse",
+          "reasoning": "UNITS",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zamień {100*a} cm na metry.",
+          "answer": "=a",
+          "hint": "Podziel centymetry przez 100.",
+          "explanation": "{100*a}:100={a} m."
+        },
+        {
+          "id": "mixed",
+          "reasoning": "MULTISTEP",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Połączono odcinki {a} m i {100*b} cm. Ile centymetrów ma całość?",
+          "answer": "=100*(a+b)",
+          "hint": "Najpierw ujednolić jednostki.",
+          "explanation": "{100*a}+{100*b}={100*(a+b)} cm."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pierwsza taśma ma {100*(a+b)} cm, druga {a} m. O ile cm pierwsza jest dłuższa?",
+          "answer": "=100*b",
+          "hint": "Zamień metry na centymetry.",
+          "explanation": "Różnica wynosi {100*b} cm."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Po odcięciu {b} cm zostało {a} cm. Ile cm miała taśma?",
+          "answer": "=a+b",
+          "hint": "Cofnij odejmowanie.",
+          "explanation": "{a}+{b}={a+b} cm."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zapisał {a} m jako {10*a} cm. Podaj poprawną liczbę cm.",
+          "answer": "=100*a",
+          "hint": "Metr ma 100 cm.",
+          "explanation": "{a} m={100*a} cm."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Paczka waży {a} kg, numer etykiety to {b}. Ile waży w gramach?",
+          "answer": "=1000*a",
+          "hint": "Numer etykiety jest zbędny.",
+          "explanation": "{a} kg={1000*a} g."
+        },
+        {
+          "id": "capacity",
+          "reasoning": "MODEL",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W naczyniu jest {a} l i {1000*b} ml. Ile ml jest razem?",
+          "answer": "=1000*(a+b)",
+          "hint": "Zamień litry na ml.",
+          "explanation": "{1000*a}+{1000*b}={1000*(a+b)} ml."
+        }
+      ]
+    },
+    "mixed": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "improper",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zapisz {a} całe i 1/{b} jako jeden ułamek.",
+          "answer": "=(a*b+1)/b",
+          "hint": "Całości zamień na części o podanym mianowniku.",
+          "explanation": "Licznik: {a}·{b}+1={a*b+1}; mianownik {b}."
+        },
+        {
+          "id": "whole",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile pełnych całości zawiera ułamek {a*b+1}/{b}?",
+          "answer": "=a",
+          "hint": "Wykonaj dzielenie z resztą.",
+          "explanation": "{a*b+1}={a}·{b}+1. Pełnych całości jest {a}."
+        },
+        {
+          "id": "rest",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Od ułamka {a*b+1}/{b} odejmij wszystkie pełne całości. Jaki ułamek zostanie?",
+          "answer": "=1/b",
+          "hint": "Sprawdź resztę z dzielenia licznika.",
+          "explanation": "Pozostaje jedna część z {b}: 1/{b}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczba mieszana □ całych i 1/{b} jest równa {a*b+1}/{b}. Uzupełnij liczbę całych.",
+          "answer": "=a",
+          "hint": "Odejmij część ułamkową.",
+          "explanation": "({a*b+1}−1):{b}={a}."
+        },
+        {
+          "id": "next",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile brakuje liczbie {a} i 1/{b} do następnej liczby całkowitej?",
+          "answer": "=(b-1)/b",
+          "hint": "Uzupełnij część ułamkową do jedności.",
+          "explanation": "1−1/{b}={b-1}/{b}."
+        },
+        {
+          "id": "sum",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz sumę: {a} całe i 1/{b} oraz 1 całe i 1/{b}. Zapisz jeden ułamek.",
+          "answer": "=a+1+2/b",
+          "hint": "Osobno dodaj całości i części.",
+          "explanation": "Całości: {a}+1={a+1}. Części: 2/{b}. Razem {(a+1)*b+2}/{b}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zamienił {a} całe i 1/{b} na {a+1}/{b}. Jaki powinien być licznik ułamka niewłaściwego?",
+          "answer": "=a*b+1",
+          "hint": "Całości trzeba pomnożyć przez mianownik.",
+          "explanation": "Poprawny licznik: {a}·{b}+1={a*b+1}."
+        },
+        {
+          "id": "length",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Sznurek ma {a} m i jeszcze 1/{b} m. Podaj długość w metrach jako jeden ułamek.",
+          "answer": "=a+1/b",
+          "hint": "Wszystko wyraź w tych samych częściach metra.",
+          "explanation": "{a} m to {a*b}/{b} m; razem {a*b+1}/{b} m."
+        }
+      ]
+    },
+    "money": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "cost",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kupiono {a} rzeczy po {b} zł. Ile zapłacono?",
+          "answer": "=a*b",
+          "hint": "Pomnóż liczbę sztuk przez cenę.",
+          "explanation": "{a}·{b}={a*b} zł."
+        },
+        {
+          "id": "change",
+          "reasoning": "MULTISTEP",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zakupy kosztują {a*b} zł, zapłacono {a*b+c} zł. Ile reszty?",
+          "answer": "=c",
+          "hint": "Odejmij koszt od wpłaty.",
+          "explanation": "{a*b+c}−{a*b}={c} zł."
+        },
+        {
+          "id": "price",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Za {a} biletów zapłacono {a*b} zł. Ile kosztował jeden?",
+          "answer": "=b",
+          "hint": "Podziel koszt przez liczbę sztuk.",
+          "explanation": "{a*b}:{a}={b} zł."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ola ma {a*b-c} zł, produkt kosztuje {a*b} zł. Ile jej brakuje?",
+          "answer": "=c",
+          "hint": "Uzupełnij kwotę do ceny.",
+          "explanation": "Brakuje {c} zł."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Koszyki kosztują {a*b} zł i {a*b+c} zł. O ile drugi jest droższy?",
+          "answer": "=c",
+          "hint": "Oblicz różnicę cen.",
+          "explanation": "Różnica to {c} zł."
+        },
+        {
+          "id": "grosze",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile pełnych złotych to {100*a} groszy?",
+          "answer": "=a",
+          "hint": "100 gr = 1 zł.",
+          "explanation": "{100*a}:100={a} zł."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń za {a} rzeczy po {b} zł policzył {a}+{b}. Podaj poprawny koszt.",
+          "answer": "=a*b",
+          "hint": "Jednakowe ceny mnożymy.",
+          "explanation": "{a}·{b}={a*b} zł."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Budżet {a*b+c} zł, zakup {a} sztuk po {b} zł, numer paragonu {c+10}. Ile zostało?",
+          "answer": "=c",
+          "hint": "Numer paragonu jest zbędny.",
+          "explanation": "Zostało {c} zł."
+        }
+      ]
+    },
+    "mul": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "product",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a} · {b}.",
+          "answer": "=a*b",
+          "hint": "Mnożenie liczy jednakowe grupy.",
+          "explanation": "{a}·{b}={a*b}."
+        },
+        {
+          "id": "factor",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij: {a} · □ = {a*b}.",
+          "answer": "=b",
+          "hint": "Podziel iloczyn przez znany czynnik.",
+          "explanation": "{a*b}:{a}={b}."
+        },
+        {
+          "id": "rows",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W sali są {a} rzędy po {b} krzeseł. Ile krzeseł ustawiono?",
+          "answer": "=a*b",
+          "hint": "Pomnóż liczbę rzędów przez ich wielkość.",
+          "explanation": "{a}·{b}={a*b} krzeseł."
+        },
+        {
+          "id": "left",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W {a} paczkach jest po {b+1} kart. Z każdej wyjęto jedną. Ile kart pozostało razem?",
+          "answer": "=a*b",
+          "hint": "Najpierw policz karty w jednej paczce.",
+          "explanation": "{b+1}−1={b}; następnie {a}·{b}={a*b}."
+        },
+        {
+          "id": "extra",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pierwszy zestaw ma {a} grup po {b} elementów. Drugi ma o jedną taką grupę więcej. O ile więcej elementów ma drugi zestaw?",
+          "answer": "=b",
+          "hint": "Jedna dodatkowa grupa ma tyle elementów co pozostałe.",
+          "explanation": "Różnica: ({a}+1)·{b}−{a}·{b}={b}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zastąpił {a} grup po {b} elementów działaniem {a}+{b}. Jakie działanie powinien wykonać? Wpisz jego wynik.",
+          "answer": "=a*b",
+          "hint": "Równe grupy wskazują mnożenie.",
+          "explanation": "Liczbę grup mnożymy przez ich liczebność: {a}·{b}={a*b}."
+        },
+        {
+          "id": "price",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jeden bilet kosztuje {b} zł. Kupiono {a} biletów. Ile złotych zapłacono?",
+          "answer": "=a*b",
+          "hint": "Cena każdego biletu jest taka sama.",
+          "explanation": "Koszt: {a}·{b}={a*b} zł."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W magazynie jest 9 półek. Na każdej z {a} wybranych półek postawiono {b} pudełek. Ile pudełek stoi na wybranych półkach?",
+          "answer": "=a*b",
+          "hint": "Bierz pod uwagę tylko wybrane półki.",
+          "explanation": "Liczymy {a}·{b}={a*b} pudełek."
+        }
+      ]
+    },
+    "natural": {
+      "variables": {
+        "b": "5"
+      },
+      "recipes": [
+        {
+          "id": "multiple",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj {b}-tą dodatnią wielokrotność liczby {a}.",
+          "answer": "=a*b",
+          "hint": "Pomnóż liczbę przez numer wielokrotności.",
+          "explanation": "{a}·{b}={a*b}."
+        },
+        {
+          "id": "divisor",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Czy {a} jest dzielnikiem {a*b}? Wpisz 1 dla tak.",
+          "answer": "=1",
+          "hint": "Sprawdź dzielenie bez reszty.",
+          "explanation": "{a*b}:{a}={b}, więc tak."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij czynnik: {a}·□={a*b}.",
+          "answer": "=b",
+          "hint": "Podziel iloczyn przez znany czynnik.",
+          "explanation": "{a*b}:{a}={b}."
+        },
+        {
+          "id": "gcd",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczby to {2*a} i {2*a+2}. Jaki jest ich wspólny dzielnik większy od 1?",
+          "answer": "=2",
+          "hint": "Obie liczby są parzyste.",
+          "explanation": "Obie dzielą się przez 2."
+        },
+        {
+          "id": "lcm",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zdarzenia powtarzają się co {a} i co {a*b} minut. Po ilu minutach najwcześniej wystąpią razem?",
+          "answer": "=a*b",
+          "hint": "Większa liczba jest wielokrotnością mniejszej.",
+          "explanation": "NWW wynosi {a*b}."
+        },
+        {
+          "id": "divisibility",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Czy liczba {10*a+b} jest podzielna przez 5? Wpisz 1 dla tak.",
+          "answer": "=1",
+          "hint": "Liczby kończące się cyfrą 5 są podzielne przez 5.",
+          "explanation": "Końcowa cyfra to 5, więc tak."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń uznał, że {a*b+1} jest wielokrotnością {a}, choć dodał 1 do iloczynu. Jaka jest wcześniejsza wielokrotność?",
+          "answer": "=a*b",
+          "hint": "Usuń dodaną jedność.",
+          "explanation": "Wielokrotność to {a*b}."
+        },
+        {
+          "id": "groups",
+          "reasoning": "MODEL",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "{a*b} elementów trzeba podzielić na jednakowe grupy po {a}. Ile grup powstanie?",
+          "answer": "=b",
+          "hint": "Dzielnik opisuje wielkość grupy.",
+          "explanation": "{a*b}:{a}={b} grup."
+        }
+      ]
+    },
+    "parallelogram": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "area",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Równoległobok: podstawa {a} cm i wysokość {b} cm. Oblicz pole w cm².",
+          "answer": "=a*b",
+          "hint": "Wybierz wzór na pole tej figury.",
+          "explanation": "Po podstawieniu danych: P={a*b} cm²."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Równoległobok ma pole {a*b} cm² i wysokość {b} cm. Oblicz podstawę w cm.",
+          "answer": "=a",
+          "hint": "Odwróć wzór na pole.",
+          "explanation": "Z równania na pole otrzymujemy podstawę {a} cm."
+        },
+        {
+          "id": "double",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Równoległobok: podstawa {a} cm i wysokość {b} cm. Wysokość zwiększono dwukrotnie, podstawa nie zmienia się. Jakie jest nowe pole w cm²?",
+          "answer": "=2*(a*b)",
+          "hint": "Sprawdź, jak wysokość występuje we wzorze.",
+          "explanation": "Pole wzrośnie dwa razy: 2·{a*b}={2*(a*b)} cm²."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Równoległobok: podstawa ma {10*a} mm, wysokość {b} cm. Oblicz pole w cm².",
+          "answer": "=a*b",
+          "hint": "Najpierw przelicz milimetry na centymetry.",
+          "explanation": "{10*a} mm={a} cm. Pole wynosi {a*b} cm²."
+        },
+        {
+          "id": "pieces",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dwie jednakowe figury: równoległobok, każda o danych: podstawa {a} cm i wysokość {b} cm. Nie nachodzą na siebie. Oblicz łączne pole w cm².",
+          "answer": "=2*(a*b)",
+          "hint": "Oblicz pole jednej figury, potem dodaj oba pola.",
+          "explanation": "Każda ma {a*b} cm². Razem {2*(a*b)} cm²."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dla figury: równoległobok, podstawa {a} cm i wysokość {b} cm, uczeń podał pole {(a*b)+1} cm². O ile cm² wynik jest za duży?",
+          "answer": "=1",
+          "hint": "Oblicz pole ze wzoru i porównaj.",
+          "explanation": "Poprawne pole to {a*b} cm². Różnica wynosi 1 cm²."
+        },
+        {
+          "id": "context",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwietnik ma kształt: równoległobok. Dane: podstawa {a} cm i wysokość {b} cm. Ile cm² ziemi zajmuje?",
+          "answer": "=a*b",
+          "hint": "Powierzchnię kwietnika opisuje pole.",
+          "explanation": "Stosujemy wzór na pole: {a*b} cm²."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Równoległobok: podstawa {a} cm i wysokość {b} cm. Na rysunku zaznaczono także odcinek długości {c} cm, który nie jest potrzebny do pola. Oblicz pole w cm².",
+          "answer": "=a*b",
+          "hint": "Wybierz podstawę i odpowiadającą jej wysokość.",
+          "explanation": "Do wzoru podstawiamy właściwe dane; P={a*b} cm²."
+        }
+      ]
+    },
+    "percent": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "part",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {10*b}% liczby {10*a}.",
+          "answer": "=a*b",
+          "hint": "Procent to setna część.",
+          "explanation": "{10*b}/100 · {10*a}={a*b}."
+        },
+        {
+          "id": "base",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "{10*b}% pewnej liczby wynosi {a*b}. Podaj tę liczbę.",
+          "answer": "=10*a",
+          "hint": "Podziel część przez procent zapisany jako ułamek.",
+          "explanation": "{a*b}:({10*b}/100)={10*a}."
+        },
+        {
+          "id": "which",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jakim procentem liczby {10*a} jest {a*b}? Podaj liczbę procentów.",
+          "answer": "=10*b",
+          "hint": "Podziel część przez całość i pomnóż przez 100.",
+          "explanation": "{a*b}/{10*a} · 100={10*b}%."
+        },
+        {
+          "id": "discount",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Cena wynosi {10*a} zł. Obniżono ją o {10*b}%. Ile złotych kosztuje produkt po obniżce?",
+          "answer": "=10*a-a*b",
+          "hint": "Oblicz rabat i odejmij go od ceny.",
+          "explanation": "Rabat {a*b} zł; cena {10*a}−{a*b}={10*a-a*b} zł."
+        },
+        {
+          "id": "increase",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwotę {10*a} zł zwiększono o {10*b}%. Podaj nową kwotę w złotych.",
+          "answer": "=10*a+a*b",
+          "hint": "Do podstawy dodaj wartość procentową.",
+          "explanation": "Przyrost {a*b}; kwota {10*a}+{a*b}={10*a+a*b} zł."
+        },
+        {
+          "id": "points",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Udział wzrósł z {a}% do {a+b}%. O ile punktów procentowych wzrósł?",
+          "answer": "=b",
+          "hint": "Punkty procentowe są różnicą procentów.",
+          "explanation": "{a+b}−{a}={b} punktów procentowych."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Po rabacie {10*b}% klient ma zapłacić samą wartość rabatu {a*b} zł zamiast ceny. Cena początkowa to {10*a} zł. Ile powinien zapłacić?",
+          "answer": "=10*a-a*b",
+          "hint": "Rabat odejmujemy, nie traktujemy jako nowej ceny.",
+          "explanation": "{10*a}−{a*b}={10*a-a*b} zł."
+        },
+        {
+          "id": "twice",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Cena {100*a} zł spadła o 10%, a potem wzrosła o 10% nowej ceny. Ile złotych wynosi teraz?",
+          "answer": "=99*a",
+          "hint": "Drugą zmianę licz od zmienionej podstawy.",
+          "explanation": "Po obniżce {90*a} zł, potem przyrost {9*a} zł; wynik {99*a} zł."
+        }
+      ]
+    },
+    "perimeter": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "rectangle",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt ma boki {a} cm i {b} cm. Ile centymetrów ma obwód?",
+          "answer": "=2*(a+b)",
+          "hint": "Dodaj długości czterech boków.",
+          "explanation": "O=2·({a}+{b})={2*(a+b)} cm."
+        },
+        {
+          "id": "square",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwadrat ma bok {a} cm. Ile centymetrów ma jego obwód?",
+          "answer": "=4*a",
+          "hint": "Kwadrat ma cztery równe boki.",
+          "explanation": "O=4·{a}={4*a} cm."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Obwód kwadratu wynosi {4*a} cm. Oblicz bok w cm.",
+          "answer": "=a",
+          "hint": "Podziel obwód na cztery równe części.",
+          "explanation": "{4*a}:4={a} cm."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt ma obwód {2*(a+b)} cm i jeden bok {a} cm. Podaj drugi bok w cm.",
+          "answer": "=b",
+          "hint": "Połowa obwodu to suma sąsiednich boków.",
+          "explanation": "{2*(a+b)}:2−{a}={b} cm."
+        },
+        {
+          "id": "fence",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Działka prostokątna ma wymiary {a} m na {b} m. Ile metrów ogrodzenia potrzeba, jeśli zostawisz bramkę 1 m?",
+          "answer": "=2*(a+b)-1",
+          "hint": "Od obwodu odejmij szerokość bramki.",
+          "explanation": "Obwód {2*(a+b)} m, ogrodzenie {2*(a+b)-1} m."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Boki prostokąta to {10*a} mm i {b} cm. Podaj obwód w cm.",
+          "answer": "=2*(a+b)",
+          "hint": "Ujednolić jednostki przed dodawaniem.",
+          "explanation": "{10*a} mm={a} cm. Obwód {2*(a+b)} cm."
+        },
+        {
+          "id": "change",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Bok kwadratu zwiększono z {a} cm do {a+1} cm. O ile cm wzrósł obwód?",
+          "answer": "=4",
+          "hint": "Każdy z czterech boków wzrósł o 1 cm.",
+          "explanation": "4·1=4 cm przyrostu."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podał {a+b} cm jako obwód prostokąta o bokach {a} i {b} cm. Podaj poprawny obwód.",
+          "answer": "=2*(a+b)",
+          "hint": "Uwzględnij oba boki każdej długości.",
+          "explanation": "2·({a}+{b})={2*(a+b)} cm."
+        }
+      ]
+    },
+    "place": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "digit",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W liczbie {10*a+b} jaka cyfra stoi na miejscu jedności?",
+          "answer": "=b",
+          "hint": "Jedności odczytujemy od prawej.",
+          "explanation": "{10*a+b}={10*a}+{b}, więc cyfra jedności to {b}."
+        },
+        {
+          "id": "value",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jaką wartość ma cyfra {a} na miejscu dziesiątek w liczbie {10*a+b}?",
+          "answer": "=10*a",
+          "hint": "Jedna dziesiątka to 10.",
+          "explanation": "{a}·10={10*a}."
+        },
+        {
+          "id": "compose",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Utwórz liczbę z {a} dziesiątek i {b} jedności.",
+          "answer": "=10*a+b",
+          "hint": "Zapisz wartość obu rzędów.",
+          "explanation": "{a}·10+{b}={10*a+b}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczba {10*a+b} ma {b} jedności. Ile ma dziesiątek?",
+          "answer": "=a",
+          "hint": "Odejmij jedności i policz grupy po 10.",
+          "explanation": "({10*a+b}−{b}):10={a}."
+        },
+        {
+          "id": "change",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do liczby {10*a+b} dodano jedną dziesiątkę. Jaka liczba powstała?",
+          "answer": "=10*a+b+10",
+          "hint": "Dodanie dziesiątki zwiększa liczbę o 10.",
+          "explanation": "{10*a+b}+10={10*a+b+10}."
+        },
+        {
+          "id": "swap",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zamień miejscami cyfry w liczbie {10*a+b}. Zapisz nową liczbę.",
+          "answer": "=10*b+a",
+          "hint": "Jedności staną się dziesiątkami.",
+          "explanation": "Nowa liczba to {b}·10+{a}={10*b+a}."
+        },
+        {
+          "id": "zero",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zapisał {a} dziesiątek jako {a}. Popraw jego zapis liczby.",
+          "answer": "=10*a",
+          "hint": "Nie pomijaj zera na miejscu jedności.",
+          "explanation": "{a} dziesiątek to {a}·10={10*a}."
+        },
+        {
+          "id": "bundle",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Masz {a} pełnych paczek po 10 patyczków i {b+10} luźnych. Ile pełnych dziesiątek możesz ułożyć łącznie?",
+          "answer": "=a+1",
+          "hint": "Z 10 luźnych patyczków zrób dodatkową paczkę.",
+          "explanation": "Luźne patyczki tworzą 1 dziesiątkę i {b} jedności. Łącznie {a}+1={a+1} dziesiątek."
+        }
+      ]
+    },
+    "power": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "square",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a}².",
+          "answer": "=a*a",
+          "hint": "Kwadrat to iloczyn dwóch takich samych czynników.",
+          "explanation": "{a}²={a}·{a}={a*a}."
+        },
+        {
+          "id": "cube",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wyznacz sześcian liczby {a}, czyli oblicz {a}³.",
+          "answer": "=a*a*a",
+          "hint": "Pomnóż trzy jednakowe czynniki.",
+          "explanation": "{a}·{a}·{a}={a*a*a}."
+        },
+        {
+          "id": "product",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij wykładnik: 2^{a} · 2^{b} = 2^□.",
+          "answer": "=a+b",
+          "hint": "Przy tej samej podstawie dodaj wykładniki.",
+          "explanation": "{a}+{b}={a+b}."
+        },
+        {
+          "id": "quotient",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij: 3^{a+b} : 3^{b} = 3^□.",
+          "answer": "=a",
+          "hint": "Przy dzieleniu odejmij wykładniki.",
+          "explanation": "{a+b}−{b}={a}."
+        },
+        {
+          "id": "nested",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zapisz (5^{a})^{b} jako 5^□. Podaj wykładnik.",
+          "answer": "=a*b",
+          "hint": "W potędze potęgi mnożymy wykładniki.",
+          "explanation": "{a}·{b}={a*b}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń uznał, że {a}² to {a}·2. Podaj poprawny wynik {a}².",
+          "answer": "=a*a",
+          "hint": "Wykładnik mówi o liczbie czynników.",
+          "explanation": "Kwadrat oznacza {a}·{a}={a*a}."
+        },
+        {
+          "id": "area",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwadrat ma bok {a} cm. Oblicz jego pole w cm², korzystając z potęgi.",
+          "answer": "=a*a",
+          "hint": "Pole kwadratu to druga potęga boku.",
+          "explanation": "P={a}²={a*a} cm²."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "O ile {a+1}² jest większe od {a}²?",
+          "answer": "=(a+1)*(a+1)-a*a",
+          "hint": "Najpierw oblicz oba kwadraty.",
+          "explanation": "{(a+1)*(a+1)}−{a*a}={2*a+1}."
+        }
+      ]
+    },
+    "probability": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "part",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Losujesz jedną kulę, każdą z jednakową szansą. Jest {a} białych i {b} czarnych. Oblicz prawdopodobieństwo białej.",
+          "answer": "=a/(a+b)",
+          "hint": "Podziel liczbę sprzyjających przez wszystkie.",
+          "explanation": "P={a}/({a}+{b})={a}/{a+b}."
+        },
+        {
+          "id": "complement",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W worku jest {a} czerwonych i {b} zielonych kul. Losujesz jedną z jednakową szansą. Jakie jest prawdopodobieństwo, że nie będzie czerwona?",
+          "answer": "=b/(a+b)",
+          "hint": "Zdarzenie przeciwne oznacza zieloną kulę.",
+          "explanation": "P={b}/{a+b}."
+        },
+        {
+          "id": "change",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do worka z {a} białymi i {b} czarnymi kulami dodano jedną białą. Jakie jest prawdopodobieństwo białej przy równych szansach każdej kuli?",
+          "answer": "=(a+1)/(a+b+1)",
+          "hint": "Zwiększa się liczba białych i wszystkich kul.",
+          "explanation": "P={a+1}/{a+b+1}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W worku jest {a} białych i {b} czarnych kul. Uczeń wpisał mianownik {b} do prawdopodobieństwa białej. Jaki powinien być mianownik przed skróceniem?",
+          "answer": "=a+b",
+          "hint": "Mianownik liczy wszystkie możliwe kule.",
+          "explanation": "Wszystkich kul jest {a}+{b}={a+b}."
+        },
+        {
+          "id": "count",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Masz {a} koszulek i {b} par spodni. Ile różnych zestawów koszulka–spodnie utworzysz?",
+          "answer": "=a*b",
+          "hint": "Każdą koszulkę łączysz z każdą parą spodni.",
+          "explanation": "{a}·{b}={a*b} zestawów."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a} koszulek i pewnej liczby czapek powstaje {a*b} zestawów. Ile jest czapek?",
+          "answer": "=b",
+          "hint": "Podziel liczbę zestawów przez liczbę koszulek.",
+          "explanation": "{a*b}:{a}={b}."
+        },
+        {
+          "id": "twice",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Losujesz kulę z worka zawierającego {a} białych i {b} czarnych kul, odkładasz ją i losujesz ponownie. Oblicz prawdopodobieństwo dwóch białych.",
+          "answer": "=a*a/((a+b)*(a+b))",
+          "hint": "Przy zwracaniu skład worka się nie zmienia.",
+          "explanation": "Mnożymy {a}/{a+b} · {a}/{a+b}."
+        },
+        {
+          "id": "without",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z worka z {a} białymi i {b} czarnymi kulami wyjęto białą i jej nie zwrócono. Jakie jest prawdopodobieństwo białej w kolejnym losowaniu?",
+          "answer": "=(a-1)/(a+b-1)",
+          "hint": "O jedną zmniejszyły się obie liczebności.",
+          "explanation": "Pozostało {a-1} białych spośród {a+b-1} kul."
+        }
+      ]
+    },
+    "pyramid": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "volume",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ostrosłup ma pole podstawy {3*a} cm² i wysokość {b} cm. Podaj objętość w cm³.",
+          "answer": "=a*b",
+          "hint": "Objętość to jedna trzecia iloczynu pola podstawy i wysokości.",
+          "explanation": "V={3*a}·{b}:3={a*b} cm³."
+        },
+        {
+          "id": "height",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Objętość ostrosłupa to {a*b} cm³, pole podstawy {3*a} cm². Podaj wysokość w cm.",
+          "answer": "=b",
+          "hint": "Pomnóż objętość przez 3 i podziel przez pole podstawy.",
+          "explanation": "h={3*a*b}:{3*a}={b} cm."
+        },
+        {
+          "id": "base",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ostrosłup ma wysokość {b} cm i objętość {a*b} cm³. Podaj pole podstawy w cm².",
+          "answer": "=3*a",
+          "hint": "Odwróć wzór na objętość.",
+          "explanation": "Pp=3·{a*b}:{b}={3*a} cm²."
+        },
+        {
+          "id": "prism",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Graniastosłup i ostrosłup mają taką samą podstawę i wysokość. Ostrosłup ma objętość {a*b} cm³. Podaj objętość graniastosłupa.",
+          "answer": "=3*a*b",
+          "hint": "Graniastosłup ma trzy razy większą objętość.",
+          "explanation": "Vg=3·{a*b}={3*a*b} cm³."
+        },
+        {
+          "id": "square",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ostrosłup ma kwadratową podstawę o boku {a} cm i wysokość {3*b} cm. Podaj objętość.",
+          "answer": "=a*a*b",
+          "hint": "Najpierw oblicz pole kwadratu.",
+          "explanation": "Pp={a*a}; V={a*a}·{3*b}:3={a*a*b} cm³."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń pominął dzielenie przez 3 i podał {3*a*b} cm³ dla ostrosłupa. Podaj poprawną objętość.",
+          "answer": "=a*b",
+          "hint": "Dla ostrosłupa trzeba podzielić ten iloczyn przez 3.",
+          "explanation": "{3*a*b}:3={a*b} cm³."
+        },
+        {
+          "id": "unit",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pole podstawy ostrosłupa to {3*a} cm², wysokość {10*b} mm. Podaj objętość w cm³.",
+          "answer": "=a*b",
+          "hint": "Ujednolić jednostki długości.",
+          "explanation": "{10*b} mm={b} cm; V={a*b} cm³."
+        },
+        {
+          "id": "model",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Naczynie w kształcie ostrosłupa ma podstawę o polu {3*a} dm² i wysokość {b} dm. Ile litrów mieści?",
+          "answer": "=a*b",
+          "hint": "1 dm³ odpowiada 1 litrowi.",
+          "explanation": "Objętość {a*b} dm³ to {a*b} l."
+        }
+      ]
+    },
+    "pythagoras": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "hypotenuse",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt prostokątny ma przyprostokątne {3*a} cm i {4*a} cm. Podaj przeciwprostokątną w cm.",
+          "answer": "=5*a",
+          "hint": "Zsumuj kwadraty przyprostokątnych.",
+          "explanation": "c²={9*a*a}+{16*a*a}={25*a*a}, więc c={5*a}."
+        },
+        {
+          "id": "leg",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Przeciwprostokątna ma {5*a} cm, jedna przyprostokątna {3*a} cm. Podaj drugą przyprostokątną.",
+          "answer": "=4*a",
+          "hint": "Odejmij kwadraty znanych boków.",
+          "explanation": "b²={25*a*a}−{9*a*a}={16*a*a}; b={4*a}."
+        },
+        {
+          "id": "ladder",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Drabina długości {5*a} m opiera się o ścianę. Jej dół jest {3*a} m od ściany. Na jakiej wysokości sięga ściany?",
+          "answer": "=4*a",
+          "hint": "Drabina jest przeciwprostokątną.",
+          "explanation": "h²={25*a*a}−{9*a*a}={16*a*a}; h={4*a} m."
+        },
+        {
+          "id": "diagonal",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt ma boki {3*a} i {4*a} cm. O ile jego przekątna jest dłuższa od krótszego boku?",
+          "answer": "=2*a",
+          "hint": "Najpierw oblicz przekątną.",
+          "explanation": "Przekątna to {5*a} cm. Różnica {5*a}−{3*a}={2*a} cm."
+        },
+        {
+          "id": "unit",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Przyprostokątne mają {30*a} mm i {4*a} cm. Podaj przeciwprostokątną w cm.",
+          "answer": "=5*a",
+          "hint": "Przelicz pierwszy bok.",
+          "explanation": "{30*a} mm={3*a} cm, więc c={5*a} cm."
+        },
+        {
+          "id": "coordinate",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Punkty A=(0,0) i B=({3*a},{4*a}) leżą w układzie o jednostkowej skali. Oblicz odległość AB.",
+          "answer": "=5*a",
+          "hint": "Różnice współrzędnych są przyprostokątnymi.",
+          "explanation": "AB=√({9*a*a}+{16*a*a})={5*a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń dla przyprostokątnych {3*a} i {4*a} cm podał przeciwprostokątną {7*a} cm, dodając długości. Podaj poprawny wynik.",
+          "answer": "=5*a",
+          "hint": "Dodajemy kwadraty, nie długości.",
+          "explanation": "c²={25*a*a}; c={5*a} cm."
+        },
+        {
+          "id": "perimeter",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt prostokątny ma przyprostokątne {3*a} i {4*a} cm. Podaj obwód.",
+          "answer": "=12*a",
+          "hint": "Oblicz trzeci bok, potem dodaj wszystkie.",
+          "explanation": "Przeciwprostokątna {5*a}; obwód {3*a}+{4*a}+{5*a}={12*a} cm."
+        }
+      ]
+    },
+    "quarter": {
+      "variables": {
+        "b": "4"
+      },
+      "recipes": [
+        {
+          "id": "part",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Całość podzielono na {a+b} równych części. Wybrano {a}. Jaki ułamek całości wybrano?",
+          "answer": "=a/(a+b)",
+          "hint": "Licznik liczy wybrane części.",
+          "explanation": "Wybrano {a} spośród {a+b} równych części: {a}/{a+b}."
+        },
+        {
+          "id": "rest",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a+b} równych części tabliczki zostało {b}. Jaki ułamek tabliczki zjedzono?",
+          "answer": "=a/(a+b)",
+          "hint": "Policz brakujące części.",
+          "explanation": "Zjedzono {a+b}−{b}={a} części, czyli {a}/{a+b} całości."
+        },
+        {
+          "id": "set",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile wynosi 1/{b} z {a*b} przedmiotów?",
+          "answer": "=a",
+          "hint": "Podziel zbiór na równe grupy.",
+          "explanation": "{a*b}:{b}={a}."
+        },
+        {
+          "id": "whole",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "1/{b} pewnej liczby to {a}. Jaka jest cała liczba?",
+          "answer": "=a*b",
+          "hint": "Złóż całość z jednakowych części.",
+          "explanation": "Całość ma {b} części po {a}: {b}·{a}={a*b}."
+        },
+        {
+          "id": "numerator",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W ułamku {a}/{a+b} wskaż licznik. Wpisz samą liczbę.",
+          "answer": "=a",
+          "hint": "Licznik znajduje się nad kreską.",
+          "explanation": "Nad kreską zapisano {a}."
+        },
+        {
+          "id": "denominator",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na ile równych części podzielono całość opisaną ułamkiem {a}/{a+b}?",
+          "answer": "=a+b",
+          "hint": "Odczytaj mianownik.",
+          "explanation": "Mianownik {a+b} wskazuje liczbę wszystkich równych części."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Z {a+b} równych pól pokolorowano {a}. Uczeń zamienił licznik z mianownikiem. Podaj poprawny ułamek pokolorowanej części.",
+          "answer": "=a/(a+b)",
+          "hint": "Najpierw liczba wybranych, potem wszystkich pól.",
+          "explanation": "Poprawny zapis to {a}/{a+b}."
+        },
+        {
+          "id": "ribbon",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Taśma ma {a*b} cm. Wykorzystano 1/{b} jej długości. Ile centymetrów pozostało?",
+          "answer": "=a*b-a",
+          "hint": "Oblicz wykorzystaną część, potem ją odejmij.",
+          "explanation": "Wykorzystano {a*b}:{b}={a} cm. Zostało {a*b}−{a}={a*b-a} cm."
+        }
+      ]
+    },
+    "ratio": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "unit",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "{a} sztuk kosztuje {a*b} zł. Ile kosztuje jedna?",
+          "answer": "=b",
+          "hint": "Podziel koszt przez liczbę sztuk.",
+          "explanation": "{a*b}:{a}={b} zł."
+        },
+        {
+          "id": "more",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Jedna sztuka kosztuje {b} zł. Ile kosztuje {a+c} sztuk?",
+          "answer": "=(a+c)*b",
+          "hint": "Pomnóż cenę jednostkową.",
+          "explanation": "Koszt {(a+c)*b} zł."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Po {b} zł za sztukę zapłacono {a*b} zł. Ile kupiono?",
+          "answer": "=a",
+          "hint": "Podziel koszt przez cenę.",
+          "explanation": "Kupiono {a} sztuk."
+        },
+        {
+          "id": "scale",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na planie 1 cm oznacza {b} m. Odcinek ma {a} cm. Ile to metrów?",
+          "answer": "=a*b",
+          "hint": "Pomnóż przez skalę.",
+          "explanation": "To {a*b} m."
+        },
+        {
+          "id": "reverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na planie 1 cm oznacza {b} m. Ile cm oznacza {a*b} m?",
+          "answer": "=a",
+          "hint": "Podziel odległość przez skalę.",
+          "explanation": "Odcinek ma {a} cm."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dla {a} osób potrzeba {a*b} bułek. Ile dodatkowych potrzeba dla jednej osoby więcej?",
+          "answer": "=b",
+          "hint": "Jedna osoba ma taki sam przydział.",
+          "explanation": "Potrzeba {b} więcej."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczbę osób podwojono, a uczeń zostawił ilość {a*b}. Podaj właściwą ilość.",
+          "answer": "=2*a*b",
+          "hint": "Wprost proporcjonalna ilość też się podwaja.",
+          "explanation": "Wynik {2*a*b}."
+        },
+        {
+          "id": "table",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Tabela: {a} sztuk kosztuje {a*b} zł. Ile kosztuje {a+c} sztuk?",
+          "answer": "=(a+c)*b",
+          "hint": "Najpierw znajdź cenę jednej sztuki.",
+          "explanation": "Koszt {(a+c)*b} zł."
+        }
+      ]
+    },
+    "rectangle": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "area",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt: bok poziomy {a} cm i wysokość {b} cm. Oblicz pole w cm².",
+          "answer": "=a*b",
+          "hint": "Wybierz wzór na pole tej figury.",
+          "explanation": "Po podstawieniu danych: P={a*b} cm²."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt ma pole {a*b} cm² i wysokość {b} cm. Oblicz podstawę w cm.",
+          "answer": "=a",
+          "hint": "Odwróć wzór na pole.",
+          "explanation": "Z równania na pole otrzymujemy podstawę {a} cm."
+        },
+        {
+          "id": "double",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt: bok poziomy {a} cm i wysokość {b} cm. Wysokość zwiększono dwukrotnie, podstawa nie zmienia się. Jakie jest nowe pole w cm²?",
+          "answer": "=2*(a*b)",
+          "hint": "Sprawdź, jak wysokość występuje we wzorze.",
+          "explanation": "Pole wzrośnie dwa razy: 2·{a*b}={2*(a*b)} cm²."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt: podstawa ma {10*a} mm, wysokość {b} cm. Oblicz pole w cm².",
+          "answer": "=a*b",
+          "hint": "Najpierw przelicz milimetry na centymetry.",
+          "explanation": "{10*a} mm={a} cm. Pole wynosi {a*b} cm²."
+        },
+        {
+          "id": "pieces",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dwie jednakowe figury: prostokąt, każda o danych: bok poziomy {a} cm i wysokość {b} cm. Nie nachodzą na siebie. Oblicz łączne pole w cm².",
+          "answer": "=2*(a*b)",
+          "hint": "Oblicz pole jednej figury, potem dodaj oba pola.",
+          "explanation": "Każda ma {a*b} cm². Razem {2*(a*b)} cm²."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dla figury: prostokąt, bok poziomy {a} cm i wysokość {b} cm, uczeń podał pole {(a*b)+1} cm². O ile cm² wynik jest za duży?",
+          "answer": "=1",
+          "hint": "Oblicz pole ze wzoru i porównaj.",
+          "explanation": "Poprawne pole to {a*b} cm². Różnica wynosi 1 cm²."
+        },
+        {
+          "id": "context",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwietnik ma kształt: prostokąt. Dane: bok poziomy {a} cm i wysokość {b} cm. Ile cm² ziemi zajmuje?",
+          "answer": "=a*b",
+          "hint": "Powierzchnię kwietnika opisuje pole.",
+          "explanation": "Stosujemy wzór na pole: {a*b} cm²."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostokąt: bok poziomy {a} cm i wysokość {b} cm. Na rysunku zaznaczono także odcinek długości {c} cm, który nie jest potrzebny do pola. Oblicz pole w cm².",
+          "answer": "=a*b",
+          "hint": "Wybierz podstawę i odpowiadającą jej wysokość.",
+          "explanation": "Do wzoru podstawiamy właściwe dane; P={a*b} cm²."
+        }
+      ]
+    },
+    "roman": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "x",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zapis X powtórzono {a} razy. Jaką liczbę przedstawia suma tych znaków?",
+          "answer": "=10*a",
+          "hint": "X oznacza 10.",
+          "explanation": "{a}·10={10*a}."
+        },
+        {
+          "id": "v",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zapis V powtórzono {a} razy jako osobne liczby. Jaka jest ich suma?",
+          "answer": "=5*a",
+          "hint": "V oznacza 5.",
+          "explanation": "{a}·5={5*a}."
+        },
+        {
+          "id": "xi",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do liczby rzymskiej X dodano {a} jedności I. Jaka jest wartość zapisu?",
+          "answer": "=10+a",
+          "hint": "X to 10, każdy I to 1.",
+          "explanation": "10+{a}={10+a}."
+        },
+        {
+          "id": "century",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W {a} podręcznikach wskazano wiek X. Jaka jest suma rzymskich numerów tych wieków?",
+          "answer": "=10*a",
+          "hint": "Numer X oznacza 10.",
+          "explanation": "{a}·10={10*a}."
+        },
+        {
+          "id": "difference",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Porównano {a} par znaków X i V. Ile wynosi suma różnic ich wartości?",
+          "answer": "=5*a",
+          "hint": "W każdej parze porównaj 10 i 5.",
+          "explanation": "{a}·(10−5)={5*a}."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Do znaku V dodano kilka I i otrzymano wartość {5+a}. Ile znaków I dodano?",
+          "answer": "=a",
+          "hint": "Odejmij wartość V.",
+          "explanation": "{5+a}−5={a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W {a} miejscach uczeń odczytał X jako V. O ile łącznie zaniżył wartość?",
+          "answer": "=5*a",
+          "hint": "Każdy znak X oznacza 10, a V oznacza 5.",
+          "explanation": "{a}·(10−5)={5*a}."
+        },
+        {
+          "id": "calendar",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rozdział X ma {a} stron, a numer rozdziału oznacza 10. Jaka jest suma numeru i liczby stron?",
+          "answer": "=10+a",
+          "hint": "Odczytaj X, potem dodaj dane.",
+          "explanation": "10+{a}={10+a}."
+        }
+      ]
+    },
+    "root": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "square",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz √{a*a}.",
+          "answer": "=a",
+          "hint": "Wynik pierwiastka kwadratowego jest nieujemny.",
+          "explanation": "{a}²={a*a}, więc √{a*a}={a}."
+        },
+        {
+          "id": "coefficient",
+          "reasoning": "CLASSIFY",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uprość √{2*a*a} do postaci k√2. Ile wynosi k?",
+          "answer": "=a",
+          "hint": "Wyłącz pełny kwadrat.",
+          "explanation": "√{2*a*a}=√({a*a}·2)={a}√2."
+        },
+        {
+          "id": "sum",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wyrażenie {a}√3+{b}√3 zapisz jako k√3. Podaj k.",
+          "answer": "=a+b",
+          "hint": "Dodaj współczynniki jednakowych pierwiastków.",
+          "explanation": "({a}+{b})√3={a+b}√3."
+        },
+        {
+          "id": "product",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz √{a*a} · √{b*b}.",
+          "answer": "=a*b",
+          "hint": "Oblicz oba pierwiastki.",
+          "explanation": "√{a*a}={a}, √{b*b}={b}; iloczyn {a*b}."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pierwiastek kwadratowy z liczby n wynosi {a}. Podaj n.",
+          "answer": "=a*a",
+          "hint": "Podnieś obie strony do kwadratu.",
+          "explanation": "n={a}²={a*a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zapisał √{a*a}=−{a}. Podaj poprawny wynik.",
+          "answer": "=a",
+          "hint": "Symbol √ oznacza nieujemny pierwiastek.",
+          "explanation": "−{a} jest ujemne, a √{a*a}={a}."
+        },
+        {
+          "id": "bound",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj największą liczbę całkowitą mniejszą od √{a*a+1}.",
+          "answer": "=a",
+          "hint": "Porównaj sąsiednie kwadraty.",
+          "explanation": "{a*a} < {a*a+1} < {(a+1)*(a+1)}, więc pierwiastek leży między {a} a {a+1}."
+        },
+        {
+          "id": "area",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwadrat ma pole {a*a} cm². Ile centymetrów ma bok?",
+          "answer": "=a",
+          "hint": "Bok to pierwiastek z pola.",
+          "explanation": "a=√{a*a}={a} cm."
+        }
+      ]
+    },
+    "rounding": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "down",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zaokrąglij {10*a+2} do pełnych dziesiątek.",
+          "answer": "=10*a",
+          "hint": "Cyfra jedności mniejsza od 5 zaokrągla w dół.",
+          "explanation": "Wynik {10*a}."
+        },
+        {
+          "id": "up",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Cyfra jedności liczby {10*a+7} to 7. Jaki jest wynik zaokrąglenia jej do dziesiątek?",
+          "answer": "=10*a+10",
+          "hint": "Cyfra jedności co najmniej 5 zaokrągla w górę.",
+          "explanation": "Wynik {10*a+10}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń zaokrąglił {10*a+2} do {10*a+10}. Podaj poprawny wynik.",
+          "answer": "=10*a",
+          "hint": "Sprawdź cyfrę jedności.",
+          "explanation": "2 prowadzi w dół do {10*a}."
+        },
+        {
+          "id": "bound",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj najmniejszą liczbę całkowitą, która po zaokrągleniu do dziesiątek daje {10*a}.",
+          "answer": "=10*a-5",
+          "hint": "Próg zaczyna się pięć jednostek wcześniej.",
+          "explanation": "Najmniejsza to {10*a-5}."
+        },
+        {
+          "id": "distance",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "O ile liczba {10*a+2} różni się od jej zaokrąglenia do dziesiątek?",
+          "answer": "=2",
+          "hint": "Porównaj z {10*a}.",
+          "explanation": "Różnica wynosi 2."
+        },
+        {
+          "id": "estimate",
+          "reasoning": "MODEL",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ceny {10*a+2} zł i {10*b+2} zł zaokrąglij do dziesiątek i dodaj.",
+          "answer": "=10*a+10*b",
+          "hint": "Najpierw zaokrąglij każdą cenę.",
+          "explanation": "Otrzymujemy {10*a}+{10*b}={10*a+10*b} zł."
+        },
+        {
+          "id": "reverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Liczba po zaokrągleniu do dziesiątek daje {10*a}. Podaj największą możliwą liczbę całkowitą.",
+          "answer": "=10*a+4",
+          "hint": "Następna liczba zaokrągliłaby się w górę.",
+          "explanation": "Największa to {10*a+4}."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pomiar wynosi {10*a+2} cm, numer próby {b}. Zaokrąglij pomiar do dziesiątek.",
+          "answer": "=10*a",
+          "hint": "Numer próby jest zbędny.",
+          "explanation": "Pomiar zaokrągla się do {10*a} cm."
+        }
+      ]
+    },
+    "sequence": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "next",
+          "reasoning": "ORDER",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Reguła: dodawaj {c}. Po {a}, {a+c}, {a+2*c} wpisz następny wyraz.",
+          "answer": "=a+3*c",
+          "hint": "Stosuj podaną regułę.",
+          "explanation": "{a+2*c}+{c}={a+3*c}."
+        },
+        {
+          "id": "back",
+          "reasoning": "ORDER",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Reguła: odejmuj {c}. Ciąg zaczyna się {a+3*c}, {a+2*c}, {a+c}. Jaki wyraz jest następny?",
+          "answer": "=a",
+          "hint": "Odejmij krok ciągu.",
+          "explanation": "{a+c}−{c}={a}."
+        },
+        {
+          "id": "step",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W ciągu {a}, {a+c}, {a+2*c} dodajemy zawsze tyle samo. Ile dodajemy?",
+          "answer": "=c",
+          "hint": "Porównaj sąsiednie wyrazy.",
+          "explanation": "{a+c}−{a}={c}."
+        },
+        {
+          "id": "hole",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Wpisz brakujący wyraz: {a}, □, {a+2*c}. Reguła to dodawanie {c}.",
+          "answer": "=a+c",
+          "hint": "Dodaj krok do pierwszego wyrazu.",
+          "explanation": "{a}+{c}={a+c}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Reguła to dodawanie {c}. Uczeń zapisał {a}, {a+c}, {a+2*c+1}. Popraw trzeci wyraz.",
+          "answer": "=a+2*c",
+          "hint": "Dwa razy dodaj krok do początku.",
+          "explanation": "{a}+{c}+{c}={a+2*c}."
+        },
+        {
+          "id": "position",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pierwszy wyraz to {a}. Każdy następny jest większy o {c}. Podaj piąty wyraz.",
+          "answer": "=a+4*c",
+          "hint": "Od pierwszego do piątego są cztery kroki.",
+          "explanation": "{a}+4·{c}={a+4*c}."
+        },
+        {
+          "id": "axis",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na osi obok kreski {a} jest kreska {a+c}. Podziałka jest stała. Jaką liczbę oznacza kolejna kreska po prawej?",
+          "answer": "=a+2*c",
+          "hint": "Jedna podziałka oznacza różnicę sąsiednich liczb.",
+          "explanation": "Krok to {c}, więc następna liczba to {a+c}+{c}={a+2*c}."
+        },
+        {
+          "id": "distance",
+          "reasoning": "COMPARE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pierwszy wyraz ciągu to {a}, a krok {c}. O ile czwarty wyraz jest większy od pierwszego?",
+          "answer": "=3*c",
+          "hint": "Pomiędzy tymi wyrazami są trzy kroki.",
+          "explanation": "Różnica wynosi 3·{c}={3*c}."
+        }
+      ]
+    },
+    "signed": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "add",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz (−{a}) + {a+b}.",
+          "answer": "=b",
+          "hint": "Porównaj wartości liczb o różnych znakach.",
+          "explanation": "{a+b}−{a}={b}; wynik dodatni."
+        },
+        {
+          "id": "subtract",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a} − (−{b}).",
+          "answer": "=a+b",
+          "hint": "Odejmowanie ujemnej zamień na dodawanie.",
+          "explanation": "{a}−(−{b})={a}+{b}={a+b}."
+        },
+        {
+          "id": "opposite",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podaj liczbę przeciwną do −{a}.",
+          "answer": "=a",
+          "hint": "Liczby przeciwne sumują się do zera.",
+          "explanation": "−{a}+{a}=0."
+        },
+        {
+          "id": "distance",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile jednostek dzieli na osi punkty −{a} i {b}?",
+          "answer": "=a+b",
+          "hint": "Policz drogę do zera i dalej.",
+          "explanation": "Od −{a} do 0 jest {a}, od 0 do {b} jest {b}. Razem {a+b}."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Która liczba jest większa: −{a} czy −{a+b}? Wpisz większą.",
+          "answer": "=-a",
+          "hint": "Większa ujemna leży bliżej zera.",
+          "explanation": "−{a} leży na prawo od −{a+b}."
+        },
+        {
+          "id": "temperature",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Rano było −{a}°C. Temperatura wzrosła o {a+b}°C. Ile stopni jest teraz?",
+          "answer": "=b",
+          "hint": "Dodaj wzrost do temperatury początkowej.",
+          "explanation": "−{a}+{a+b}={b}°C."
+        },
+        {
+          "id": "unknown",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij: □ + (−{b}) = −{a+b}.",
+          "answer": "=-a",
+          "hint": "Dodaj do obu stron liczbę przeciwną do ujemnego składnika.",
+          "explanation": "□=−{a+b}+{b}=−{a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń uważa, że odległość −{a} od zera wynosi −{a}. Podaj poprawną odległość.",
+          "answer": "=a",
+          "hint": "Odległość jest nieujemna.",
+          "explanation": "|−{a}|={a}."
+        }
+      ]
+    },
+    "signedmul": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "positive",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Najpierw ustal znak, potem oblicz (−{a}) · (−{b}).",
+          "answer": "=a*b",
+          "hint": "Dwa ujemne czynniki dają dodatni iloczyn.",
+          "explanation": "Wartość bezwzględna iloczynu to {a*b}, znak dodatni."
+        },
+        {
+          "id": "negative",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a} · (−{b}).",
+          "answer": "=-a*b",
+          "hint": "Różne znaki dają wynik ujemny.",
+          "explanation": "{a}·{b}={a*b}, więc wynik to −{a*b}."
+        },
+        {
+          "id": "divide",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz (−{a*b}) : {b}.",
+          "answer": "=-a",
+          "hint": "Ustal znak, potem podziel wartości.",
+          "explanation": "{a*b}:{b}={a}; różne znaki dają −{a}."
+        },
+        {
+          "id": "factor",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uzupełnij: □ · (−{b}) = {a*b}.",
+          "answer": "=-a",
+          "hint": "Podziel iloczyn przez czynnik.",
+          "explanation": "Brakujący czynnik musi być ujemny: −{a}."
+        },
+        {
+          "id": "three",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz (−{a}) · (−{b}) · (−{c}).",
+          "answer": "=-a*b*c",
+          "hint": "Trzy ujemne czynniki dają ujemny wynik.",
+          "explanation": "Najpierw {a*b}, potem mnożenie przez −{c} daje −{a*b*c}."
+        },
+        {
+          "id": "debt",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Każdego dnia saldo zmniejsza się o {b} zł. Jaka będzie łączna zmiana salda po {a} dniach? Podaj liczbę ze znakiem.",
+          "answer": "=-a*b",
+          "hint": "Spadek salda ma znak minus.",
+          "explanation": "{a}·(−{b})=−{a*b} zł."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podał wynik −{a*b} dla (−{a})·(−{b}). Popraw wynik.",
+          "answer": "=a*b",
+          "hint": "Iloczyn dwóch liczb ujemnych jest dodatni.",
+          "explanation": "(−{a})·(−{b})={a*b}."
+        },
+        {
+          "id": "quotient",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Przez jaką liczbę podzielono −{a*b}, otrzymując {a}?",
+          "answer": "=-b",
+          "hint": "Dzielnik jest ilorazem dzielnej i wyniku.",
+          "explanation": "−{a*b}:{a}=−{b}."
+        }
+      ]
+    },
+    "speed": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "distance",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prędkość {10*a} km/h, czas {b} h. Podaj drogę w km.",
+          "answer": "=10*a*b",
+          "hint": "Droga to prędkość razy czas.",
+          "explanation": "s={10*a*b} km."
+        },
+        {
+          "id": "speed",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pokonano {10*a*b} km w {b} h. Podaj prędkość.",
+          "answer": "=10*a",
+          "hint": "Podziel drogę przez czas.",
+          "explanation": "v={10*a} km/h."
+        },
+        {
+          "id": "time",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile godzin trwa {10*a*b} km przy {10*a} km/h?",
+          "answer": "=b",
+          "hint": "Podziel drogę przez prędkość.",
+          "explanation": "t={b} h."
+        },
+        {
+          "id": "stop",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Autobus jedzie {10*a} km/h przez {b} h, stoi {c} h, potem jedzie jeszcze 1 h. Ile km przejedzie?",
+          "answer": "=10*a*(b+1)",
+          "hint": "Postój nie zwiększa drogi.",
+          "explanation": "Czas jazdy {b+1} h, droga {10*a*(b+1)} km."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Przejechano {a*b} km w {60*b} min. Podaj km/h.",
+          "answer": "=a",
+          "hint": "Zamień minuty na godziny.",
+          "explanation": "{60*b} min={b} h, więc {a} km/h."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prędkości to {10*a} i {10*(a+b)} km/h. O ile km dalej zajedzie drugi w 1 h?",
+          "answer": "=10*b",
+          "hint": "Przy tym samym czasie porównaj prędkości.",
+          "explanation": "Różnica dróg {10*b} km."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń podzielił {10*a} km/h przez {b} h, licząc drogę. Podaj poprawną drogę.",
+          "answer": "=10*a*b",
+          "hint": "Drogę obliczamy przez mnożenie.",
+          "explanation": "{10*a}·{b}={10*a*b} km."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trasa {10*a*b} km, prędkość {10*a} km/h, pasażerów {c}. Ile godzin jazdy?",
+          "answer": "=b",
+          "hint": "Liczba pasażerów jest zbędna.",
+          "explanation": "t={b} h."
+        }
+      ]
+    },
+    "sub": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "difference",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Oblicz {a+b} − {b}.",
+          "answer": "=a",
+          "hint": "Cofnij się o drugą liczbę.",
+          "explanation": "{a+b}−{b}={a}."
+        },
+        {
+          "id": "start",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Po oddaniu {b} kart zostało {a}. Ile kart było na początku?",
+          "answer": "=a+b",
+          "hint": "Do pozostałych dodaj oddane.",
+          "explanation": "Stan początkowy: {a}+{b}={a+b}."
+        },
+        {
+          "id": "removed",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Było {a+b} kredek, teraz jest {a}. Ile kredek zabrano?",
+          "answer": "=b",
+          "hint": "Porównaj stan początkowy i końcowy.",
+          "explanation": "Zabrano {a+b}−{a}={b} kredek."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Bartek ma {a} punktów, Ola {a+b}. O ile mniej ma Bartek?",
+          "answer": "=b",
+          "hint": "Odejmij mniejszy wynik od większego.",
+          "explanation": "Różnica wynosi {a+b}−{a}={b}."
+        },
+        {
+          "id": "twostep",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Było {a+b+c} jabłek. Rano zjedzono {b}, wieczorem {c}. Ile zostało?",
+          "answer": "=a",
+          "hint": "Odejmij obie zabrane grupy.",
+          "explanation": "{a+b+c}−{b}={a+c}, następnie {a+c}−{c}={a}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "W działaniu {a+b}−{b} uczeń dodał liczby. Podaj poprawny wynik.",
+          "answer": "=a",
+          "hint": "Znak minus oznacza odejmowanie.",
+          "explanation": "Nie dodajemy. {a+b}−{b}={a}."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pociąg ma 5 wagonów. W wagonie siedzi {a+b} osób, na stacji wysiada {b}. Nikt nie wsiada. Ile osób zostało w tym wagonie?",
+          "answer": "=a",
+          "hint": "Liczba wagonów jest zbędna.",
+          "explanation": "W rozpatrywanym wagonie: {a+b}−{b}={a} osób."
+        },
+        {
+          "id": "length",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Od taśmy długości {a+b} cm odcięto {b} cm. Ile centymetrów ma pozostała część?",
+          "answer": "=a",
+          "hint": "Długości są w tych samych jednostkach.",
+          "explanation": "Pozostało {a+b}−{b}={a} cm."
+        }
+      ]
+    },
+    "surface": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "box",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostopadłościan ma krawędzie {a}, {b}, {c} cm. Podaj pole całej powierzchni w cm².",
+          "answer": "=2*(a*b+a*c+b*c)",
+          "hint": "Dodaj pola trzech par ścian.",
+          "explanation": "P=2·({a*b}+{a*c}+{b*c})={2*(a*b+a*c+b*c)} cm²."
+        },
+        {
+          "id": "cube",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Sześcian ma krawędź {a} cm. Podaj pole jego powierzchni w cm².",
+          "answer": "=6*a*a",
+          "hint": "Jest sześć jednakowych ścian kwadratowych.",
+          "explanation": "P=6·{a}²={6*a*a} cm²."
+        },
+        {
+          "id": "open",
+          "reasoning": "MODEL",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pudełko bez pokrywki ma podstawę {a} cm na {b} cm i wysokość {c} cm. Podaj pole potrzebnej tektury w cm².",
+          "answer": "=a*b+2*a*c+2*b*c",
+          "hint": "Policz dno i cztery ściany boczne.",
+          "explanation": "P={a*b}+{2*a*c}+{2*b*c}={a*b+2*a*c+2*b*c} cm²."
+        },
+        {
+          "id": "lateral",
+          "reasoning": "CLASSIFY",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostopadłościan ma podstawę {a} cm na {b} cm, wysokość {c} cm. Podaj samo pole boczne w cm².",
+          "answer": "=2*(a+b)*c",
+          "hint": "Pole boczne nie obejmuje podstaw.",
+          "explanation": "Pb=2·({a}+{b})·{c}={2*(a+b)*c} cm²."
+        },
+        {
+          "id": "missing",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pole całkowite graniastosłupa wynosi {2*a*b+2*(a+b)*c} cm², pole jednej podstawy {a*b} cm². Podaj pole boczne.",
+          "answer": "=2*(a+b)*c",
+          "hint": "Odejmij dwie podstawy.",
+          "explanation": "Pb={2*a*b+2*(a+b)*c}−2·{a*b}={2*(a+b)*c} cm²."
+        },
+        {
+          "id": "net",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Siatka bryły składa się z 2 prostokątów o polu {a*b}, 2 o polu {a*c} i 2 o polu {b*c} cm². Podaj sumę pól.",
+          "answer": "=2*(a*b+a*c+b*c)",
+          "hint": "Uwzględnij liczebność każdej pary.",
+          "explanation": "P=2·{a*b}+2·{a*c}+2·{b*c}={2*(a*b+a*c+b*c)} cm²."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń obliczył tylko 3 ściany sześcianu o krawędzi {a} cm. O ile cm² zaniżył pole całkowite?",
+          "answer": "=3*a*a",
+          "hint": "Brakuje pozostałych trzech ścian.",
+          "explanation": "Brakujące pole to 3·{a*a}={3*a*a} cm²."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Sześcian ma krawędź {10*a} mm. Podaj pole powierzchni w cm².",
+          "answer": "=6*a*a",
+          "hint": "Najpierw przelicz krawędź.",
+          "explanation": "{10*a} mm={a} cm, pole {6*a*a} cm²."
+        }
+      ]
+    },
+    "symmetry": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "point-x",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Punkt A=({a},{b}) odbito względem osi OY. Podaj wartość x obrazu.",
+          "answer": "=-a",
+          "hint": "Odbicie względem OY zmienia znak x.",
+          "explanation": "Obraz ma x=−{a}."
+        },
+        {
+          "id": "point-y",
+          "reasoning": "MODEL",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Punkt A=({a},{b}) odbito względem osi OX. Podaj wartość y obrazu.",
+          "answer": "=-b",
+          "hint": "Odbicie względem OX zmienia znak y.",
+          "explanation": "Obraz ma y=−{b}."
+        },
+        {
+          "id": "center-x",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Końce symetryczne mają współrzędne x: {a} i {a+2*b}. Podaj x środka.",
+          "answer": "=a+b",
+          "hint": "Środek to średnia współrzędnych.",
+          "explanation": "({a}+{a+2*b}):2={a+b}."
+        },
+        {
+          "id": "distance",
+          "reasoning": "CALCULATE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Punkty ({a},0) i (−{a},0) są symetryczne względem początku. Jaka jest ich odległość?",
+          "answer": "=2*a",
+          "hint": "Dodaj odległości obu punktów od zera.",
+          "explanation": "{a}+{a}={2*a}."
+        },
+        {
+          "id": "fixed",
+          "reasoning": "CLASSIFY",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Na osi symetrii leży {a} punktów. Ile wynosi suma ich przesunięć po odbiciu?",
+          "answer": "=0",
+          "hint": "Punkty osi pozostają na miejscu.",
+          "explanation": "Każdy punkt przesuwa się o 0, więc suma wynosi 0."
+        },
+        {
+          "id": "rotate",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Punkt ({a},{b}) obrócono o 180° wokół początku. Podaj wartość sumy współrzędnych obrazu.",
+          "answer": "=0-a-b",
+          "hint": "Oba znaki się zmieniają.",
+          "explanation": "Obraz to (−{a},−{b}); suma −{a+b}."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń odbijając ({a},{b}) względem OY zmienił znak obu współrzędnych. Która współrzędna powinna pozostać dodatnia?",
+          "answer": "=b",
+          "hint": "Przy osi OY zmienia się tylko x.",
+          "explanation": "Współrzędna y pozostaje {b}."
+        },
+        {
+          "id": "pairs",
+          "reasoning": "CONSTRAINT",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Figura ma {a} par punktów symetrycznych względem środka. Ile punktów obejmują pary?",
+          "answer": "=2*a",
+          "hint": "Każda para zawiera dwa punkty.",
+          "explanation": "{a}·2={2*a}."
+        }
+      ]
+    },
+    "time": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "minutes",
+          "reasoning": "UNITS",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile minut mają {a} godziny?",
+          "answer": "=60*a",
+          "hint": "Godzina ma 60 minut.",
+          "explanation": "{a}·60={60*a} min."
+        },
+        {
+          "id": "weeks",
+          "reasoning": "UNITS",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Ile dni mają {a} tygodnie?",
+          "answer": "=7*a",
+          "hint": "Tydzień ma 7 dni.",
+          "explanation": "{a}·7={7*a} dni."
+        },
+        {
+          "id": "duration",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zajęcia zaczęły się o 9:00, skończyły {10*a} minut po 9:00. Ile trwały?",
+          "answer": "=10*a",
+          "hint": "Porównaj czas końca z początkiem.",
+          "explanation": "Trwały {10*a} min."
+        },
+        {
+          "id": "remaining",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Film trwa {60*a} min. Obejrzano {10*b} min. Ile zostało?",
+          "answer": "=60*a-10*b",
+          "hint": "Odejmij obejrzany czas.",
+          "explanation": "{60*a}−{10*b}={60*a-10*b} min."
+        },
+        {
+          "id": "calendar",
+          "reasoning": "ORDER",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Poniedziałek ma numer 1. Jaki numer ma dzień za {7*a+b} dni od poniedziałku?",
+          "answer": "=b+1",
+          "hint": "Pełne tygodnie nie zmieniają dnia.",
+          "explanation": "Po {7*a} dniach znów jest poniedziałek; dalej numer {b+1}."
+        },
+        {
+          "id": "compare",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pierwsze zajęcia trwają {10*a} min, drugie dwa razy dłużej. O ile min są dłuższe?",
+          "answer": "=10*a",
+          "hint": "Dwukrotność jest większa o jedną długość.",
+          "explanation": "Różnica to {10*a} min."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń przeliczył {a} h jako {100*a} min. Podaj poprawny czas.",
+          "answer": "=60*a",
+          "hint": "Godzina ma 60 minut.",
+          "explanation": "{a} h={60*a} min."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podróż trwa {60*a} min, ma numer {b} i obejmuje postój {10*c} min. Ile godzin trwa cały podany czas?",
+          "answer": "=a",
+          "hint": "Numer i postój są już zawarte w czasie.",
+          "explanation": "{60*a}:60={a} h."
+        }
+      ]
+    },
+    "trapezoid": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "area",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trapez ma podstawy {a} cm i {a+2} cm oraz wysokość {b} cm. Podaj pole w cm².",
+          "answer": "=(a+1)*b",
+          "hint": "Pole to połowa sumy podstaw razy wysokość.",
+          "explanation": "P=({a}+{a+2})·{b}:2={(a+1)*b} cm²."
+        },
+        {
+          "id": "height",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pole trapezu wynosi {(a+1)*b} cm², podstawy {a} cm i {a+2} cm. Oblicz wysokość w cm.",
+          "answer": "=b",
+          "hint": "Podziel podwojone pole przez sumę podstaw.",
+          "explanation": "h={2*(a+1)*b}:({a}+{a+2})={b} cm."
+        },
+        {
+          "id": "base",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trapez ma pole {(a+1)*b} cm², wysokość {b} cm i jedną podstawę {a} cm. Oblicz drugą podstawę w cm.",
+          "answer": "=a+2",
+          "hint": "Oblicz sumę podstaw, potem odejmij znaną.",
+          "explanation": "Suma podstaw to {2*a+2}; druga podstawa {2*a+2}−{a}={a+2} cm."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Podstawy trapezu mają {10*a} mm i {10*(a+2)} mm, wysokość {b} cm. Podaj pole w cm².",
+          "answer": "=(a+1)*b",
+          "hint": "Zamień milimetry na centymetry.",
+          "explanation": "Podstawy to {a} i {a+2} cm. Pole {(a+1)*b} cm²."
+        },
+        {
+          "id": "double",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trapez o podstawach {a} i {a+2} cm ma wysokość {b} cm. O ile cm² wzrośnie pole, jeśli wysokość podwoimy?",
+          "answer": "=(a+1)*b",
+          "hint": "Nowe pole jest dwa razy większe, przyrost równy staremu.",
+          "explanation": "Pole początkowe {(a+1)*b}; przyrost {(a+1)*b} cm²."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń obliczył pole trapezu o podstawach {a}, {a+2} cm i wysokości {b} cm bez dzielenia przez 2. Podaj poprawne pole w cm².",
+          "answer": "=(a+1)*b",
+          "hint": "Wzór wymaga połowy iloczynu.",
+          "explanation": "({a}+{a+2})·{b}:2={(a+1)*b} cm²."
+        },
+        {
+          "id": "two",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dwie rozłączne rabaty są jednakowymi trapezami o podstawach {a} m i {a+2} m oraz wysokości {b} m. Ile m² mają razem?",
+          "answer": "=2*(a+1)*b",
+          "hint": "Dodaj pola obu trapezów.",
+          "explanation": "2·{(a+1)*b}={2*(a+1)*b} m²."
+        },
+        {
+          "id": "model",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Panel ma kształt trapezu: podstawy {a} cm i {a+2} cm, odległość między nimi {b} cm. Oblicz pole panelu w cm².",
+          "answer": "=(a+1)*b",
+          "hint": "Odległość prostych zawierających podstawy to wysokość.",
+          "explanation": "P={(a+1)*b} cm²."
+        }
+      ]
+    },
+    "triangle": {
+      "variables": {
+        "a": "2*a"
+      },
+      "recipes": [
+        {
+          "id": "area",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt: podstawa {a} cm i wysokość {b} cm. Oblicz pole w cm².",
+          "answer": "=a*b/2",
+          "hint": "Wybierz wzór na pole tej figury.",
+          "explanation": "Po podstawieniu danych: P={a*b/2} cm²."
+        },
+        {
+          "id": "inverse",
+          "reasoning": "INVERSE",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt ma pole {a*b/2} cm² i wysokość {b} cm. Oblicz podstawę w cm.",
+          "answer": "=a",
+          "hint": "Odwróć wzór na pole.",
+          "explanation": "Z równania na pole otrzymujemy podstawę {a} cm."
+        },
+        {
+          "id": "double",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt: podstawa {a} cm i wysokość {b} cm. Wysokość zwiększono dwukrotnie, podstawa nie zmienia się. Jakie jest nowe pole w cm²?",
+          "answer": "=2*(a*b/2)",
+          "hint": "Sprawdź, jak wysokość występuje we wzorze.",
+          "explanation": "Pole wzrośnie dwa razy: 2·{a*b/2}={2*(a*b/2)} cm²."
+        },
+        {
+          "id": "units",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt: podstawa ma {10*a} mm, wysokość {b} cm. Oblicz pole w cm².",
+          "answer": "=a*b/2",
+          "hint": "Najpierw przelicz milimetry na centymetry.",
+          "explanation": "{10*a} mm={a} cm. Pole wynosi {a*b/2} cm²."
+        },
+        {
+          "id": "pieces",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dwie jednakowe figury: trójkąt, każda o danych: podstawa {a} cm i wysokość {b} cm. Nie nachodzą na siebie. Oblicz łączne pole w cm².",
+          "answer": "=2*(a*b/2)",
+          "hint": "Oblicz pole jednej figury, potem dodaj oba pola.",
+          "explanation": "Każda ma {a*b/2} cm². Razem {2*(a*b/2)} cm²."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Dla figury: trójkąt, podstawa {a} cm i wysokość {b} cm, uczeń podał pole {(a*b/2)+1} cm². O ile cm² wynik jest za duży?",
+          "answer": "=1",
+          "hint": "Oblicz pole ze wzoru i porównaj.",
+          "explanation": "Poprawne pole to {a*b/2} cm². Różnica wynosi 1 cm²."
+        },
+        {
+          "id": "context",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Kwietnik ma kształt: trójkąt. Dane: podstawa {a} cm i wysokość {b} cm. Ile cm² ziemi zajmuje?",
+          "answer": "=a*b/2",
+          "hint": "Powierzchnię kwietnika opisuje pole.",
+          "explanation": "Stosujemy wzór na pole: {a*b/2} cm²."
+        },
+        {
+          "id": "data",
+          "reasoning": "DATA",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Trójkąt: podstawa {a} cm i wysokość {b} cm. Na rysunku zaznaczono także odcinek długości {c} cm, który nie jest potrzebny do pola. Oblicz pole w cm².",
+          "answer": "=a*b/2",
+          "hint": "Wybierz podstawę i odpowiadającą jej wysokość.",
+          "explanation": "Do wzoru podstawiamy właściwe dane; P={a*b/2} cm²."
+        }
+      ]
+    },
+    "volume": {
+      "variables": {},
+      "recipes": [
+        {
+          "id": "box",
+          "reasoning": "CALCULATE",
+          "difficulty": "EASY",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Prostopadłościan ma krawędzie {a} cm, {b} cm i {c} cm. Podaj objętość w cm³.",
+          "answer": "=a*b*c",
+          "hint": "Pomnóż trzy wymiary.",
+          "explanation": "V={a}·{b}·{c}={a*b*c} cm³."
+        },
+        {
+          "id": "height",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Graniastosłup ma objętość {a*b*c} cm³ i pole podstawy {a*b} cm². Oblicz wysokość w cm.",
+          "answer": "=c",
+          "hint": "Podziel objętość przez pole podstawy.",
+          "explanation": "h={a*b*c}:{a*b}={c} cm."
+        },
+        {
+          "id": "base",
+          "reasoning": "INVERSE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Graniastosłup ma wysokość {c} cm i objętość {a*b*c} cm³. Podaj pole podstawy w cm².",
+          "answer": "=a*b",
+          "hint": "Odwróć wzór V=Pp·h.",
+          "explanation": "Pp={a*b*c}:{c}={a*b} cm²."
+        },
+        {
+          "id": "unit",
+          "reasoning": "UNITS",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Pudełko ma {10*a} mm długości, {b} cm szerokości i {c} cm wysokości. Podaj objętość w cm³.",
+          "answer": "=a*b*c",
+          "hint": "Najpierw zamień milimetry na centymetry.",
+          "explanation": "{10*a} mm={a} cm, więc V={a*b*c} cm³."
+        },
+        {
+          "id": "tank",
+          "reasoning": "MODEL",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Akwarium ma wymiary {a} dm, {b} dm, {c} dm. Ile litrów mieści do pełna?",
+          "answer": "=a*b*c",
+          "hint": "1 dm³ to 1 litr.",
+          "explanation": "V={a*b*c} dm³={a*b*c} l."
+        },
+        {
+          "id": "half",
+          "reasoning": "MULTISTEP",
+          "difficulty": "HARD",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Zbiornik o wymiarach {a} dm, {b} dm, {c} dm napełniono do połowy wysokości. Ile litrów wody wlano?",
+          "answer": "=a*b*c/2",
+          "hint": "Objętość wody stanowi połowę objętości zbiornika.",
+          "explanation": "{a*b*c}:2={a*b*c/2} l."
+        },
+        {
+          "id": "scale",
+          "reasoning": "COMPARE",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Graniastosłup ma pole podstawy {a*b} cm² i wysokość {c} cm. Podwojono wysokość. Ile wynosi nowa objętość w cm³?",
+          "answer": "=2*a*b*c",
+          "hint": "Objętość jest proporcjonalna do wysokości.",
+          "explanation": "V={a*b}·{2*c}={2*a*b*c} cm³."
+        },
+        {
+          "id": "error",
+          "reasoning": "ERROR",
+          "difficulty": "MEDIUM",
+          "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
+          "question": "Uczeń dodał krawędzie {a}, {b}, {c} cm zamiast obliczyć objętość prostopadłościanu. Podaj poprawną objętość w cm³.",
+          "answer": "=a*b*c",
+          "hint": "Objętość wymaga mnożenia trzech wymiarów.",
+          "explanation": "V={a}·{b}·{c}={a*b*c} cm³."
+        }
+      ]
+    }
+  }
+}

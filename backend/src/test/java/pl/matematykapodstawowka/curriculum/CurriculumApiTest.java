@@ -18,7 +18,6 @@ import pl.matematykapodstawowka.curriculum.persistence.ExerciseType;
 import pl.matematykapodstawowka.curriculum.persistence.LessonRepository;
 
 import java.util.List;
-import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -496,37 +495,43 @@ class CurriculumApiTest {
         List<pl.matematykapodstawowka.curriculum.persistence.LessonEntity> lessons = lessonRepository.findAll().stream()
                 .filter(lesson -> !lesson.isAdminManaged())
                 .toList();
-        long totalExercises = 0;
+        assertEquals(294, lessons.size(), "Test banku powinien objąć wszystkie lekcje klas 1–8");
+
+        long totalPublished = 0;
         for (var lesson : lessons) {
-                    List<ExerciseEntity> exercises = exerciseRepository
-                            .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(
-                                    lesson.getId(), ExerciseType.PRACTICE
-                            );
+            List<ExerciseEntity> published = exerciseRepository
+                    .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(lesson.getId(), ExerciseType.PRACTICE)
+                    .stream()
+                    .filter(ExerciseEntity::isPublished)
+                    .toList();
+            List<ExerciseEntity> generated = published.stream()
+                    .filter(exercise -> exercise.getStructureFamily() != null)
+                    .toList();
 
-                    assertTrue(
-                            exercises.size() >= 10,
-                            () -> "Za mało ćwiczeń w lekcji: " + lesson.getId()
-                    );
-
-                    long uniqueQuestions = exercises.stream()
+            assertTrue(published.size() >= 40,
+                    () -> "Za mało opublikowanych ćwiczeń w lekcji: " + lesson.getId());
+            assertTrue(generated.size() >= 40,
+                    () -> "Za mało nowych, różnorodnych ćwiczeń w lekcji: " + lesson.getId());
+            assertEquals(published.size(), published.stream()
                             .map(ExerciseEntity::getQuestion)
-                            .map(question -> question.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim())
-                            .distinct()
-                            .count();
-                    assertEquals(
-                            exercises.size(), uniqueQuestions,
-                            () -> "Powtórzona treść ćwiczenia w lekcji: " + lesson.getId()
-                    );
-
-                    assertTrue(
-                            exercises.stream().allMatch(exercise -> exercise.isPublished()
-                                    && exercise.qualityIssues().isEmpty()),
-                            () -> "Niekompletne albo nieopublikowane ćwiczenie w lekcji: " + lesson.getId()
-                    );
-                    totalExercises += exercises.size();
+                            .map(ExerciseSimilarity::exact)
+                            .distinct().count(),
+                    () -> "Powtórzona treść ćwiczenia w lekcji: " + lesson.getId());
+            assertEquals(8, generated.stream().map(ExerciseEntity::getStructureFamily).distinct().count(),
+                    () -> "Każda lekcja powinna mieć osiem konstrukcji: " + lesson.getId());
+            assertTrue(generated.stream().map(ExerciseEntity::getReasoningKind).distinct().count() >= 6,
+                    () -> "Za mało sposobów rozumowania w lekcji: " + lesson.getId());
+            assertEquals(java.util.Set.of("EASY", "MEDIUM", "HARD"), generated.stream()
+                            .map(ExerciseEntity::getDifficulty).collect(java.util.stream.Collectors.toSet()),
+                    () -> "Brak pełnego zakresu trudności w lekcji: " + lesson.getId());
+            assertTrue(generated.stream().allMatch(exercise -> exercise.isPublished()
+                            && exercise.qualityIssues().isEmpty()
+                            && !exercise.getAcceptedAnswers().isEmpty()),
+                    () -> "Niekompletne ćwiczenie w lekcji: " + lesson.getId());
+            totalPublished += published.size();
         }
-        assertTrue(totalExercises >= (long) lessons.size() * 30,
-                "Bank powinien mieć średnio co najmniej 30 ćwiczeń na lekcję, ma: " + totalExercises);
+        assertTrue(totalPublished >= (long) lessons.size() * 40,
+                "Bank powinien mieć co najmniej 40 opublikowanych ćwiczeń na lekcję, ma: " + totalPublished);
     }
 
     @Test

@@ -65,6 +65,24 @@ public class ExerciseEntity {
     @Column(name = "quality_status", nullable = false, length = 20)
     private ExerciseQualityStatus qualityStatus;
 
+    @Column(name = "structure_family", length = 120)
+    private String structureFamily;
+
+    @Column(name = "reasoning_kind", length = 40)
+    private String reasoningKind;
+
+    public String getStructureFamily() { return structureFamily; }
+    public String getReasoningKind() { return reasoningKind; }
+
+    public void describeGeneratedStructure(String family, String reasoning) {
+        this.structureFamily = family;
+        this.reasoningKind = reasoning;
+    }
+
+    public void retireLegacyGeneratedExercise() {
+        if (!adminManaged && id.startsWith("practice-auto-")) qualityStatus = ExerciseQualityStatus.DRAFT;
+    }
+
     protected ExerciseEntity() {
     }
 
@@ -175,6 +193,8 @@ public class ExerciseEntity {
         this.acceptedAnswers.addAll(acceptedAnswers);
         this.explanation = explanation;
         this.adminManaged = true;
+        this.structureFamily = null;
+        this.reasoningKind = null;
         this.qualityStatus = qualityStatus;
     }
 
