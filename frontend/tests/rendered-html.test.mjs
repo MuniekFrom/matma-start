@@ -408,3 +408,28 @@ test("covers the ten agreed queries with existing curriculum routes and valid re
     }
   }
 });
+
+test("renders the install page and includes a complete PWA package", async () => {
+  const response = await renderPath("/aplikacja");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Matematyka zawsze pod ręką/);
+  assert.match(html, /Dodaj do ekranu początkowego/);
+  assert.match(html, /Zainstaluj MatmaStart/);
+  assert.ok(html.includes(`rel="manifest" href="${normalizedTestSiteUrl}/manifest.webmanifest"`));
+  assert.match(html, /apple-touch-icon/);
+
+  const manifestSource = await readFile(new URL("../app/manifest.ts", import.meta.url), "utf8");
+  const serviceWorker = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
+  assert.match(manifestSource, /display: "standalone"/);
+  assert.match(manifestSource, /purpose: "maskable"/);
+  assert.match(serviceWorker, /url\.pathname\.startsWith\("\/api\/"\)\) return/);
+  assert.match(serviceWorker, /url\.pathname\.startsWith\("\/_next\/static\/"\).*url\.pathname\.startsWith\("\/icons\/"\)/s);
+  await Promise.all([
+    access(new URL("../public/icons/apple-touch-icon.png", import.meta.url)),
+    access(new URL("../public/icons/icon-192.png", import.meta.url)),
+    access(new URL("../public/icons/icon-512.png", import.meta.url)),
+  ]);
+});
+
+

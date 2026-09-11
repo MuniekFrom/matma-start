@@ -64,6 +64,7 @@ export function LearningHeader() {
           <Link href="/pomoc-zadanie">Pomoc z zadaniem</Link>
           {user && <Link href="/zeszyt-bledow">Zeszyt błędów</Link>}
           <Link href="/laboratorium">Laboratorium</Link>
+          <Link href="/aplikacja">Pobierz aplikację</Link>
           <Link href="/#metoda">Jak się uczymy</Link>
           {user?.role === "ADMIN" && <Link className="edu-admin-nav-link" href="/admin">Administracja</Link>}
         </nav>
@@ -128,6 +129,7 @@ export function LearningHeader() {
             <Link href="/pomoc-zadanie" onClick={closeMobileMenu}>Pomoc z zadaniem</Link>
             {user && <Link href="/zeszyt-bledow" onClick={closeMobileMenu}>Zeszyt błędów</Link>}
             <Link href="/laboratorium" onClick={closeMobileMenu}>Laboratorium</Link>
+            <Link href="/aplikacja" onClick={closeMobileMenu}>Pobierz aplikację</Link>
             <Link href="/#metoda" onClick={closeMobileMenu}>Jak się uczymy</Link>
             {user?.role === "ADMIN" && <Link href="/admin" onClick={closeMobileMenu}>Administracja</Link>}
           </nav>}
@@ -136,3 +138,4 @@ export function LearningHeader() {
     </header>
   );
 }
+

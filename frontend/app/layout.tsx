@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./redesign.css";
 import { AuthProvider } from "../components/AuthContext";
 import { LegalFooter } from "../components/LegalFooter";
 import { getSiteUrl } from "../lib/site-url";
+import { PwaRegistration } from "../components/PwaRegistration";
 
 const title = "Matma Start — matematyka od klasy 1 do 8";
 const description =
@@ -15,6 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     applicationName: "Matma Start",
+    manifest: "/manifest.webmanifest",
+    appleWebApp: { capable: true, title: "MatmaStart", statusBarStyle: "black-translucent" },
+    icons: {
+      icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     title,
     description,
     alternates: { canonical: siteUrl },
@@ -36,6 +43,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#14233D",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,7 +57,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pl">
-      <body><AuthProvider>{children}<LegalFooter /></AuthProvider></body>
+      <body><AuthProvider><PwaRegistration />{children}<LegalFooter /></AuthProvider></body>
     </html>
   );
 }
+

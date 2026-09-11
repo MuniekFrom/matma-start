@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSeoIndex } from "../lib/curriculum-seo";
 import { getSiteUrl } from "../lib/site-url";
 
-const publicPages = ["", "/diagnoza", "/laboratorium", "/polityka-prywatnosci", "/regulamin"];
+const publicPages = ["", "/diagnoza", "/laboratorium", "/aplikacja", "/polityka-prywatnosci", "/regulamin"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [siteUrl, index] = await Promise.all([getSiteUrl(), getSeoIndex()]);
@@ -33,3 +33,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...pages, ...gradePages, ...topicPages, ...lessonPages];
 }
+
