@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DailyChallengeTeaser } from "../components/DailyChallengeTeaser";
 import { CSSProperties } from "react";
 import { LearningHeader } from "../components/LearningHeader";
 import { MathText } from "../components/MathText";
@@ -76,6 +77,7 @@ export default async function Home() {
         </div>
       </section>
 
+      <DailyChallengeTeaser />
       <section className="edu-section edu-method" id="metoda">
         <div className="edu-container">
           <div className="edu-section-heading">

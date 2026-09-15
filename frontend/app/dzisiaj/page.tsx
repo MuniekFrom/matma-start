@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DailyChallengeTeaser } from "../../components/DailyChallengeTeaser";
 import { CSSProperties, useEffect, useMemo, useState } from "react";
 import { LearningHeader } from "../../components/LearningHeader";
 import { MathText } from "../../components/MathText";
@@ -52,6 +53,7 @@ export default function TodayPage() {
   return (
     <main className="edu-app edu-today-page">
       <LearningHeader />
+      <DailyChallengeTeaser />
 
       {!loading && !user && (
         <section className="edu-login-required">

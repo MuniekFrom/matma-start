@@ -13,6 +13,10 @@ import java.util.List;
 
 public interface UserAccountRepository extends JpaRepository<UserAccountEntity, Long> {
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from UserAccountEntity u where u.id = :id")
+    Optional<UserAccountEntity> lockForDailyChallenge(@Param("id") Long id);
+
     String SECURITY_PRINCIPAL_PREFIX = "user:";
 
     static String securityPrincipal(Long userId) {

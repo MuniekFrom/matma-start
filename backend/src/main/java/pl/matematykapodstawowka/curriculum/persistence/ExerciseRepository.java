@@ -16,6 +16,17 @@ public interface ExerciseRepository extends JpaRepository<ExerciseEntity, String
 
     long countByLesson_IdAndExerciseType(String lessonId, ExerciseType exerciseType);
 
+    @Query("""
+            select e.id from ExerciseEntity e join e.lesson l join e.topic t
+            where t.grade.number = :grade
+              and e.exerciseType = pl.matematykapodstawowka.curriculum.persistence.ExerciseType.PRACTICE
+              and e.qualityStatus = pl.matematykapodstawowka.curriculum.persistence.ExerciseQualityStatus.PUBLISHED
+              and trim(e.hint) <> '' and trim(e.explanation) <> '' and trim(e.difficulty) <> ''
+              and exists (select a from ExerciseEntity x join x.acceptedAnswers a where x = e and trim(a) <> '')
+            order by e.sortOrder, l.sortOrder, t.sortOrder, e.id
+            """)
+    List<String> dailyChallengeCandidates(@org.springframework.data.repository.query.Param("grade") int grade);
+
     long countByQualityStatus(ExerciseQualityStatus qualityStatus);
 
     @Query(value = """

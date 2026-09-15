@@ -86,7 +86,8 @@ async function registerAndLogin(page: Page, label: string) {
   const account = identity(label);
 
   await gotoAfterAuthInitialization(page, "/rejestracja");
-  await page.getByLabel("Adres e-mail").fill(account.email);
+  await page.getByRole("radio", { name: /Tak, mam 16 lat lub więcej/ }).check();
+  await page.getByRole("textbox", { name: /Twój adres e-mail/ }).fill(account.email);
   await page.getByLabel("Nick").fill(account.nickname);
   await page.getByLabel("Hasło").fill(PASSWORD);
   await page.getByLabel("Obecna klasa").selectOption("4");
@@ -250,4 +251,43 @@ test("błędna odpowiedź → Zeszyt błędów → podobne zadanie → punkty za
   await page.goto("/zeszyt-bledow?widok=opanowane");
   await expect(page.getByText("1 zadanie", { exact: true })).toBeVisible();
   await expect(page.getByText(/Opanowano/)).toBeVisible();
+});
+
+test("daily challenge: retry, one completion, reload and a second device view", async ({ page, context }, testInfo) => {
+  await registerAndLogin(page, "daily");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/zadanie-dnia");
+  await expect(page.getByRole("heading", { name: "Twoje zadanie dnia" })).toBeVisible();
+  const daily = await apiFromPage<{ task: { exerciseId: string }; completed: boolean; currentStreak: number }>(page, "/api/progress/daily-challenge");
+  const source = await page.request.get(BACKEND_URL + "/api/e2e/exercise/" + encodeURIComponent(daily.task.exerciseId));
+  expect(source.ok()).toBeTruthy();
+  const exercise = await source.json() as ScenarioExercise;
+  await page.getByLabel("Twoja odpowiedź", { exact: true }).fill("niepoprawna-odpowiedz");
+  await page.getByRole("button", { name: "Sprawdź odpowiedź" }).click();
+  await expect(page.getByRole("status")).toContainText("Spróbuj ponownie");
+  expect((await apiFromPage<{currentStreak: number}>(page, "/api/progress/daily-challenge")).currentStreak).toBe(0);
+  await page.getByRole("button", { name: "Podpowiedź", exact: true }).click();
+  await expect(page.getByText("Mała wskazówka")).toBeVisible();
+  await page.getByLabel("Twoja odpowiedź", { exact: true }).fill(exercise.answer);
+  await page.getByRole("button", { name: "Sprawdź odpowiedź" }).click();
+  await expect(page.getByRole("heading", { name: "Dzień zaliczony!" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sprawdź odpowiedź" })).toHaveCount(0);
+  const completed = await apiFromPage<{completed: boolean; currentStreak: number}>(page, "/api/progress/daily-challenge");
+  expect(completed.completed).toBe(true);
+  expect(completed.currentStreak).toBe(1);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Dzień zaliczony!" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath("daily-challenge-iphone.png"), fullPage: true });
+  const otherTab = await context.newPage();
+  await otherTab.goto("/zadanie-dnia");
+  await expect(otherTab.getByRole("heading", { name: "Dzień zaliczony!" })).toBeVisible();
+  await otherTab.close();
+});
+
+test("daily challenge explains sign-in requirement to guests", async ({ page }) => {
+  await page.goto("/zadanie-dnia");
+  await expect(page.getByRole("heading", { name: "Zadanie dnia", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Zaloguj się i zacznij" })).toBeVisible();
+  await expect(page.getByLabel("Twoja odpowiedź", { exact: true })).toHaveCount(0);
 });

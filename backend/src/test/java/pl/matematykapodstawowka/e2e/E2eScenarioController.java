@@ -72,6 +72,13 @@ public class E2eScenarioController {
         );
     }
 
+    // Test-only controller under src/test; never packaged with production code.
+    @GetMapping("/exercise/{id}")
+    @Transactional(readOnly = true)
+    public E2eExercise exercise(@org.springframework.web.bind.annotation.PathVariable String id) {
+        return toExercise(exerciseRepository.findById(id).orElseThrow());
+    }
+
     private List<ExerciseEntity> published(List<ExerciseEntity> exercises) {
         return exercises.stream().filter(ExerciseEntity::isPublished).toList();
     }

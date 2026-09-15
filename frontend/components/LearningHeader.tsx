@@ -56,6 +56,7 @@ export function LearningHeader() {
           <span><strong>Matma</strong> Start</span>
         </Link>
         <nav className="edu-nav" aria-label="Główna nawigacja">
+          <Link href="/zadanie-dnia">Zadanie dnia 🔥</Link>
           {user && <Link className="edu-today-nav-link" href="/dzisiaj">Dzisiaj</Link>}
           {user && <Link href="/mapa-postepu">Mapa postępu</Link>}
           {user && <Link href="/medale">Medale</Link>}
@@ -120,6 +121,7 @@ export function LearningHeader() {
         <div className={`edu-mobile-nav ${mobileMenuOpen ? "is-open" : ""}`}>
           <button type="button" aria-label={mobileMenuOpen ? "Zamknij menu nawigacji" : "Otwórz menu nawigacji"} aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" onClick={() => { setMobileMenuOpen((current) => !current); setAccountMenuOpen(false); }}><i /><i /><i /></button>
           {mobileMenuOpen && <nav id="mobile-navigation" aria-label="Nawigacja mobilna">
+            <Link href="/zadanie-dnia" onClick={closeMobileMenu}>Zadanie dnia 🔥</Link>
             {user && <Link className="edu-today-nav-link" href="/dzisiaj" onClick={closeMobileMenu}>Dzisiaj</Link>}
             {user && <Link href="/mapa-postepu" onClick={closeMobileMenu}>Mapa postępu</Link>}
             {user && <Link href="/medale" onClick={closeMobileMenu}>Medale</Link>}

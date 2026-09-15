@@ -67,6 +67,7 @@ public class AccountPrivacyService {
         export.put("diagnosticSessions", rows("SELECT * FROM diagnostic_sessions WHERE user_id = ? ORDER BY started_at", userId));
         export.put("diagnosticItems", rows("SELECT di.* FROM diagnostic_items di JOIN diagnostic_sessions ds ON ds.id = di.session_id WHERE ds.user_id = ? ORDER BY di.session_id, di.question_order", userId));
         export.put("mistakeNotebook", rows("SELECT * FROM mistake_notebook_entries WHERE user_id = ? ORDER BY last_mistake_at", userId));
+        export.put("dailyChallenges", rows("SELECT * FROM daily_challenges WHERE user_id = ? ORDER BY challenge_date", userId));
         export.put("dailyPlan", rows("SELECT * FROM daily_plan_items WHERE user_id = ? ORDER BY plan_date, item_order", userId));
         export.put("spacedRepetition", rows("SELECT * FROM spaced_repetition_states WHERE user_id = ? ORDER BY next_review_on", userId));
         export.put("achievementShowcase", rows("SELECT * FROM achievement_showcase WHERE user_id = ? ORDER BY selected_at", userId));
@@ -87,7 +88,7 @@ public class AccountPrivacyService {
         jdbcTemplate.update("DELETE FROM diagnostic_items WHERE session_id IN (SELECT id FROM diagnostic_sessions WHERE user_id = ?)", userId);
         for (String table : List.of(
                 "account_security_tokens", "point_events", "achievement_showcase", "spaced_repetition_states",
-                "daily_plan_items", "mistake_notebook_entries", "diagnostic_sessions", "learning_resume",
+                "daily_challenges", "daily_plan_items", "mistake_notebook_entries", "diagnostic_sessions", "learning_resume",
                 "daily_learning_activity", "topic_results", "lesson_progress", "exercise_attempts"
         )) {
             jdbcTemplate.update("DELETE FROM " + table + " WHERE user_id = ?", userId);
