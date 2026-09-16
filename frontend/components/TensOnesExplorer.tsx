@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 
-type Challenge = {
-  number: number;
-  prompt: string;
-  answers: string[];
-  correct: string;
-  explanation: string;
-};
-
+type Challenge = { number: number; prompt: string; answers: string[]; correct: string; explanation: string; };
 const CHALLENGES: Challenge[] = [
   { number: 47, prompt: "Ile dziesiątek i jedności ma liczba 47?", answers: ["4 dziesiątki i 7 jedności", "7 dziesiątek i 4 jedności", "4 setki i 7 jedności"], correct: "4 dziesiątki i 7 jedności", explanation: "4 oznacza cztery pełne paczki po 10, czyli 40. Zostaje 7 pojedynczych jedności." },
   { number: 63, prompt: "Który zapis pokazuje liczbę 63?", answers: ["60 + 3", "6 + 30", "3 + 6"], correct: "60 + 3", explanation: "6 dziesiątek to 60, a 3 jedności to 3. Razem: 63." },
@@ -17,32 +10,31 @@ const CHALLENGES: Challenge[] = [
   { number: 29, prompt: "Z jakich części składa się liczba 29?", answers: ["20 i 9", "2 i 9", "90 i 2"], correct: "20 i 9", explanation: "2 stoi na miejscu dziesiątek, więc oznacza 20. 9 stoi na miejscu jedności." }
 ];
 
+function Blocks({ tens, ones }: { tens: number; ones: number }) {
+  return <div className="edu-tens-ones-visual" aria-hidden="true"><div><small>Dziesiątki</small><div className="edu-tens-bars">{Array.from({ length: tens }, (_, item) => <span key={item}>10</span>)}</div></div><div><small>Jedności</small><div className="edu-ones-dots">{Array.from({ length: ones }, (_, item) => <i key={item} />)}</div></div></div>;
+}
+
 export function TensOnesExplorer() {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [builtTens, setBuiltTens] = useState(4);
+  const [builtOnes, setBuiltOnes] = useState(7);
   const challenge = CHALLENGES[index];
   const tens = Math.floor(challenge.number / 10);
   const ones = challenge.number % 10;
   const checked = selected !== null;
   const correct = selected === challenge.correct;
+  const builtNumber = builtTens * 10 + builtOnes;
+  function nextChallenge() { setIndex((current) => (current + 1) % CHALLENGES.length); setSelected(null); }
 
-  function nextChallenge() {
-    setIndex((current) => (current + 1) % CHALLENGES.length);
-    setSelected(null);
-  }
-
-  return (
-    <section className="edu-tens-ones-explorer" id="cwiczenie-interaktywne" aria-labelledby="tens-ones-explorer-title">
-      <header><span>Ćwiczenie interaktywne</span><h2 id="tens-ones-explorer-title">Zobacz liczbę, a potem ją rozłóż</h2><p>Każdy niebieski klocek to jedna dziesiątka. Żółte kropki to pojedyncze jedności.</p></header>
-      <div className="edu-tens-ones-workspace">
-        <div className="edu-tens-ones-number" aria-label={`Liczba ${challenge.number}: ${tens} dziesiątek i ${ones} jedności`}><strong>{challenge.number}</strong><small>liczba do rozłożenia</small></div>
-        <div className="edu-tens-ones-visual" aria-hidden="true">
-          <div><small>Dziesiątki</small><div className="edu-tens-bars">{Array.from({ length: tens }, (_, item) => <span key={item}>10</span>)}</div></div>
-          <div><small>Jedności</small><div className="edu-ones-dots">{Array.from({ length: ones }, (_, item) => <i key={item} />)}</div></div>
-        </div>
-        <div className="edu-tens-ones-question"><p>{challenge.prompt}</p><div role="group" aria-label="Wybierz odpowiedź">{challenge.answers.map((answer) => <button type="button" key={answer} className={checked && answer === challenge.correct ? "correct" : checked && answer === selected ? "incorrect" : ""} onClick={() => !checked && setSelected(answer)} disabled={checked}>{answer}</button>)}</div></div>
-        {checked && <div className={`edu-tens-ones-feedback ${correct ? "success" : "retry"}`} role="status"><strong>{correct ? "Brawo! Dobra odpowiedź." : "Spróbuj jeszcze raz przy następnym przykładzie."}</strong><p>{challenge.explanation}</p><button type="button" onClick={nextChallenge}>{index === CHALLENGES.length - 1 ? "Zagraj jeszcze raz" : "Następny przykład →"}</button></div>}
-      </div>
-    </section>
-  );
+  return <section className="edu-tens-ones-explorer" id="cwiczenie-interaktywne" aria-labelledby="tens-ones-explorer-title">
+    <header><span>Ćwiczenie interaktywne</span><h2 id="tens-ones-explorer-title">Zobacz liczbę, a potem ją rozłóż</h2><p>Każdy niebieski klocek to jedna dziesiątka. Żółte kropki to pojedyncze jedności.</p></header>
+    <div className="edu-tens-ones-workspace">
+      <div className="edu-tens-ones-number" aria-label={`Liczba ${challenge.number}: ${tens} dziesiątek i ${ones} jedności`}><strong>{challenge.number}</strong><small>liczba do rozłożenia</small></div>
+      <Blocks tens={tens} ones={ones} />
+      <div className="edu-tens-ones-question"><p>{challenge.prompt}</p><div role="group" aria-label="Wybierz odpowiedź">{challenge.answers.map((answer) => <button type="button" key={answer} className={checked && answer === challenge.correct ? "correct" : checked && answer === selected ? "incorrect" : ""} onClick={() => !checked && setSelected(answer)} disabled={checked}>{answer}</button>)}</div></div>
+      {checked && <div className={`edu-tens-ones-feedback ${correct ? "success" : "retry"}`} role="status"><strong>{correct ? "Brawo! Dobra odpowiedź." : "Spróbuj jeszcze raz przy następnym przykładzie."}</strong><p>{challenge.explanation}</p><button type="button" onClick={nextChallenge}>{index === CHALLENGES.length - 1 ? "Zagraj jeszcze raz" : "Następny przykład →"}</button></div>}
+      <section className="edu-number-builder" aria-labelledby="number-builder-title"><header><span>Twój kreator liczby</span><h3 id="number-builder-title">Dodaj własne dziesiątki i jedności</h3><p>Ustaw od 0 do 10 dziesiątek i od 0 do 10 jedności. Liczba zmienia się od razu.</p></header><div className="edu-builder-controls"><label><span>Dziesiątki <b>{builtTens}</b></span><input type="range" min="0" max="10" value={builtTens} onChange={(event) => setBuiltTens(Number(event.target.value))} /></label><label><span>Jedności <b>{builtOnes}</b></span><input type="range" min="0" max="10" value={builtOnes} onChange={(event) => setBuiltOnes(Number(event.target.value))} /></label></div><div className="edu-builder-result" aria-live="polite"><small>Twoja liczba</small><strong>{builtNumber}</strong><p>{builtTens} dziesiątek + {builtOnes} jedności = {builtNumber}</p>{builtOnes === 10 && <em>10 jedności można zamienić na kolejną dziesiątkę.</em>}</div><Blocks tens={builtTens} ones={builtOnes} /></section>
+    </div>
+  </section>;
 }

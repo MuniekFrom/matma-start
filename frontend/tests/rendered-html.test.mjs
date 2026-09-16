@@ -383,6 +383,8 @@ for (const [path, guide] of Object.entries(searchGuides)) {
         assert.ok(visibleHtml.includes("Ćwiczenie interaktywne"));
         assert.ok(visibleHtml.includes("Zobacz liczbę, a potem ją rozłóż"));
         assert.ok(visibleHtml.includes("Ile dziesiątek i jedności ma liczba 47?"));
+        assert.ok(visibleHtml.includes("Dodaj własne dziesiątki i jedności"));
+        assert.ok(visibleHtml.includes("Ustaw od 0 do 10 dziesiątek i od 0 do 10 jedności."));
       }
       if (path.startsWith("/lekcja/")) assert.ok(visibleHtml.includes(`href="/cwiczenia/${path.split("/").at(-1)}?nr=1"`));
     });
