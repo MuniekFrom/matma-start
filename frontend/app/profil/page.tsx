@@ -7,7 +7,7 @@ import { LearningHeader } from "../../components/LearningHeader";
 import { AchievementCollection, api, PointSummary, ProfileProgress } from "../../lib/api";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, PASSWORD_HINT } from "../../lib/password-policy";
 
-const MODE_LABELS: Record<string, string> = { ADAPTIVE: "Pełna ścieżka", EASY: "Łatwe", MEDIUM: "Średnie", HARD: "Trudne" };
+const MODE_LABELS: Record<string, string> = { ADAPTIVE: "Pełna ścieżka", EASY: "Łatwe", MEDIUM: "Średnie", HARD: "Trudne", LIFE: "Zadania z życia", ERROR: "Wykryj błąd" };
 const MEDAL_LABELS: Record<string, string> = { GOLD: "Złoty", SILVER: "Srebrny", BRONZE: "Brązowy", NONE: "Bez medalu" };
 const MASTERY_SECTIONS = [
   { status: "MASTERED", label: "Umiem", description: "Tematy dobrze opanowane", symbol: "✓" },

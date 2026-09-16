@@ -26,6 +26,8 @@ public class ExerciseSessionSelector {
             "EASY", "EASY", "MEDIUM", "EASY", "MEDIUM",
             "MEDIUM", "HARD", "MEDIUM", "HARD", "HARD"
     );
+    private static final Set<String> LIFE_REASONING_KINDS = Set.of("MODEL", "UNITS", "MULTISTEP", "DATA");
+    private static final Set<String> SPECIAL_MODES = Set.of("LIFE", "ERROR");
 
     private final ExerciseAttemptRepository attemptRepository;
     private final UserAccountRepository userRepository;
@@ -48,7 +50,7 @@ public class ExerciseSessionSelector {
     ) {
         String mode = normalizeMode(requestedMode);
         List<ExerciseEntity> candidates = published.stream()
-                .filter(exercise -> mode.equals("ADAPTIVE") || mode.equals(exercise.getDifficulty()))
+                .filter(exercise -> matchesMode(exercise, mode))
                 .toList();
 
         if (requestedExerciseId != null && !requestedExerciseId.isBlank()) {
@@ -72,7 +74,9 @@ public class ExerciseSessionSelector {
         Map<String, Integer> familyCounts = new HashMap<>();
         List<String> desiredDifficulties = mode.equals("ADAPTIVE")
                 ? ADAPTIVE_DIFFICULTIES
-                : java.util.Collections.nCopies(SESSION_SIZE, mode);
+                : SPECIAL_MODES.contains(mode)
+                        ? java.util.Collections.nCopies(SESSION_SIZE, null)
+                        : java.util.Collections.nCopies(SESSION_SIZE, mode);
 
         for (String difficulty : desiredDifficulties) {
             ExerciseEntity next = bestCandidate(ordered, difficulty, selected, selectedIds, familyCounts, true);
@@ -153,10 +157,21 @@ public class ExerciseSessionSelector {
                 .orElseGet(Set::of);
     }
 
-    private String normalizeMode(String mode) {
+    public static boolean matchesMode(ExerciseEntity exercise, String requestedMode) {
+        String mode = normalizeMode(requestedMode);
+        return switch (mode) {
+            case "ADAPTIVE" -> true;
+            case "LIFE" -> exercise.getReasoningKind() != null
+                    && LIFE_REASONING_KINDS.contains(exercise.getReasoningKind());
+            case "ERROR" -> "ERROR".equals(exercise.getReasoningKind());
+            default -> mode.equals(exercise.getDifficulty());
+        };
+    }
+
+    public static String normalizeMode(String mode) {
         if (mode == null) return "ADAPTIVE";
         String normalized = mode.trim().toUpperCase(Locale.ROOT);
-        return Set.of("ADAPTIVE", "EASY", "MEDIUM", "HARD").contains(normalized)
+        return Set.of("ADAPTIVE", "EASY", "MEDIUM", "HARD", "LIFE", "ERROR").contains(normalized)
                 ? normalized
                 : "ADAPTIVE";
     }

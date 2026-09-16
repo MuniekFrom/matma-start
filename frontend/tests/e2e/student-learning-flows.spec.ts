@@ -66,6 +66,19 @@ async function scenario(page: Page): Promise<E2eScenario> {
   return response.json();
 }
 
+async function sessionExercises(page: Page, lessonId: string): Promise<ScenarioExercise[]> {
+  const session = new URL(page.url()).searchParams.get("sesja");
+  if (!session) throw new Error("Brak identyfikatora sesji ćwiczeń.");
+  const response = await page.request.get(`${BACKEND_URL}/api/lessons/${lessonId}/exercises?mode=ADAPTIVE&session=${encodeURIComponent(session)}`);
+  expect(response.ok()).toBeTruthy();
+  const exercises: Array<{ id: string }> = await response.json();
+  return Promise.all(exercises.map(async ({ id }) => {
+    const exerciseResponse = await page.request.get(`${BACKEND_URL}/api/e2e/exercise/${id}`);
+    expect(exerciseResponse.ok()).toBeTruthy();
+    return exerciseResponse.json() as Promise<ScenarioExercise>;
+  }));
+}
+
 async function apiFromPage<T>(page: Page, path: string): Promise<T> {
   return page.evaluate(async ({ backendUrl, apiPath }) => {
     const response = await fetch(`${backendUrl}${apiPath}`, { credentials: "include" });
@@ -160,11 +173,14 @@ test("rejestracja → klasa → lekcja → zadania → punkty → złoty medal �
   await expect(page.getByRole("heading", { name: material.lessonTitle, exact: true })).toBeVisible();
   await page.getByRole("link", { name: /Rozpocznij ćwiczenia/ }).click();
   await page.getByRole("button", { name: /Pełna ścieżka/ }).click();
+  await expect(page).toHaveURL(/sesja=/);
+  const openedExercises = await sessionExercises(page, material.lessonId);
 
-  for (let index = 0; index < material.practiceExercises.length; index += 1) {
-    await submitAnswer(page, material.practiceExercises[index], true);
-    const last = index === material.practiceExercises.length - 1;
+  for (let index = 0; index < openedExercises.length; index += 1) {
+    await submitAnswer(page, openedExercises[index], true);
+    const last = index === openedExercises.length - 1;
     await page.getByRole("button", { name: last ? /Zakończ sesję/ : /Następne ćwiczenie/ }).click();
+    if (!last) await expect(page).toHaveURL(new RegExp(`nr=${index + 2}(?:&|$)`));
   }
 
   await expect(page.getByText("Podsumowanie lekcji", { exact: true })).toBeVisible();

@@ -18,6 +18,7 @@ import pl.matematykapodstawowka.curriculum.persistence.ExerciseType;
 import pl.matematykapodstawowka.curriculum.persistence.LessonRepository;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -490,6 +491,29 @@ class CurriculumApiTest {
     }
 
     @Test
+    void shouldProvideLifeAndErrorFocusedExerciseSessions() throws Exception {
+        String endpoint = "/api/lessons/l4-fractions-basics/exercises";
+        JsonNode life = objectMapper.readTree(mockMvc.perform(get(endpoint)
+                        .param("mode", "LIFE")
+                        .param("session", "life-session"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString());
+        JsonNode errors = objectMapper.readTree(mockMvc.perform(get(endpoint)
+                        .param("mode", "ERROR")
+                        .param("session", "error-session"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString());
+
+        assertEquals(10, life.size());
+        assertEquals(6, errors.size());
+        Set<String> lifeReasoning = Set.of("MODEL", "UNITS", "MULTISTEP", "DATA");
+        life.forEach(node -> assertTrue(exerciseRepository.findById(node.get("id").asText())
+                .map(exercise -> lifeReasoning.contains(exercise.getReasoningKind())).orElse(false)));
+        errors.forEach(node -> assertTrue(exerciseRepository.findById(node.get("id").asText())
+                .map(exercise -> "ERROR".equals(exercise.getReasoningKind())).orElse(false)));
+    }
+
+    @Test
     @Transactional
     void shouldProvideLargeUniqueCompletePracticeBankForEveryLesson() {
         List<pl.matematykapodstawowka.curriculum.persistence.LessonEntity> lessons = lessonRepository.findAll().stream()
@@ -521,6 +545,11 @@ class CurriculumApiTest {
                     () -> "Każda lekcja powinna mieć osiem konstrukcji: " + lesson.getId());
             assertTrue(generated.stream().map(ExerciseEntity::getReasoningKind).distinct().count() >= 6,
                     () -> "Za mało sposobów rozumowania w lekcji: " + lesson.getId());
+            assertTrue(generated.stream().anyMatch(exercise -> "ERROR".equals(exercise.getReasoningKind())),
+                    () -> "Brakuje zadań wykrywających błąd w lekcji: " + lesson.getId());
+            assertTrue(generated.stream().anyMatch(exercise -> Set.of("MODEL", "UNITS", "MULTISTEP", "DATA")
+                            .contains(exercise.getReasoningKind())),
+                    () -> "Brakuje zadań z życia w lekcji: " + lesson.getId());
             assertEquals(java.util.Set.of("EASY", "MEDIUM", "HARD"), generated.stream()
                             .map(ExerciseEntity::getDifficulty).collect(java.util.stream.Collectors.toSet()),
                     () -> "Brak pełnego zakresu trudności w lekcji: " + lesson.getId());

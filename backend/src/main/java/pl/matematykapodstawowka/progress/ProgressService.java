@@ -7,6 +7,7 @@ import pl.matematykapodstawowka.account.AccountService;
 import pl.matematykapodstawowka.account.UserResponse;
 import pl.matematykapodstawowka.account.persistence.UserAccountEntity;
 import pl.matematykapodstawowka.common.error.ResourceNotFoundException;
+import pl.matematykapodstawowka.curriculum.ExerciseSessionSelector;
 import pl.matematykapodstawowka.curriculum.persistence.ExerciseEntity;
 import pl.matematykapodstawowka.curriculum.persistence.ExerciseRepository;
 import pl.matematykapodstawowka.curriculum.persistence.ExerciseType;
@@ -724,8 +725,7 @@ public class ProgressService {
                 .findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(lesson.getId(), ExerciseType.PRACTICE)
                 .stream()
                 .filter(ExerciseEntity::isPublished)
-                .filter(exercise -> request.difficultyMode().equals("ADAPTIVE")
-                        || exercise.getDifficulty().equals(request.difficultyMode()))
+                .filter(exercise -> ExerciseSessionSelector.matchesMode(exercise, request.difficultyMode()))
                 .toList();
         List<ExerciseEntity> eligible = allEligible;
         Map<String, ExerciseAttemptEntity> latest = latestAttempts(

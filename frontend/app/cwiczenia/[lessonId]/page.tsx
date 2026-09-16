@@ -11,7 +11,7 @@ import { LessonSummary } from "../../../components/LessonSummary";
 import { AnswerResult, api, Exercise, LearningReward, Lesson, LessonProgressItem, Topic } from "../../../lib/api";
 
 type FractionAnswer = { whole: string; numerator: string; denominator: string };
-type PracticeMode = "ADAPTIVE" | "EASY" | "MEDIUM" | "HARD";
+type PracticeMode = "ADAPTIVE" | "EASY" | "MEDIUM" | "HARD" | "LIFE" | "ERROR";
 
 const EMPTY_FRACTION: FractionAnswer = { whole: "", numerator: "", denominator: "" };
 
@@ -40,11 +40,23 @@ const MODE_COPY: Record<PracticeMode, { title: string; label: string; descriptio
     description: "Sprawdzisz metodę w mniej oczywistych i bardziej złożonych przykładach.",
     icon: "△",
   },
+  LIFE: {
+    title: "Zadania z życia",
+    label: "Praktyka",
+    description: "Poćwiczysz na pieniądzach, czasie, pomiarach i danych z codziennych sytuacji.",
+    icon: "⌂",
+  },
+  ERROR: {
+    title: "Wykryj błąd",
+    label: "Myślenie",
+    description: "Sprawdzisz cudze rozwiązania, odnajdziesz pomyłkę i podasz poprawną odpowiedź.",
+    icon: "!",
+  },
 };
 
 function parseMode(value: string | null): PracticeMode {
   const normalized = value?.toUpperCase();
-  return normalized === "EASY" || normalized === "MEDIUM" || normalized === "HARD" ? normalized : "ADAPTIVE";
+  return normalized === "EASY" || normalized === "MEDIUM" || normalized === "HARD" || normalized === "LIFE" || normalized === "ERROR" ? normalized : "ADAPTIVE";
 }
 
 function difficultyLabel(difficulty: string) {
@@ -381,13 +393,14 @@ export default function PracticePage() {
                 {(Object.keys(MODE_COPY) as PracticeMode[]).map((item) => {
                   const count = lesson.exerciseCount;
                   const copy = MODE_COPY[item];
+                  const taskCount = item === "ERROR" ? "Krótka seria zadań" : item === "LIFE" ? "Zadania z kontekstem" : `${count} ${count === 1 ? "zadanie" : count < 5 ? "zadania" : "zadań"}`;
                   return (
                     <button key={item} type="button" className={`edu-mode-card ${item === "ADAPTIVE" ? "recommended" : ""}`} onClick={() => startSession(item)} disabled={count === 0}>
                       <span className="edu-mode-icon" aria-hidden="true">{copy.icon}</span>
                       <span className="edu-mode-label">{copy.label}</span>
                       <strong>{copy.title}</strong>
                       <p>{copy.description}</p>
-                      <small>{count} {count === 1 ? "zadanie" : count < 5 ? "zadania" : "zadań"}</small>
+                      <small>{taskCount}</small>
                     </button>
                   );
                 })}
@@ -403,7 +416,7 @@ export default function PracticePage() {
                 <aside className="edu-progress-panel">
                   <div className="edu-progress-heading">
                     <div><small>Twój postęp</small><strong>{currentIndex + 1} z {exercises.length}</strong></div>
-                    <button type="button" onClick={changeMode}>Zmień poziom</button>
+                    <button type="button" onClick={changeMode}>Zmień tryb</button>
                   </div>
                   <div className="edu-progress-list" aria-label={`Ćwiczenie ${currentIndex + 1} z ${exercises.length}`}>
                     {exercises.map((item, index) => {

@@ -80,7 +80,7 @@ export type LessonProgressItem = {
   lessonId: string;
   lessonTitle: string;
   topicId: string;
-  latestDifficultyMode: "ADAPTIVE" | "EASY" | "MEDIUM" | "HARD";
+  latestDifficultyMode: "ADAPTIVE" | "EASY" | "MEDIUM" | "HARD" | "LIFE" | "ERROR";
   bestScorePercent: number;
   sessionsCompleted: number;
   updatedAt: string;
@@ -159,7 +159,7 @@ export type LearningResume = {
   exerciseId: string;
   exerciseNumber: number;
   totalExercises: number;
-  difficultyMode: "ADAPTIVE" | "EASY" | "MEDIUM" | "HARD";
+  difficultyMode: "ADAPTIVE" | "EASY" | "MEDIUM" | "HARD" | "LIFE" | "ERROR";
   updatedAt: string;
 };
 
