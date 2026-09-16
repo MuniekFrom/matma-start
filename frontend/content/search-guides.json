@@ -13,6 +13,10 @@
     "exercises": [
       {"question": "Rozłóż liczbę 56 na dziesiątki i jedności.", "steps": ["Cyfra 5 stoi na miejscu dziesiątek: 5 · 10 = 50.", "Cyfra jedności to 6.", "Dodaj części: 50 + 6 = 56."], "answer": "56 to 5 dziesiątek i 6 jedności."},
       {"question": "Jaką liczbę tworzą 3 dziesiątki i 8 jedności?", "steps": ["3 dziesiątki to 30.", "Do 30 dodaj 8 jedności: 30 + 8 = 38."], "answer": "To liczba 38."},
+      {"question": "W pudełku są 4 pełne paczki po 10 kredek i 5 luźnych kredek. Ile kredek jest razem?", "steps": ["4 paczki po 10 to 40 kredek.", "Dodaj 5 luźnych kredek.", "40 + 5 = 45."], "answer": "Razem jest 45 kredek, czyli 4 dziesiątki i 5 jedności."},
+      {"question": "Zapisz liczbę złożoną z 7 dziesiątek i 0 jedności.", "steps": ["7 dziesiątek to 70.", "0 jedności nie zmienia liczby.", "W zapisie trzeba zachować zero na miejscu jedności."], "answer": "To liczba 70."},
+      {"question": "Uzupełnij: 62 = __ dziesiątek + __ jedności.", "steps": ["Pierwsza cyfra 6 oznacza dziesiątki.", "Druga cyfra 2 oznacza jedności."], "answer": "62 = 6 dziesiątek + 2 jedności."},
+      {"question": "Która liczba jest większa: 48 czy 54?", "steps": ["48 ma 4 dziesiątki.", "54 ma 5 dziesiątek.", "Pięć dziesiątek jest więcej niż cztery, więc nie trzeba porównywać jedności."], "answer": "Większa jest liczba 54."},
       {"question": "Ile dziesiątek i jedności ma liczba 90?", "steps": ["9 oznacza 9 grup po 10.", "Ostatnia cyfra to 0, więc nie ma pojedynczych jedności poza pełnymi dziesiątkami."], "answer": "90 to 9 dziesiątek i 0 jedności."}
     ],
     "faq": [{"question": "Czy 10 jedności to jedna dziesiątka?", "answer": "Tak. 10 pojedynczych elementów można zamienić na jedną grupę po 10. Dlatego 10 jedności = 1 dziesiątka."}, {"question": "Czy 47 i 74 mają te same wartości?", "answer": "Nie. W liczbie 47 są 4 dziesiątki, a w 74 jest ich 7. Miejsce cyfry decyduje o jej wartości."}],

@@ -1,6 +1,7 @@
 import { getLessonBundle } from "../../../lib/curriculum-seo";
 import { getSearchGuide } from "../../../lib/search-guides";
 import { SearchGuideContent } from "../../../components/SearchGuideContent";
+import { TensOnesExplorer } from "../../../components/TensOnesExplorer";
 import LessonView from "./LessonView";
 
 export default async function LessonPage({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -10,7 +11,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lessonI
   return (
     <LessonView lesson={bundle?.lesson ?? null} topic={bundle?.topic ?? null}
       heading={guide?.heading} introduction={guide?.introduction}>
-      {guide && <SearchGuideContent guide={guide} />}
+      {guide && <>{lessonId === "l2-tens-ones" && <TensOnesExplorer />}<SearchGuideContent guide={guide} /></>}
     </LessonView>
   );
 }

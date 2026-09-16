@@ -379,6 +379,11 @@ for (const [path, guide] of Object.entries(searchGuides)) {
       assert.equal(resource?.name, guide.heading);
       assert.equal(resource?.description, guide.description);
       assert.doesNotMatch(visibleHtml, /Przygotowuję lekcję|Przygotowuję materiał|noindex/);
+      if (path === "/lekcja/l2-tens-ones") {
+        assert.ok(visibleHtml.includes("Ćwiczenie interaktywne"));
+        assert.ok(visibleHtml.includes("Zobacz liczbę, a potem ją rozłóż"));
+        assert.ok(visibleHtml.includes("Ile dziesiątek i jedności ma liczba 47?"));
+      }
       if (path.startsWith("/lekcja/")) assert.ok(visibleHtml.includes(`href="/cwiczenia/${path.split("/").at(-1)}?nr=1"`));
     });
   });
