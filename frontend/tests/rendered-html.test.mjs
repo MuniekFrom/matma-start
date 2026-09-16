@@ -79,7 +79,9 @@ const seoLesson = {
   exerciseCount: 10,
 };
 
-const searchGuides = JSON.parse(await readFile(new URL("../content/search-guides.json", import.meta.url), "utf8"));
+const editorialGuides = JSON.parse(await readFile(new URL("../content/search-guides.json", import.meta.url), "utf8"));
+const searchOpportunities = JSON.parse(await readFile(new URL("../content/search-opportunities.json", import.meta.url), "utf8"));
+const searchGuides = { ...editorialGuides, ...searchOpportunities };
 const guideApiResponses = {};
 for (const path of Object.keys(searchGuides)) {
   const id = path.split("/").at(-1);
@@ -396,10 +398,10 @@ test("preserves unavailable metadata and does not publish guides when the API ha
   }
 });
 
-test("covers the ten agreed queries with existing curriculum routes and valid related links", async () => {
+test("covers the Search Console queries with existing curriculum routes and valid related links", async () => {
   const queries = Object.values(searchGuides).flatMap(guide => guide.queries);
-  assert.equal(queries.length, 10);
-  assert.equal(new Set(queries).size, 10);
+  assert.equal(queries.length, 20);
+  assert.equal(new Set(queries).size, 20);
   const curriculum = await readFile(new URL("../../backend/src/main/java/pl/matematykapodstawowka/curriculum/CurriculumService.java", import.meta.url), "utf8");
   for (const [path, guide] of Object.entries(searchGuides)) {
     for (const route of [path, ...guide.related.map(link => link.href)]) {
