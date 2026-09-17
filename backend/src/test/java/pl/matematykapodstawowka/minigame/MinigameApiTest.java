@@ -1,5 +1,7 @@
 package pl.matematykapodstawowka.minigame;
 
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class MinigameApiTest {
     @Autowired private WebApplicationContext applicationContext;
+    @Autowired private ObjectMapper mapper;
     private MockMvc mockMvc;
 
     @BeforeEach
@@ -51,22 +54,30 @@ class MinigameApiTest {
                 .andExpect(status().isOk()).andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);
 
+        JsonNode shop = mapper.readTree(mockMvc.perform(get("/api/minigames/MATH_SHOP/rounds")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        JsonNode runner = mapper.readTree(mockMvc.perform(get("/api/minigames/NUMBER_RUNNER/rounds")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
         complete(session, "MATH_SHOP", "{}").andExpect(status().isBadRequest());
         complete(session, "MATH_SHOP", "{\"answers\":[\"27\",\"17\"]}").andExpect(status().isBadRequest());
         complete(session, "UNKNOWN", "{\"answers\":[]}").andExpect(status().isBadRequest());
         mockMvc.perform(get("/api/achievements").session(session))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.earnedCount").value(0));
 
-        complete(session, "MATH_SHOP", "{\"answers\":[\"27\",\"16\"]}")
+        complete(session, "MATH_SHOP", proof(shop))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.newlyCompleted").value(true))
                 .andExpect(jsonPath("$.completedGames").value(1));
-        complete(session, "MATH_SHOP", "{\"answers\":[\"27\",\"16\"]}")
+        complete(session, "MATH_SHOP", proof(shop))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.newlyCompleted").value(false))
                 .andExpect(jsonPath("$.completedGames").value(1));
-        complete(session, "NUMBER_RUNNER", "{\"answers\":[\"20\",\"26\",\"42\",\"8\"]}")
+        complete(session, "NUMBER_RUNNER", proof(runner))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.completedGames").value(2));
         mockMvc.perform(get("/api/achievements").session(session))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.earnedCount").value(2));
+    }
+
+    private String proof(JsonNode rounds) throws Exception {
+        java.util.List<String> answers = new java.util.ArrayList<>();
+        for (JsonNode round : rounds) answers.add(round.get("id").asText() + "|" + round.get("answer").asText());
+        return mapper.writeValueAsString(java.util.Map.of("answers", answers));
     }
 
     private org.springframework.test.web.servlet.ResultActions complete(MockHttpSession session, String game, String body) throws Exception {
