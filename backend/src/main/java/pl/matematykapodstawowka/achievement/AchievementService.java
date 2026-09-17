@@ -8,6 +8,7 @@ import pl.matematykapodstawowka.account.persistence.UserAccountEntity;
 import pl.matematykapodstawowka.achievement.persistence.AchievementShowcaseEntity;
 import pl.matematykapodstawowka.achievement.persistence.AchievementShowcaseRepository;
 import pl.matematykapodstawowka.mistakebook.persistence.MistakeNotebookEntryRepository;
+import pl.matematykapodstawowka.minigame.persistence.MinigameCompletionRepository;
 import pl.matematykapodstawowka.progress.persistence.DailyLearningActivityEntity;
 import pl.matematykapodstawowka.progress.persistence.DailyLearningActivityRepository;
 import pl.matematykapodstawowka.progress.persistence.ExerciseAttemptRepository;
@@ -54,7 +55,11 @@ public class AchievementService {
             medal("COMEBACK_1", "COMEBACK", "Mistrz poprawy", 1, "BRONZE", "Naprawiam błąd", "Opanuj pierwszy wpis z zeszytu błędów.", "↻", 1, Stats::resolvedMistakes),
             medal("COMEBACK_2", "COMEBACK", "Mistrz poprawy", 2, "SILVER", "Wracam silniejszy", "Opanuj 5 wpisów z zeszytu błędów.", "↻", 5, Stats::resolvedMistakes),
             medal("COMEBACK_3", "COMEBACK", "Mistrz poprawy", 3, "GOLD", "Łowca pomyłek", "Opanuj 15 wpisów z zeszytu błędów.", "↻", 15, Stats::resolvedMistakes),
-            medal("COMEBACK_4", "COMEBACK", "Mistrz poprawy", 4, "DIAMOND", "Mistrz powrotów", "Opanuj 30 wpisów z zeszytu błędów.", "↻", 30, Stats::resolvedMistakes)
+            medal("COMEBACK_4", "COMEBACK", "Mistrz poprawy", 4, "DIAMOND", "Mistrz powrotów", "Opanuj 30 wpisów z zeszytu błędów.", "↻", 30, Stats::resolvedMistakes),
+            medal("GAMES_1", "GAMES", "Mistrz minigier", 1, "BRONZE", "Pierwsza rozgrywka", "Ukończ pierwszą minigrę.", "♟", 1, Stats::games),
+            medal("GAMES_2", "GAMES", "Mistrz minigier", 2, "SILVER", "Gracz liczb", "Ukończ 2 różne minigry.", "♟", 2, Stats::games),
+            medal("GAMES_3", "GAMES", "Mistrz minigier", 3, "GOLD", "Złoty gracz", "Ukończ 3 różne minigry.", "♟", 3, Stats::games),
+            medal("GAMES_4", "GAMES", "Mistrz minigier", 4, "DIAMOND", "Legenda minigier", "Ukończ 4 różne minigry.", "♟", 4, Stats::games)
     );
 
     private final AccountService accountService;
@@ -64,6 +69,7 @@ public class AchievementService {
     private final TopicResultRepository topicResultRepository;
     private final DailyLearningActivityRepository dailyLearningActivityRepository;
     private final MistakeNotebookEntryRepository mistakeNotebookEntryRepository;
+    private final MinigameCompletionRepository minigameCompletionRepository;
 
     public AchievementService(
             AccountService accountService,
@@ -72,7 +78,8 @@ public class AchievementService {
             LessonProgressRepository lessonProgressRepository,
             TopicResultRepository topicResultRepository,
             DailyLearningActivityRepository dailyLearningActivityRepository,
-            MistakeNotebookEntryRepository mistakeNotebookEntryRepository
+            MistakeNotebookEntryRepository mistakeNotebookEntryRepository,
+            MinigameCompletionRepository minigameCompletionRepository
     ) {
         this.accountService = accountService;
         this.showcaseRepository = showcaseRepository;
@@ -81,6 +88,7 @@ public class AchievementService {
         this.topicResultRepository = topicResultRepository;
         this.dailyLearningActivityRepository = dailyLearningActivityRepository;
         this.mistakeNotebookEntryRepository = mistakeNotebookEntryRepository;
+        this.minigameCompletionRepository = minigameCompletionRepository;
     }
 
     @Transactional(readOnly = true)
@@ -168,7 +176,8 @@ public class AchievementService {
                 .findByUser_IdOrderByResolvedAscLastMistakeAtDesc(userId).stream()
                 .filter(entry -> entry.isResolved())
                 .count();
-        return new Stats(lessons, correctAnswers, tests, perfectTests, longestStreak, resolvedMistakes);
+        long games = minigameCompletionRepository.countByUser_Id(userId);
+        return new Stats(lessons, correctAnswers, tests, perfectTests, longestStreak, resolvedMistakes, games);
     }
 
     private long longestStreak(List<DailyLearningActivityEntity> activities) {
@@ -223,7 +232,8 @@ public class AchievementService {
             long tests,
             long perfectTests,
             long longestStreak,
-            long resolvedMistakes
+            long resolvedMistakes,
+            long games
     ) {
     }
 }

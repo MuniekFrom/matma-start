@@ -1,0 +1,1 @@
+package pl.matematykapodstawowka.minigame; public record MinigameCompletionResponse(String gameId,boolean newlyCompleted,long completedGames){}

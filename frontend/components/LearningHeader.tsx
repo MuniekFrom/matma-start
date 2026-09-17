@@ -64,6 +64,7 @@ export function LearningHeader() {
           <Link href="/diagnoza">Diagnoza</Link>
           <Link href="/pomoc-zadanie">Pomoc z zadaniem</Link>
           {user && <Link href="/zeszyt-bledow">Zeszyt błędów</Link>}
+          <Link href="/minigry">Minigry</Link>
           <Link href="/laboratorium">Laboratorium</Link>
           <Link href="/aplikacja">Pobierz aplikację</Link>
           <Link href="/#metoda">Jak się uczymy</Link>
@@ -130,6 +131,7 @@ export function LearningHeader() {
             <Link href="/diagnoza" onClick={closeMobileMenu}>Diagnoza</Link>
             <Link href="/pomoc-zadanie" onClick={closeMobileMenu}>Pomoc z zadaniem</Link>
             {user && <Link href="/zeszyt-bledow" onClick={closeMobileMenu}>Zeszyt błędów</Link>}
+            <Link href="/minigry" onClick={closeMobileMenu}>Minigry</Link>
             <Link href="/laboratorium" onClick={closeMobileMenu}>Laboratorium</Link>
             <Link href="/aplikacja" onClick={closeMobileMenu}>Pobierz aplikację</Link>
             <Link href="/#metoda" onClick={closeMobileMenu}>Jak się uczymy</Link>
