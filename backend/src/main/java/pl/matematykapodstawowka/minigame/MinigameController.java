@@ -1,1 +1,28 @@
-package pl.matematykapodstawowka.minigame; import org.springframework.security.core.Authentication; import org.springframework.web.bind.annotation.*; @RestController @RequestMapping("/api/minigames") public class MinigameController { private final MinigameService service; public MinigameController(MinigameService service){this.service=service;} @PostMapping("/{gameId}/complete") public MinigameCompletionResponse complete(Authentication auth,@PathVariable String gameId){return service.complete(auth,gameId);} }
+package pl.matematykapodstawowka.minigame;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/minigames")
+public class MinigameController {
+    private final MinigameService service;
+
+    public MinigameController(MinigameService service) {
+        this.service = service;
+    }
+
+    @PostMapping("/{gameId}/complete")
+    public MinigameCompletionResponse complete(Authentication auth, @PathVariable String gameId,
+                                                @RequestBody(required = false) MinigameCompletionRequest request) {
+        return service.complete(auth, gameId, request == null ? null : request.answers());
+    }
+
+    public record MinigameCompletionRequest(List<String> answers) {}
+}

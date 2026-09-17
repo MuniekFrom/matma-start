@@ -1,3 +1,39 @@
 "use client";
-import Link from "next/link"; import {useState} from "react"; import {LearningHeader} from "../../components/LearningHeader"; import {useAuth} from "../../components/AuthContext"; import {api} from "../../lib/api"; import {ResultHunter} from "../../components/ResultHunter";
-export default function Minigry(){const{user}=useAuth();const[t,setT]=useState(0);const[o,setO]=useState(0);const[done,setDone]=useState(false);const n=t*10+o; async function finish(){if(!user){setDone(true);return;} await api('/api/minigames/PLACE_VALUE_BUILDER/complete',{method:'POST'});setDone(true);} return <main className="edu-app"><LearningHeader/><section className="edu-container" style={{paddingTop:48,paddingBottom:80}}><span className="edu-eyebrow">Minigry matematyczne</span><h1>Graj, ucz się i zdobywaj medale</h1><p>Każda ukończona minigra może odblokować medal w Twojej kolekcji.</p><section className="edu-number-builder" style={{marginTop:28}}><header><span>Minigra 01</span><h2>Zbuduj liczbę 110</h2><p>Dodaj 10 dziesiątek i 10 jedności. Kliknięcie kafelka je usuwa.</p></header><div className="edu-builder-shelves"><div><div className="edu-builder-shelf-title"><strong>Dziesiątki: {t}</strong><button disabled={t===10||done} onClick={()=>setT(t+1)}>+ Dodaj</button></div><div className="edu-builder-tiles">{Array.from({length:t},(_,i)=><button className="edu-builder-tile ten" onClick={()=>!done&&setT(t-1)} key={i}>10</button>)}</div></div><div><div className="edu-builder-shelf-title"><strong>Jedności: {o}</strong><button disabled={o===10||done} onClick={()=>setO(o+1)}>+ Dodaj</button></div><div className="edu-builder-tiles">{Array.from({length:o},(_,i)=><button className="edu-builder-tile one" onClick={()=>!done&&setO(o-1)} key={i}/>)}</div></div></div><div className="edu-builder-result"><small>Twoja liczba</small><strong>{n}</strong><p>{t} dziesiątek + {o} jedności = {n}</p></div>{n===110&&!done&&<button className="edu-button edu-button-primary" style={{marginTop:18}} onClick={finish}>Ukończ minigrę i odbierz medal ★</button>}{done&&<div className="edu-tens-ones-feedback success" style={{marginTop:18}}><strong>Minigra ukończona!</strong><p>{user?'Pierwszy medal z serii Mistrz minigier znajdziesz w swojej kolekcji.':'Zaloguj się, aby zapisać medal na swoim koncie.'}</p><Link href="/medale">Otwórz medale →</Link></div>}</section><ResultHunter/></section></main>}
+
+import { useState } from "react";
+import { LearningHeader } from "../../components/LearningHeader";
+import { ResultHunter } from "../../components/ResultHunter";
+import { MoreMinigames, MinigameCompletion } from "../../components/MoreMinigames";
+
+export default function Minigry() {
+  const [run, setRun] = useState(0);
+  return <main className="edu-app"><LearningHeader/><section className="edu-container" style={{ paddingTop: 48, paddingBottom: 80 }}>
+    <span className="edu-eyebrow">Minigry matematyczne</span>
+    <h1>Graj, ucz się i zdobywaj medale</h1>
+    <p>Ukończ minigry, aby rozwijać swoją kolekcję medali.</p>
+    <PlaceValueGame key={run} onAgain={() => setRun(value => value + 1)} />
+    <ResultHunter />
+    <MoreMinigames />
+  </section></main>;
+}
+
+function PlaceValueGame({ onAgain }: { onAgain: () => void }) {
+  const [tens, setTens] = useState(0);
+  const [ones, setOnes] = useState(0);
+  const [done, setDone] = useState(false);
+  const number = tens * 10 + ones;
+  return <section className="edu-number-builder" style={{ marginTop: 28 }} aria-label="Zbuduj liczbę 110">
+    <header><span>Minigra 01</span><h2>Zbuduj liczbę 110</h2><p>Dodaj 10 dziesiątek i 10 jedności. Kliknięcie kafelka je usuwa.</p></header>
+    <div className="edu-builder-shelves">
+      <div><div className="edu-builder-shelf-title"><strong>Dziesiątki: {tens}</strong><button disabled={tens === 10 || done} onClick={() => setTens(tens + 1)}>+ Dodaj</button></div>
+        <div className="edu-builder-tiles">{Array.from({ length: tens }, (_, index) => <button aria-label={"Usuń dziesiątkę " + (index + 1)} className="edu-builder-tile ten" onClick={() => setTens(tens - 1)} disabled={done} key={index}>10</button>)}</div>
+      </div>
+      <div><div className="edu-builder-shelf-title"><strong>Jedności: {ones}</strong><button disabled={ones === 10 || done} onClick={() => setOnes(ones + 1)}>+ Dodaj</button></div>
+        <div className="edu-builder-tiles">{Array.from({ length: ones }, (_, index) => <button aria-label={"Usuń jedność " + (index + 1)} className="edu-builder-tile one" onClick={() => setOnes(ones - 1)} disabled={done} key={index}/>)}</div>
+      </div>
+    </div>
+    <div className="edu-builder-result"><small>Twoja liczba</small><strong>{number}</strong><p>{tens} dziesiątek + {ones} jedności = {number}</p></div>
+    {number === 110 && !done && <button className="edu-button edu-button-primary" style={{ marginTop: 18 }} onClick={() => setDone(true)}>Sprawdź liczbę 110</button>}
+    {done && <MinigameCompletion id="PLACE_VALUE_BUILDER" answers={[String(tens), String(ones)]} onAgain={onAgain} />}
+  </section>;
+}

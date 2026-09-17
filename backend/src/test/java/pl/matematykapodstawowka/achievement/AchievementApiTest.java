@@ -72,7 +72,7 @@ class AchievementApiTest {
 
         mockMvc.perform(get("/api/achievements").session(session))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalCount").value(24))
+                .andExpect(jsonPath("$.totalCount").value(28))
                 .andExpect(jsonPath("$.earnedCount").value(0))
                 .andExpect(jsonPath("$.selectionLimit").value(3))
                 .andExpect(jsonPath("$.achievements[*].tier").value(hasItem("DIAMOND")));

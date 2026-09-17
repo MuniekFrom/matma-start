@@ -73,7 +73,7 @@ export default function MedalsPage() {
         <div className="edu-container edu-achievement-hero-inner">
           <div><span>Twoja kolekcja osiągnięć</span><h1>Medale, które pokazują <em>prawdziwy postęp.</em></h1><p>Zdobywaj kolejne poziomy za lekcje, odpowiedzi, testy, systematyczność i poprawianie błędów.</p></div>
           <aside>
-            <div className="edu-achievement-ring" style={ringStyle}><strong>{collection?.earnedCount ?? 0}</strong><span>z {collection?.totalCount ?? 24}</span></div>
+            <div className="edu-achievement-ring" style={ringStyle}><strong>{collection?.earnedCount ?? 0}</strong><span>z {collection?.totalCount ?? 28}</span></div>
             <div><small>Ukończenie kolekcji</small><strong>{collection?.collectionProgressPercent ?? 0}%</strong><p>Każdy poziom jest osobnym medalem.</p></div>
           </aside>
         </div>
@@ -105,7 +105,7 @@ export default function MedalsPage() {
         <div className="edu-achievement-series-list">
           {series.map((group) => (
             <section className="edu-achievement-series" key={group.id}>
-              <header><div><span>{group.medals[0]?.icon}</span><div><small>Seria medali</small><h3>{group.title}</h3></div></div><b>{collection.achievements.filter((medal) => medal.series === group.id && medal.earned).length}/4</b></header>
+              <header><div><span>{group.medals[0]?.icon}</span><div><small>Seria medali</small><h3>{group.title}</h3></div></div><b>{collection?.achievements.filter((medal) => medal.series === group.id && medal.earned).length ?? 0}/4</b></header>
               <div className="edu-achievement-grid">
                 {group.medals.map((medal) => (
                   <article className={`edu-achievement-card tier-${medal.tier.toLowerCase()} ${medal.earned ? "is-earned" : "is-locked"} ${medal.selected ? "is-selected" : ""}`} key={medal.id}>
