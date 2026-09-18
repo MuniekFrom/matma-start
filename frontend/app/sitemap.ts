@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSeoIndex } from "../lib/curriculum-seo";
 import { getSiteUrl } from "../lib/site-url";
+import { maturaGrades, maturaLessons } from "../lib/matura-curriculum";
 
 const publicPages = ["", "/diagnoza", "/laboratorium", "/aplikacja", "/polityka-prywatnosci", "/regulamin"];
 
@@ -31,6 +32,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...pages, ...gradePages, ...topicPages, ...lessonPages];
+  const maturaPages: MetadataRoute.Sitemap = [
+    { url: siteUrl + "/matura", changeFrequency: "monthly", priority: 0.8 },
+    ...maturaGrades.map((grade) => ({ url: siteUrl + "/matura/klasa/" + grade, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...maturaLessons.map((lesson) => ({ url: siteUrl + "/matura/lekcja/" + lesson.slug, changeFrequency: "monthly" as const, priority: 0.65 })),
+  ];
+  return [...pages, ...gradePages, ...topicPages, ...lessonPages, ...maturaPages];
 }
 

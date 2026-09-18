@@ -116,6 +116,12 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="edu-matura-promo" aria-labelledby="matura-promo-heading">
+        <div className="edu-container edu-matura-promo-inner">
+          <div><span>Nowość · liceum</span><h2 id="matura-promo-heading">Matma Start Matura</h2><p>Klasy 1–4, poziom podstawowy i fioletowo oznaczone rozszerzenie. Krótkie lekcje, rozwiązane przykłady i pytania do przećwiczenia.</p><div><b>Podstawa</b><b>Rozszerzenie</b></div></div>
+          <Link href="/matura">Odkryj ścieżkę maturalną <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
       <section className="edu-home-promise">
         <div className="edu-container edu-promise-grid">
           <div><span className="edu-eyebrow light"><i /> Bez stresu</span><h2>Błąd to informacja,<br />nie porażka.</h2></div>

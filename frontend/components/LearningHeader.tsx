@@ -61,6 +61,7 @@ export function LearningHeader() {
           {user && <Link href="/mapa-postepu">Mapa postępu</Link>}
           {user && <Link href="/medale">Medale</Link>}
           <Link href="/#klasy">Klasy 1–8</Link>
+          <Link href="/matura">Matma Start Matura</Link>
           <Link href="/diagnoza">Diagnoza</Link>
           <Link href="/pomoc-zadanie">Pomoc z zadaniem</Link>
           {user && <Link href="/zeszyt-bledow">Zeszyt błędów</Link>}
@@ -128,6 +129,7 @@ export function LearningHeader() {
             {user && <Link href="/medale" onClick={closeMobileMenu}>Medale</Link>}
             {user && <Link href="/punkty" onClick={closeMobileMenu}>Punkty i poziom</Link>}
             <Link href="/#klasy" onClick={closeMobileMenu}>Klasy 1–8</Link>
+            <Link href="/matura" onClick={closeMobileMenu}>Matma Start Matura</Link>
             <Link href="/diagnoza" onClick={closeMobileMenu}>Diagnoza</Link>
             <Link href="/pomoc-zadanie" onClick={closeMobileMenu}>Pomoc z zadaniem</Link>
             {user && <Link href="/zeszyt-bledow" onClick={closeMobileMenu}>Zeszyt błędów</Link>}

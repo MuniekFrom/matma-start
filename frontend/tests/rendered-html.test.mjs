@@ -197,6 +197,8 @@ test("serves robots.txt and sitemap.xml", async () => {
   assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}\\/klasa\\/4<\\/loc>`, "i"));
   assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}\\/dzial\\/g4-fractions<\\/loc>`, "i"));
   assert.match(sitemap, new RegExp(`<loc>${escaped(normalizedTestSiteUrl)}\\/lekcja\\/l4-fractions-basics<\\/loc>`, "i"));
+  assert.match(sitemap, /\/matura\/klasa\/4/);
+  assert.match(sitemap, /\/matura\/lekcja\/wartosc-bezwzgledna/);
 });
 
 test("renders unique metadata and educational structured data for detail routes", async () => {
@@ -442,3 +444,28 @@ test("renders the install page and includes a complete PWA package", async () =>
 });
 
 
+
+test("renders all matura paths with clear level labels and canonical metadata", async () => {
+  const landing = await renderPath("/matura");
+  assert.equal(landing.status, 200);
+  const landingHtml = await landing.text();
+  assert.match(landingHtml, /Matma Start Matura/);
+  for (const grade of [1, 2, 3, 4]) {
+    assert.match(landingHtml, new RegExp(`href="/matura/klasa/${grade}#podstawa"`));
+    const response = await renderPath(`/matura/klasa/${grade}`);
+    assert.equal(response.status, 200, `Klasa ${grade}`);
+    const html = await response.text();
+    assert.match(html, /Poziom podstawowy/);
+    assert.match(html, /Poziom rozszerzony/);
+    assert.match(html, new RegExp(`rel="canonical"[^>]+href="${escaped(normalizedTestSiteUrl)}/matura/klasa/${grade}"`));
+  }
+
+  const lesson = await renderPath("/matura/lekcja/wartosc-bezwzgledna");
+  assert.equal(lesson.status, 200);
+  const lessonHtml = await lesson.text();
+  assert.match(lessonHtml, /Równania z wartością bezwzględną/);
+  assert.match(lessonHtml, /Rozszerzenie/);
+  assert.match(lessonHtml, /Przykład krok po kroku/);
+  assert.match(lessonHtml, /Sprawdź się/);
+  assert.match(lessonHtml, new RegExp(`rel="canonical"[^>]+href="${escaped(normalizedTestSiteUrl)}/matura/lekcja/wartosc-bezwzgledna"`));
+});

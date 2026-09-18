@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+
+test("matura offers four grades with distinct basic and extended paths", async ({ page }) => {
+  await page.goto("/matura");
+  await expect(page.getByRole("heading", { name: "Matma Start Matura" })).toBeVisible();
+  for (const grade of [1, 2, 3, 4]) {
+    await expect(page.locator(`a[href="/matura/klasa/${grade}#podstawa"]`)).toBeVisible();
+    await expect(page.locator(`a[href="/matura/klasa/${grade}#rozszerzenie"]`)).toBeVisible();
+  }
+  for (const grade of [1, 2, 3, 4]) {
+    await page.goto(`/matura/klasa/${grade}`);
+    await expect(page.locator("#podstawa a[href^='/matura/lekcja/']")).toHaveCount(5);
+    await expect(page.locator("#rozszerzenie a[href^='/matura/lekcja/']")).toHaveCount(3);
+    await expect(page.locator("#rozszerzenie").getByRole("heading", { name: "Rozszerzenie" })).toBeVisible();
+  }
+});
+
+test("an extended lesson explains the answer and lets the student retry", async ({ page }) => {
+  await page.goto("/matura/lekcja/wartosc-bezwzgledna");
+  await expect(page.getByRole("heading", { name: "Równania z wartością bezwzględną" })).toBeVisible();
+  await expect(page.getByText("Rozszerzenie", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sprawdź się" })).toBeVisible();
+  await page.getByRole("button", { name: "x = 2 lub x = 6" }).click();
+  await expect(page.getByRole("status")).toContainText("Jeszcze nie");
+  await page.getByRole("button", { name: "x = −2 lub x = 6" }).click();
+  await expect(page.getByRole("status")).toContainText("Dobrze!");
+  await expect(page.getByRole("status")).toContainText("x − 2 = 4");
+});
+
+test("matura landing and class pages fit an iPhone-sized screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/matura", "/matura/klasa/1", "/matura/lekcja/wartosc-bezwzgledna"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).toBeVisible();
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth, `${path} has horizontal overflow`).toBeLessThanOrEqual(390);
+  }
+});
