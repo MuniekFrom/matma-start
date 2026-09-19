@@ -1,4 +1,10 @@
+import { expandedMaturaLessons } from "./matura-expanded-curriculum.ts";
+import { extraMaturaPractices } from "./matura-practice-banks.ts";
+
 export type MaturaLevel = "podstawa" | "rozszerzenie";
+
+export type MaturaPractice = { question: string; options: string[]; answer: string; explanation: string };
+export type PracticeTuple = [string, string[], string, string];
 
 export type MaturaLesson = {
   slug: string;
@@ -8,21 +14,22 @@ export type MaturaLesson = {
   intro: string;
   rule: string;
   example: { task: string; steps: string[]; answer: string };
-  practice: { question: string; options: string[]; answer: string; explanation: string };
+  practices: MaturaPractice[];
 };
 
 function lesson(
   grade: MaturaLesson["grade"], level: MaturaLevel, slug: string, title: string, intro: string, rule: string,
-  example: [string, string, string, string], practice: [string, string[], string, string],
+  example: [string, string, string, string], practice: PracticeTuple,
 ): MaturaLesson {
+  const practiceTuples = [practice, ...(extraMaturaPractices[slug] ?? [])];
   return {
     grade, level, slug, title, intro, rule,
     example: { task: example[0], steps: [example[1], example[2]], answer: example[3] },
-    practice: { question: practice[0], options: practice[1], answer: practice[2], explanation: practice[3] },
+    practices: practiceTuples.map(([question, options, answer, explanation]) => ({ question, options, answer, explanation })),
   };
 }
 
-export const maturaLessons: MaturaLesson[] = [
+const coreMaturaLessons: MaturaLesson[] = [
   lesson(1, "podstawa", "przedzialy-liczbowe", "Przedziały liczbowe",
     "Zapisuj nierówności jako przedziały i szukaj ich części wspólnej.",
     "Część wspólna zawiera tylko liczby należące do obu przedziałów. Nawias kwadratowy oznacza, że koniec należy do zbioru.",
@@ -187,6 +194,8 @@ export const maturaLessons: MaturaLesson[] = [
     ["Dla f(x) = x³ − 2x oblicz f′(2).", "f′(x) = 3x² − 2.", "f′(2) = 3 · 4 − 2 = 10.", "10"],
     ["Dla f(x) = x² + 3x ile wynosi f′(2)?", ["5", "7", "10"], "7", "f′(x) = 2x + 3, więc f′(2) = 7."]),
 ];
+
+export const maturaLessons: MaturaLesson[] = [...coreMaturaLessons, ...expandedMaturaLessons];
 
 export const maturaGrades = [1, 2, 3, 4] as const;
 

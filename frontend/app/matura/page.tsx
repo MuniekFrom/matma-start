@@ -30,7 +30,7 @@ export default function MaturaHome() {
         <div>
           <span className={styles.kicker}>Nowa ścieżka nauki</span>
           <h1>Matma Start<br /><em>Matura.</em></h1>
-          <p className={styles.heroLead}>Matematyka w liceum nie musi być zbiorem niezrozumiałych wzorów. Wybierz klasę, przejdź od wyjaśnienia do przykładu i sprawdź się w krótkim zadaniu.</p>
+          <p className={styles.heroLead}>Matematyka w liceum nie musi być zbiorem niezrozumiałych wzorów. Wybierz klasę, przejdź od wyjaśnienia do przykładu i sprawdź się w serii krótkich ćwiczeń.</p>
           <div className={styles.heroActions}>
             <Link className={styles.primaryLink} href="#klasy-matura">Wybierz klasę <span aria-hidden="true">→</span></Link>
             <Link className={styles.secondaryLink} href="#jak-sie-uczyc">Jak działa ścieżka?</Link>
@@ -70,10 +70,10 @@ export default function MaturaHome() {
       <div className={styles.container}>
         <div className={styles.sectionHeader}>
           <div><span className={styles.eyebrow}>Zacznij spokojnie</span><h2>Jedna metoda w każdej lekcji</h2></div>
-          <p>{maturaLessons.length} lekcje na start. Każda zawiera zasadę, rozwiązany przykład i pytanie, które możesz poprawiać bez limitu.</p>
+          <p>{maturaLessons.length} lekcje na start. Każda zawiera zasadę, rozwiązany przykład i 3 ćwiczenia, które możesz poprawiać bez limitu.</p>
         </div>
         <div className={styles.lessonGrid}>
-          <div className={styles.ruleCard}><span className={styles.levelBadge}>Podstawa</span><h2>Najpierw zrozumiesz regułę</h2><p>Widzisz krótki opis, a potem konkretne przekształcenia na przykładzie. Zadanie sprawdza właśnie tę umiejętność.</p></div>
+          <div className={styles.ruleCard}><span className={styles.levelBadge}>Podstawa</span><h2>Najpierw zrozumiesz regułę</h2><p>Widzisz krótki opis, a potem konkretne przekształcenia na przykładzie. Trzy różne ćwiczenia sprawdzają tę umiejętność krok po kroku.</p></div>
           <div className={styles.ruleCard} style={{ borderTopColor: "#8456d5" }}><span className={styles.levelBadge + " " + styles.extendedBadge}>Rozszerzenie</span><h2>Potem wejdziesz głębiej</h2><p>Fioletowa oprawa i stały napis „Rozszerzenie” pomagają odróżnić dodatkowy zakres na liście i wewnątrz lekcji.</p></div>
         </div>
       </div>

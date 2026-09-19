@@ -9,10 +9,12 @@ test("matura offers four grades with distinct basic and extended paths", async (
   }
   for (const grade of [1, 2, 3, 4]) {
     await page.goto(`/matura/klasa/${grade}`);
-    await expect(page.locator("#podstawa a[href^='/matura/lekcja/']")).toHaveCount(5);
-    await expect(page.locator("#rozszerzenie a[href^='/matura/lekcja/']")).toHaveCount(3);
+    await expect(page.locator("#podstawa a[href^='/matura/lekcja/']")).toHaveCount(10);
+    await expect(page.locator("#rozszerzenie a[href^='/matura/lekcja/']")).toHaveCount(6);
     await expect(page.locator("#rozszerzenie").getByRole("heading", { name: "Rozszerzenie" })).toBeVisible();
-  }
+  }  await page.goto("/matura/lekcja/twierdzenie-bayesa");
+  await expect(page.getByRole("heading", { name: "Twierdzenie Bayesa" })).toBeVisible();
+  await expect(page.getByText("1 z 3", { exact: true })).toBeVisible();
 });
 
 test("an extended lesson explains the answer and lets the student retry", async ({ page }) => {
@@ -25,6 +27,13 @@ test("an extended lesson explains the answer and lets the student retry", async 
   await page.getByRole("button", { name: "x = −2 lub x = 6" }).click();
   await expect(page.getByRole("status")).toContainText("Dobrze!");
   await expect(page.getByRole("status")).toContainText("x − 2 = 4");
+  await page.getByRole("button", { name: "Następne ćwiczenie" }).click();
+  await expect(page.getByText("2 z 3", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "x = −4 lub x = 4" }).click();
+  await page.getByRole("button", { name: "Następne ćwiczenie" }).click();
+  await expect(page.getByText("3 z 3", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "0", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Ukończono wszystkie ćwiczenia");
 });
 
 test("matura landing and class pages fit an iPhone-sized screen", async ({ page }) => {

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const level = lesson.level === "rozszerzenie" ? "rozszerzenie" : "podstawa";
   return {
     title: lesson.title + " — klasa " + lesson.grade + ", " + level + " | Matma Start Matura",
-    description: lesson.intro + " Wyjaśnienie, przykład krok po kroku i ćwiczenie.",
+    description: lesson.intro + " Wyjaśnienie, przykład krok po kroku i zestaw ćwiczeń.",
     alternates: { canonical: siteUrl + "/matura/lekcja/" + lesson.slug },
   };
 }
@@ -46,7 +46,7 @@ export default async function MaturaLessonPage({ params }: Props) {
         <h1>{lesson.title}</h1>
         <p>{lesson.intro}</p>
       </header>
-      <p className={styles.detailSummary}>Najpierw poznaj zasadę, potem prześledź dwa kroki przykładu i rozwiąż zadanie samodzielnie.</p>
+      <p className={styles.detailSummary}>Najpierw poznaj zasadę, potem prześledź dwa kroki przykładu i rozwiąż trzy różne ćwiczenia samodzielnie.</p>
       <div className={styles.contentGrid}>
         <section className={styles.ruleCard}>
           <span className={styles.levelBadge + (extended ? " " + styles.extendedBadge : "")}>{extended ? "Rozszerzenie" : "Podstawa"}</span>
@@ -60,7 +60,7 @@ export default async function MaturaLessonPage({ params }: Props) {
           <div className={styles.answer}>Odpowiedź: {lesson.example.answer}</div>
         </section>
       </div>
-      <MaturaPractice practice={lesson.practice} />
+      <MaturaPractice practices={lesson.practices} />
       <nav className={styles.nextNav} aria-label="Dalsza nauka">
         <Link href={"/matura/klasa/" + lesson.grade + "#" + lesson.level}>← Lekcje klasy {lesson.grade}</Link>
         {next && <Link href={"/matura/lekcja/" + next.slug}>Następna lekcja: {next.title} →</Link>}

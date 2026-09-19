@@ -37,6 +37,7 @@ function LevelSection({ grade, level }: { grade: number; level: MaturaLevel }) {
         <span className={styles.lessonIndex}>{extended ? "ROZSZERZENIE" : "PODSTAWA"} · {String(index + 1).padStart(2, "0")}</span>
         <h3>{lesson.title}</h3>
         <p>{lesson.intro}</p>
+        <span className={styles.lessonMeta}>{lesson.practices.length} ćwiczenia</span>
         <span className={styles.lessonArrow} aria-hidden="true">→</span>
       </Link>)}
     </div>
@@ -54,7 +55,7 @@ export default async function MaturaGrade({ params }: Props) {
       <header className={styles.pathHero}>
         <span className={styles.kicker}>Ścieżka dla liceum</span>
         <h1>Matematyka · klasa {number}</h1>
-        <p>Zacznij od podstawy albo wybierz fioletowo oznaczone rozszerzenie. Każdy temat ma rozwiązany przykład i pytanie do samodzielnego sprawdzenia.</p>
+        <p>Zacznij od podstawy albo wybierz fioletowo oznaczone rozszerzenie. Każdy temat ma rozwiązany przykład i trzy ćwiczenia do samodzielnego sprawdzenia.</p>
       </header>
       <LevelSection grade={number} level="podstawa" />
       <LevelSection grade={number} level="rozszerzenie" />

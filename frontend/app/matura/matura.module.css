@@ -60,6 +60,8 @@
 .extendedCard .lessonIndex{color:#7547c4}
 .lessonCard h3{font-size:1.16rem;margin:14px 0 6px}
 .lessonCard p{color:var(--matura-muted);line-height:1.55;margin:0 22px 14px 0}
+.lessonMeta{background:#edf7f6;border-radius:99px;color:#087d78;display:inline-block;font-size:.7rem;font-weight:850;margin-top:6px;padding:5px 9px}
+.extendedCard .lessonMeta{background:#eee7fb;color:#6741b5}
 .lessonArrow{bottom:19px;color:#0b7c78;font-weight:900;position:absolute;right:21px}
 .extendedCard .lessonArrow{color:#7547c4}
 .levelBadge{background:#e2f5f1;border-radius:99px;color:#087d78;display:inline-block;font-size:.7rem;font-weight:900;letter-spacing:.04em;padding:6px 10px;text-transform:uppercase}
@@ -79,6 +81,12 @@
 .answer{background:#e8f7f1;border-radius:9px;color:#116858;display:inline-block;font-weight:900;margin-top:5px;padding:10px 14px}
 .exerciseCard{margin-top:20px}
 .exerciseCard h2{margin:3px 0 8px}
+.exerciseTop{align-items:center;display:flex;gap:18px;justify-content:space-between}
+.exerciseTop strong{background:#edf3fb;border-radius:99px;color:#345574;font-size:.78rem;padding:7px 11px;white-space:nowrap}
+.exerciseProgress{background:#e5ebf3;border-radius:99px;height:7px;margin:14px 0 24px;overflow:hidden}
+.exerciseProgress span{background:linear-gradient(90deg,#18a494,#56cdb9);border-radius:inherit;display:block;height:100%;transition:width .25s ease}
+.extendedDetail .exerciseProgress span{background:linear-gradient(90deg,#7750ca,#a685e7)}
+.exerciseQuestion{font-size:1.05rem;font-weight:750}
 .options{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
 .option{background:#f3f7fc;border:1px solid #c9d7e7;border-radius:12px;color:#223b5a;cursor:pointer;font-weight:800;min-height:60px;padding:12px;text-align:center}
 .option:hover:not(:disabled){border-color:#2a827b;background:#eaf7f5}
@@ -87,6 +95,10 @@
 .option.incorrect{background:#fff0ee;border-color:#e17e78;color:#963f3b}
 .feedback{background:#fff6e8;border-radius:11px;color:#684b16;line-height:1.6;margin-top:16px;padding:15px}
 .feedback.success{background:#eaf7ef;color:#205e3e}
+.feedback p{margin:0}
+.nextExercise{background:#173d65;border:0;border-radius:9px;color:#fff;cursor:pointer;font-weight:850;margin-top:12px;padding:10px 14px}
+.nextExercise:hover{background:#245887}
+.completed{display:block;margin-top:10px}
 .nextNav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:24px 0 80px}
 .nextNav a{background:#fff;border:1px solid #d9e3ed;border-radius:10px;color:#205070;font-weight:800;padding:12px 16px}
 .nextNav a:hover{border-color:#7b9aba}
