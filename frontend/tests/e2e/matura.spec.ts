@@ -9,10 +9,13 @@ test("matura offers four grades with distinct basic and extended paths", async (
   }
   for (const grade of [1, 2, 3, 4]) {
     await page.goto(`/matura/klasa/${grade}`);
+    await expect(page.getByRole("heading", { name: `Spis treści klasy ${grade}` })).toBeVisible();
+    await expect(page.locator("section[aria-labelledby='toc-heading'] a[href^='#']")).toHaveCount(6);
     await expect(page.locator("#podstawa a[href^='/matura/lekcja/']")).toHaveCount(10);
     await expect(page.locator("#rozszerzenie a[href^='/matura/lekcja/']")).toHaveCount(6);
     await expect(page.locator("#rozszerzenie").getByRole("heading", { name: "Rozszerzenie" })).toBeVisible();
-  }  await page.goto("/matura/lekcja/twierdzenie-bayesa");
+  }
+  await page.goto("/matura/lekcja/twierdzenie-bayesa");
   await expect(page.getByRole("heading", { name: "Twierdzenie Bayesa" })).toBeVisible();
   await expect(page.getByText("1 z 3", { exact: true })).toBeVisible();
 });
