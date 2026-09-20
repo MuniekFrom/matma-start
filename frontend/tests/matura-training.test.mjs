@@ -4,6 +4,7 @@ import {
   availableTasks,
   domainsForLevel,
   initialMaturaState,
+  learningLessonsForLevel,
   maturaTaskBank,
   medalCollection,
   normalizeMaturaState,
@@ -25,6 +26,16 @@ test("training bank exposes every verified matura practice with valid metadata",
   }
   assert.equal(availableTasks("podstawa").length, 120);
   assert.equal(availableTasks("rozszerzenie").length, 192);
+  assert.equal(learningLessonsForLevel("podstawa").length, 40);
+  assert.equal(learningLessonsForLevel("rozszerzenie").length, 64);
+  for (const lesson of learningLessonsForLevel("rozszerzenie")) {
+    assert.ok(lesson.intro);
+    assert.ok(lesson.rule);
+    assert.ok(lesson.example.task);
+    assert.ok(lesson.example.steps.length >= 2);
+    assert.ok(lesson.example.answer);
+    assert.ok(lesson.chapterId);
+  }
 });
 
 test("diagnostic selection is deterministic and balanced across curriculum domains", () => {
@@ -65,8 +76,9 @@ test("persisted state is bounded and medals are derived from real activity", () 
     hintsUsed: 0,
     answeredAt: new Date(2026, 8, 20, 12, 0, index).toISOString(),
   }));
-  const normalized = normalizeMaturaState({ ...initial, attempts });
+  const normalized = normalizeMaturaState({ ...initial, attempts, learnedLessonSlugs: ["przedzialy-liczbowe", "nieistniejaca-lekcja"] });
   assert.equal(normalized.attempts.length, 600);
+  assert.deepEqual(normalized.learnedLessonSlugs, ["przedzialy-liczbowe"]);
   const medals = medalCollection(normalized);
   assert.equal(medals.find((medal) => medal.id === "start")?.earned, true);
   assert.equal(medals.find((medal) => medal.id === "diagnosis")?.earned, false);

@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getSiteUrl();
   return {
     title: "Trening maturalny — diagnoza, plan i arkusze | Matma Start",
-    description: "Osobisty plan nauki do matury z matematyki: diagnoza, codzienne zadania, arkusze, zeszyt błędów, wzory i analiza postępów.",
+    description: "Nauka do matury z matematyki krok po kroku: teoria, rozwiązane przykłady, diagnoza, codzienne zadania, arkusze, wzory i analiza postępów.",
     alternates: { canonical: siteUrl + "/matura/trening" },
   };
 }

@@ -11,8 +11,10 @@ import {
   domainsForLevel,
   formulaCards,
   initialMaturaState,
+  learningLessonsForLevel,
   localDate,
   medalCollection,
+  maturaTaskBank,
   mistakeCategoryLabels,
   nextReviewDate,
   normalizeMaturaState,
@@ -24,6 +26,7 @@ import {
   todayPlan,
   weakestChapters,
   type MaturaAttempt,
+  type MaturaLearningLesson,
   type MaturaTask,
   type MaturaTrainingMode,
   type MaturaTrainingState,
@@ -31,7 +34,7 @@ import {
 } from "../../../lib/matura-training";
 import styles from "./training.module.css";
 
-type Tab = "start" | "diagnoza" | "plan" | "arkusz" | "zestawy" | "bledy" | "wzory";
+type Tab = "start" | "nauka" | "diagnoza" | "plan" | "arkusz" | "zestawy" | "bledy" | "wzory";
 type SyncResponse = { stateJson: string; updatedAt: string };
 const STORAGE_KEY = "matmastart:matura-training-v1";
 const emptySubscribe = () => () => {};
@@ -139,7 +142,7 @@ export function MaturaTrainer() {
     <header className={styles.trainerHero}>
       <div className={styles.container}>
         <div className={styles.trainerHeroTop}>
-          <div><span className={styles.kicker}>Centrum przygotowań</span><h1>Twój trening<br /><em>do matury.</em></h1><p>Diagnoza, plan dnia, arkusze, powtórki błędów i karta wzorów w jednym miejscu.</p></div>
+          <div><span className={styles.kicker}>Centrum przygotowań</span><h1>Twój trening<br /><em>do matury.</em></h1><p>Lekcje krok po kroku, diagnoza, plan dnia, arkusze, powtórki błędów i karta wzorów w jednym miejscu.</p></div>
           <div className={styles.readinessDial} style={{ "--readiness": `${readiness * 3.6}deg` } as React.CSSProperties}><div><strong>{readiness}%</strong><span>gotowości</span></div></div>
         </div>
         <div className={styles.trainerStats}>
@@ -159,13 +162,14 @@ export function MaturaTrainer() {
         <span className={styles.syncStatus}>{user ? "☁ " : "⌂ "}{syncStatus}</span>
       </div>
       <nav className={styles.trainerNav} aria-label="Narzędzia maturalne">
-        {([ ["start", "Pulpit"], ["diagnoza", "Diagnoza"], ["plan", "Plan na dziś"], ["arkusz", "Arkusze"], ["zestawy", "Zestawy"], ["bledy", `Błędy ${openMistakes.length}`], ["wzory", "Wzory"] ] as [Tab, string][]).map(([id, label]) => <button key={id} type="button" className={tab === id ? styles.active : ""} onClick={() => { setTab(id); setSession(null); }}>{label}</button>)}
+        {([ ["start", "Pulpit"], ["nauka", "Nauka"], ["diagnoza", "Diagnoza"], ["plan", "Plan na dziś"], ["arkusz", "Arkusze"], ["zestawy", "Zestawy"], ["bledy", `Błędy ${openMistakes.length}`], ["wzory", "Wzory"] ] as [Tab, string][]).map(([id, label]) => <button key={id} type="button" className={tab === id ? styles.active : ""} onClick={() => { setTab(id); setSession(null); }}>{label}</button>)}
       </nav>
 
       {session ? <QuizSession key={`${session.mode}-${session.tasks.map((item) => item.id).join("-")}`} {...session} onBack={() => setSession(null)} onComplete={finishSession} /> : <>
         {tab === "start" && <Dashboard state={state} progress={progress} plan={plan} medals={medals} latestDiagnostic={latestDiagnostic?.percent} updateState={updateState} setTab={setTab} startSession={startSession} />}
+        {tab === "nauka" && <LearningView state={state} recommendedTasks={plan} updateState={updateState} startSession={startSession} />}
         {tab === "diagnoza" && <DiagnosticIntro state={state} latest={latestDiagnostic?.percent} start={() => startSession("diagnoza", selectBalancedTasks(state.level, state.level === "podstawa" ? 24 : 30, `diagnoza-${Date.now()}`), false, "Diagnoza maturalna")} />}
-        {tab === "plan" && <PlanView state={state} tasks={plan} start={() => startSession("plan", plan, true, "Plan na dziś")} updateState={updateState} />}
+        {tab === "plan" && <PlanView state={state} tasks={plan} start={() => startSession("plan", plan, true, "Plan na dziś")} updateState={updateState} setTab={setTab} />}
         {tab === "arkusz" && <ExamView state={state} startSession={startSession} />}
         {tab === "zestawy" && <SetsView state={state} startSession={startSession} />}
         {tab === "bledy" && <MistakesView state={state} updateState={updateState} startSession={startSession} />}
@@ -188,7 +192,13 @@ function Dashboard({ state, progress, plan, medals, latestDiagnostic, updateStat
   latestDiagnostic?: number; updateState: UpdateState; setTab: (tab: Tab) => void; startSession: StartSession;
 }) {
   const weakest = [...progress].sort((a, b) => a.mastery - b.mastery).slice(0, 6);
+  const learningTotal = learningLessonsForLevel(state.level).length;
+  const learned = learningLessonsForLevel(state.level).filter((lesson) => state.learnedLessonSlugs.includes(lesson.slug)).length;
   return <div className={styles.trainerContent}>
+    <section className={styles.learningPathBanner}>
+      <div><span>Najpierw zrozum, potem licz</span><h2>Nauka krok po kroku przed ćwiczeniami</h2><p>Każdy temat ma krótkie wyjaśnienie, najważniejszą regułę, rozwiązany przykład i dopiero na końcu zadania.</p></div>
+      <div className={styles.learningPathProgress}><strong>{learned}/{learningTotal}</strong><span>ukończonych lekcji</span><button type="button" onClick={() => setTab("nauka")}>{learned ? "Kontynuuj naukę" : "Zacznij naukę"} →</button></div>
+    </section>
     <section className={styles.actionGrid}>
       <article className={styles.todayCard}><span>Dzisiaj · {plan.length} zadań</span><h2>Krótki trening dobrany do Ciebie</h2><p>Najpierw wracamy do błędów, potem ćwiczymy najsłabsze działy i utrwalamy starszy materiał.</p><button type="button" onClick={() => startSession("plan", plan, true, "Plan na dziś")}>Rozpocznij plan <b>→</b></button></article>
       <article className={styles.diagnosticCard}><span>Diagnoza</span><h2>{latestDiagnostic == null ? "Sprawdź punkt startu" : `Ostatni wynik: ${latestDiagnostic}%`}</h2><p>Otrzymasz wynik każdego działu i konkretną kolejność dalszej nauki.</p><button type="button" onClick={() => setTab("diagnoza")}>{latestDiagnostic == null ? "Rozpocznij diagnozę" : "Powtórz diagnozę"} <b>→</b></button></article>
@@ -236,13 +246,66 @@ function ReasoningCard({ item, completed, onComplete }: { item: (typeof reasonin
   }
   return <details className={completed ? styles.done : ""}><summary><span>{completed ? "✓" : "?"}</span><div><strong>{item.title}</strong><small>{item.task}</small></div></summary><div className={styles.reasoningSelected}><strong>Twoja kolejność</strong>{selected.length ? <ol>{selected.map((index) => <li key={index}>{item.steps[index]}</li>)}</ol> : <p>Wybieraj kroki od pierwszego do ostatniego.</p>}</div><div className={styles.reasoningOptions}>{order.filter((index) => !selected.includes(index)).map((index) => <button type="button" key={index} onClick={() => choose(index)}>{item.steps[index]}</button>)}</div><div className={styles.reasoningActions}><button type="button" onClick={() => { setSelected([]); setMessage(""); }} disabled={!selected.length || completed}>Zacznij od nowa</button><button type="button" className={styles.reasoningCheck} onClick={check} disabled={selected.length !== item.steps.length || completed}>Sprawdź kolejność</button></div>{message && <p className={message.startsWith("Dobrze") ? styles.reasoningSuccess : styles.reasoningError} role="status">{message}</p>}</details>;
 }
+function LearningView({ state, recommendedTasks, updateState, startSession }: {
+  state: MaturaTrainingState; recommendedTasks: MaturaTask[]; updateState: UpdateState; startSession: StartSession;
+}) {
+  const lessons = learningLessonsForLevel(state.level);
+  const recommendedSlugs = new Set(recommendedTasks.map((task) => task.lessonSlug));
+  const [query, setQuery] = useState("");
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [revealedSteps, setRevealedSteps] = useState(0);
+  const selected = lessons.find((lesson) => lesson.slug === selectedSlug);
+  const learnedCount = lessons.filter((lesson) => state.learnedLessonSlugs.includes(lesson.slug)).length;
+
+  if (selected) {
+    const lessonTasks = maturaTaskBank.filter((task) => task.lessonSlug === selected.slug);
+    const learned = state.learnedLessonSlugs.includes(selected.slug);
+    const exampleComplete = revealedSteps >= selected.example.steps.length;
+    return <div className={styles.trainerContent}>
+      <button className={styles.studyBack} type="button" onClick={() => { setSelectedSlug(null); setRevealedSteps(0); }}>← Wróć do spisu nauki</button>
+      <section className={styles.studyHero}>
+        <div><span>Klasa {selected.grade} · {selected.level === "rozszerzenie" ? "Rozszerzenie" : "Poziom podstawowy"}</span><h2>{selected.title}</h2><p>{selected.intro}</p></div>
+        <div className={learned ? styles.lessonDone : styles.lessonInProgress}>{learned ? "✓ Lekcja poznana" : "1. Nauka · 2. Przykład · 3. Ćwiczenia"}</div>
+      </section>
+      <div className={styles.studyLayout}>
+        <article className={styles.conceptCard}>
+          <span>Najważniejsza zasada</span><h3>Co trzeba zrozumieć?</h3><p>{selected.rule}</p>
+          <div className={styles.studyTip}><strong>Jak o tym myśleć?</strong><p>{selected.intro}</p></div>
+          <div className={styles.studyTrap}><strong>Na co uważać?</strong><p>{selected.practices[0]?.explanation}</p></div>
+        </article>
+        <article className={styles.exampleCard}>
+          <span>Przykład rozwiązany krok po kroku</span><h3>{selected.example.task}</h3>
+          <ol>{selected.example.steps.slice(0, revealedSteps).map((step, index) => <li key={step}><b>Krok {index + 1}</b><p>{step}</p></li>)}</ol>
+          {!exampleComplete ? <button type="button" onClick={() => setRevealedSteps((value) => Math.min(selected.example.steps.length, value + 1))}>{revealedSteps ? "Pokaż kolejny krok" : "Pokaż pierwszy krok"} →</button> : <div className={styles.exampleAnswer}><span>Odpowiedź</span><strong>{selected.example.answer}</strong></div>}
+        </article>
+      </div>
+      <section className={styles.studyFinish}>
+        <div><span>Teraz sprawdź zrozumienie</span><h3>{lessonTasks.length} różne zadania z tego tematu</h3><p>Najpierw prześledź wszystkie kroki przykładu. Potem rozwiąż zadania samodzielnie, korzystając z podpowiedzi tylko wtedy, gdy ich potrzebujesz.</p></div>
+        <div className={styles.studyActions}>
+          <button type="button" disabled={!exampleComplete} className={styles.markLearned} onClick={() => updateState((current) => ({ ...current, learnedLessonSlugs: [...new Set([...current.learnedLessonSlugs, selected.slug])], activityDates: [...new Set([...current.activityDates, localDate(new Date())])].slice(-90) }))}>{learned ? "✓ Lekcja ukończona" : "Oznacz lekcję jako poznaną"}</button>
+          <button type="button" disabled={!exampleComplete || !lessonTasks.length} className={styles.startPractice} onClick={() => startSession("zestaw", lessonTasks, true, `Ćwiczenia: ${selected.title}`)}>Ćwicz ten temat →</button>
+          <Link href={`/matura/lekcja/${selected.slug}`}>Otwórz pełną stronę lekcji</Link>
+        </div>
+      </section>
+    </div>;
+  }
+
+  const visible = lessons
+    .filter((lesson) => `${lesson.title} ${lesson.chapterTitle} ${lesson.intro}`.toLowerCase().includes(query.trim().toLowerCase()))
+    .sort((a, b) => Number(recommendedSlugs.has(b.slug)) - Number(recommendedSlugs.has(a.slug)) || Number(state.learnedLessonSlugs.includes(a.slug)) - Number(state.learnedLessonSlugs.includes(b.slug)) || a.grade - b.grade);
+  return <div className={styles.trainerContent}>
+    <section className={styles.toolIntro}><span>Akademia maturalna</span><h2>Najpierw nauka, potem ćwiczenia</h2><p>Wybierz temat i przejdź przez krótką lekcję: wyjaśnienie, zasadę oraz przykład odsłaniany krok po kroku. Zadania pojawią się dopiero po części uczącej.</p><div className={styles.toolFacts}><div><strong>{learnedCount}/{lessons.length}</strong><span>poznanych lekcji</span></div><div><strong>{recommendedSlugs.size}</strong><span>polecane dziś</span></div><div><strong>3</strong><span>zadania po lekcji</span></div></div><input className={styles.formulaSearch} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Szukaj tematu lub działu…" /></section>
+    <div className={styles.learningGrid}>{visible.map((lesson: MaturaLearningLesson) => { const learned = state.learnedLessonSlugs.includes(lesson.slug); const recommended = recommendedSlugs.has(lesson.slug); return <article key={lesson.slug} className={learned ? styles.learnedCard : ""}><div><span>Klasa {lesson.grade} · {lesson.level === "rozszerzenie" ? "R" : "P"}</span>{recommended && <b>Polecane dziś</b>}</div><small>{lesson.chapterTitle}</small><h3>{lesson.title}</h3><p>{lesson.intro}</p><button type="button" onClick={() => { setSelectedSlug(lesson.slug); setRevealedSteps(0); }}>{learned ? "Powtórz lekcję" : "Rozpocznij naukę"} →</button>{learned && <i>✓ Poznane</i>}</article>; })}</div>
+    {!visible.length && <section className={styles.emptyTool}><span>⌕</span><h2>Nie znaleziono tematu</h2><p>Spróbuj wpisać nazwę działu, np. funkcje, ciągi albo geometria.</p></section>}
+  </div>;
+}
 function DiagnosticIntro({ state, latest, start }: { state: MaturaTrainingState; latest?: number; start: () => void }) {
   const count = state.level === "podstawa" ? 24 : 30;
   return <section className={styles.toolIntro}><span>Diagnoza maturalna</span><h2>Zobacz, co umiesz, a co wymaga pracy</h2><p>{count} pytań obejmuje wszystkie główne działy. Podczas diagnozy nie pokazujemy poprawnych odpowiedzi, aby raport był wiarygodny.</p><div className={styles.toolFacts}><div><strong>{count}</strong><span>pytań</span></div><div><strong>około {Math.ceil(count * 1.5)}</strong><span>minut</span></div><div><strong>{domainsForLevel(state.level).length}</strong><span>działów</span></div></div>{latest != null && <p className={styles.previousResult}>Ostatni wynik: <strong>{latest}%</strong></p>}<button className={styles.toolPrimary} type="button" onClick={start}>Rozpocznij diagnozę →</button></section>;
 }
 
-function PlanView({ state, tasks, start, updateState }: { state: MaturaTrainingState; tasks: MaturaTask[]; start: () => void; updateState: UpdateState }) {
-  return <div className={styles.trainerContent}><section className={styles.toolIntro}><span>Plan na dziś</span><h2>{tasks.length} zadań na około {tasks.length * 3} minut</h2><p>Zestaw jest stały przez cały dzień. Zawiera zaległe powtórki, słabe działy i jedno zadanie utrwalające.</p><button className={styles.toolPrimary} type="button" onClick={start}>Zacznij dzisiejszy trening →</button></section><div className={styles.planPreview}>{tasks.map((task, index) => <article key={task.id}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{task.lessonTitle}</strong><small>{task.chapterTitle} · {task.difficulty}</small></div><b>{task.points} pkt</b></article>)}</div><section className={styles.planModeNote}><strong>Aktywny tryb: {state.revisionMode}</strong><button type="button" onClick={() => updateState((current) => ({ ...current, revisionMode: "regular" }))}>Wróć do regularnego planu</button></section></div>;
+function PlanView({ state, tasks, start, updateState, setTab }: { state: MaturaTrainingState; tasks: MaturaTask[]; start: () => void; updateState: UpdateState; setTab: (tab: Tab) => void }) {
+  return <div className={styles.trainerContent}><section className={styles.toolIntro}><span>Plan na dziś</span><h2>{tasks.length} zadań na około {tasks.length * 3} minut</h2><p>Zestaw jest stały przez cały dzień. Zawiera zaległe powtórki, słabe działy i jedno zadanie utrwalające.</p><div className={styles.toolActions}><button className={styles.secondaryTool} type="button" onClick={() => setTab("nauka")}>Najpierw powtórz teorię</button><button className={styles.toolPrimary} type="button" onClick={start}>Zacznij dzisiejszy trening →</button></div></section><div className={styles.planPreview}>{tasks.map((task, index) => <article key={task.id}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{task.lessonTitle}</strong><small>{task.chapterTitle} · {task.difficulty}</small></div><b>{task.points} pkt</b></article>)}</div><section className={styles.planModeNote}><strong>Aktywny tryb: {state.revisionMode}</strong><button type="button" onClick={() => updateState((current) => ({ ...current, revisionMode: "regular" }))}>Wróć do regularnego planu</button></section></div>;
 }
 
 function ExamView({ state, startSession }: { state: MaturaTrainingState; startSession: StartSession }) {

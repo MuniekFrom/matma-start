@@ -1,4 +1,4 @@
-import { maturaLessons, type MaturaLevel } from "./matura-curriculum.ts";
+import { maturaLessons, type MaturaLesson, type MaturaLevel } from "./matura-curriculum.ts";
 import { maturaTableOfContents } from "./matura-table-of-contents.ts";
 
 export type MaturaTaskDifficulty = "łatwe" | "średnie" | "trudne";
@@ -75,6 +75,7 @@ export type MaturaTrainingState = {
   activityDates: string[];
   reasoningCompleted: string[];
   formulasMastered: string[];
+  learnedLessonSlugs: string[];
 };
 
 export type MaturaDomain = {
@@ -104,6 +105,18 @@ for (const grade of [1, 2, 3, 4] as const) {
       }
     }
   }
+}
+
+export type MaturaLearningLesson = MaturaLesson & { chapterId: string; chapterTitle: string };
+
+export const maturaLearningLessons: MaturaLearningLesson[] = maturaLessons.map((lesson) => {
+  const chapter = chapterByLesson.get(lesson.slug);
+  if (!chapter) throw new Error(`Lekcja ${lesson.slug} nie ma działu maturalnego.`);
+  return { ...lesson, chapterId: chapter.id, chapterTitle: chapter.title };
+});
+
+export function learningLessonsForLevel(level: MaturaLevel) {
+  return maturaLearningLessons.filter((lesson) => level === "rozszerzenie" || lesson.level === "podstawa");
 }
 
 export const maturaTaskBank: MaturaTask[] = maturaLessons.flatMap((lesson) => {
@@ -177,6 +190,7 @@ export function initialMaturaState(now = new Date()): MaturaTrainingState {
     activityDates: [],
     reasoningCompleted: [],
     formulasMastered: [],
+    learnedLessonSlugs: [],
   };
 }
 
@@ -203,6 +217,7 @@ export function normalizeMaturaState(value: unknown, now = new Date()): MaturaTr
     activityDates: Array.isArray(source.activityDates) ? [...new Set(source.activityDates)].slice(-90) : [],
     reasoningCompleted: Array.isArray(source.reasoningCompleted) ? [...new Set(source.reasoningCompleted)] : [],
     formulasMastered: Array.isArray(source.formulasMastered) ? [...new Set(source.formulasMastered)] : [],
+    learnedLessonSlugs: Array.isArray(source.learnedLessonSlugs) ? [...new Set(source.learnedLessonSlugs.filter((slug): slug is string => typeof slug === "string" && maturaLearningLessons.some((lesson) => lesson.slug === slug)))] : [],
   };
 }
 
@@ -315,6 +330,7 @@ export function medalCollection(state: MaturaTrainingState) {
   return [
     { id: "start", icon: "◆", title: "Pierwszy krok", description: "Rozwiąż pierwsze zadanie", earned: state.attempts.length >= 1 },
     { id: "diagnosis", icon: "◎", title: "Znam swój plan", description: "Ukończ diagnozę maturalną", earned: state.diagnostics.length >= 1 },
+    { id: "learning", icon: "◈", title: "Świadoma nauka", description: "Ukończ 5 lekcji przed ćwiczeniami", earned: state.learnedLessonSlugs.length >= 5 },
     { id: "streak", icon: "🔥", title: "Tydzień systematyczności", description: "Ucz się przez 7 dni z rzędu", earned: streak >= 7 },
     { id: "mistakes", icon: "↻", title: "Łowca błędów", description: "Popraw 5 błędnych zadań", earned: state.mistakes.filter((item) => item.resolvedAt).length >= 5 },
     { id: "exam50", icon: "★", title: "Matura 50%", description: "Zdobądź co najmniej 50% z arkusza", earned: bestExam >= 50 },

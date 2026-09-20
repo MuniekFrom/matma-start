@@ -69,3 +69,20 @@ test("matura training center offers a daily plan, formulas and persistent level 
   await expect(page.getByRole("button", { name: "Poziom rozszerzony" })).toHaveClass(/active/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+test("matura training teaches the topic before starting exercises", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/matura/trening");
+  await page.getByRole("button", { name: "Nauka", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Najpierw nauka, potem ćwiczenia" })).toBeVisible();
+  await expect(page.getByText("poznanych lekcji", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Rozpocznij naukę/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Co trzeba zrozumieć?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ćwicz ten temat" })).toBeDisabled();
+  await page.getByRole("button", { name: "Pokaż pierwszy krok" }).click();
+  await page.getByRole("button", { name: "Pokaż kolejny krok" }).click();
+  await expect(page.getByText("Odpowiedź", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Oznacz lekcję jako poznaną" }).click();
+  await page.getByRole("button", { name: "Ćwicz ten temat" }).click();
+  await expect(page.getByRole("heading", { name: "Zadanie 1 z 3" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
