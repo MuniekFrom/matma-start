@@ -32,7 +32,8 @@ export default function MaturaHome() {
           <h1>Matma Start<br /><em>Matura.</em></h1>
           <p className={styles.heroLead}>Matematyka w liceum nie musi być zbiorem niezrozumiałych wzorów. Wybierz klasę, przejdź od wyjaśnienia do przykładu i sprawdź się w serii krótkich ćwiczeń.</p>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryLink} href="#klasy-matura">Wybierz klasę <span aria-hidden="true">→</span></Link>
+            <Link className={styles.primaryLink} href="/matura/trening">Otwórz centrum treningowe <span aria-hidden="true">→</span></Link>
+            <Link className={styles.secondaryLink} href="#klasy-matura">Wybierz klasę</Link>
             <Link className={styles.secondaryLink} href="#jak-sie-uczyc">Jak działa ścieżka?</Link>
           </div>
         </div>

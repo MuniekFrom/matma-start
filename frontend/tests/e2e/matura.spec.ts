@@ -48,3 +48,24 @@ test("matura landing and class pages fit an iPhone-sized screen", async ({ page 
     expect(scrollWidth, `${path} has horizontal overflow`).toBeLessThanOrEqual(390);
   }
 });
+test("matura training center offers a daily plan, formulas and persistent level choice", async ({ page }) => {
+  await page.goto("/matura/trening");
+  await expect(page.getByRole("heading", { name: /Twój trening do matury/ })).toBeVisible();
+  await expect(page.getByText("gotowości", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Poziom rozszerzony" }).click();
+  await page.getByRole("button", { name: /Plan na dziś/ }).click();
+  await expect(page.getByRole("heading", { name: /zadań na około/ })).toBeVisible();
+  await page.getByRole("button", { name: /Zacznij dzisiejszy trening/ }).click();
+  await expect(page.getByRole("heading", { name: "Zadanie 1 z 4" })).toBeVisible();
+  await page.locator("article").filter({ has: page.getByRole("heading", { level: 3 }) }).getByRole("button").first().click();
+  await expect(page.getByText(/Dobrze!|Jeszcze nie\./)).toBeVisible();
+  await page.getByRole("button", { name: "Przerwij" }).click();
+  await page.getByRole("button", { name: "Wzory" }).click();
+  await expect(page.getByRole("heading", { name: "Znajdź wzór i naucz się go używać" })).toBeVisible();
+  await expect(page.getByText("Twierdzenie Pitagorasa", { exact: true })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Poziom rozszerzony" })).toHaveClass(/active/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

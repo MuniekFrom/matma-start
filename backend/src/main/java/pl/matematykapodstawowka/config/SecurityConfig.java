@@ -91,7 +91,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/csrf", "/api/auth/register", "/api/auth/login", "/api/auth/password/**", "/api/auth/verification/**", "/api/auth/verify-email", "/api/auth/guardian-consent", "/api/auth/admin-code").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/minigames/*/rounds").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/profile/**", "/api/progress/**", "/api/diagnostics/**", "/api/mistake-notebook/**", "/api/achievements", "/api/achievements/**", "/api/minigames/**", "/api/points", "/api/points/**", "/api/math-help/**").authenticated()
+                        .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/profile/**", "/api/progress/**", "/api/diagnostics/**", "/api/mistake-notebook/**", "/api/achievements", "/api/achievements/**", "/api/minigames/**", "/api/points", "/api/points/**", "/api/math-help/**", "/api/matura/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/exercises/*/check").permitAll()
                         .requestMatchers("/api/**").denyAll()

@@ -72,6 +72,7 @@ public class AccountPrivacyService {
         export.put("spacedRepetition", rows("SELECT * FROM spaced_repetition_states WHERE user_id = ? ORDER BY next_review_on", userId));
         export.put("achievementShowcase", rows("SELECT * FROM achievement_showcase WHERE user_id = ? ORDER BY selected_at", userId));
         export.put("pointEvents", rows("SELECT * FROM point_events WHERE user_id = ? ORDER BY created_at", userId));
+        export.put("maturaTraining", rows("SELECT * FROM matura_training_progress WHERE user_id = ?", userId));
         return export;
     }
 
@@ -87,7 +88,7 @@ public class AccountPrivacyService {
         long userId = user.getId();
         jdbcTemplate.update("DELETE FROM diagnostic_items WHERE session_id IN (SELECT id FROM diagnostic_sessions WHERE user_id = ?)", userId);
         for (String table : List.of(
-                "account_security_tokens", "point_events", "achievement_showcase", "spaced_repetition_states",
+                "account_security_tokens", "point_events", "achievement_showcase", "matura_training_progress", "spaced_repetition_states",
                 "daily_challenges", "daily_plan_items", "mistake_notebook_entries", "diagnostic_sessions", "learning_resume",
                 "daily_learning_activity", "topic_results", "lesson_progress", "exercise_attempts"
         )) {

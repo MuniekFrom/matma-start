@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const maturaPages: MetadataRoute.Sitemap = [
     { url: siteUrl + "/matura", changeFrequency: "monthly", priority: 0.8 },
+    { url: siteUrl + "/matura/trening", changeFrequency: "weekly", priority: 0.85 },
     ...maturaGrades.map((grade) => ({ url: siteUrl + "/matura/klasa/" + grade, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...maturaLessons.map((lesson) => ({ url: siteUrl + "/matura/lekcja/" + lesson.slug, changeFrequency: "monthly" as const, priority: 0.65 })),
   ];
