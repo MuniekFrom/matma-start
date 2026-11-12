@@ -16,6 +16,12 @@ import {
 test("training bank exposes every verified matura practice with valid metadata", () => {
   assert.equal(maturaTaskBank.length, 192);
   assert.equal(new Set(maturaTaskBank.map((task) => task.id)).size, 192);
+  const questionStructures = maturaTaskBank.map((task) => task.question.toLowerCase()
+    .replace(/[-+]?\d+(?:[.,]\d+)?(?:\/\d+)?/g, "#")
+    .replace(/\s+/g, " ")
+    .trim());
+  assert.equal(new Set(questionStructures).size, maturaTaskBank.length,
+    "każde zadanie maturalne powinno mieć odrębną konstrukcję, nie tylko inne liczby");
   for (const task of maturaTaskBank) {
     assert.ok(task.chapterId);
     assert.ok(task.chapterTitle);
@@ -23,6 +29,9 @@ test("training bank exposes every verified matura practice with valid metadata",
     assert.equal(task.hints.length, 3);
     assert.ok(task.hints.every(Boolean));
     assert.ok(task.points === 1 || task.points === 2);
+    assert.match(task.question, /[.?:]$/);
+    assert.match(task.explanation, /[.]$/);
+    assert.doesNotMatch(`${task.question} ${task.explanation}`, /\b(?:Pp|Pc|H|V)=/);
   }
   assert.equal(availableTasks("podstawa").length, 120);
   assert.equal(availableTasks("rozszerzenie").length, 192);

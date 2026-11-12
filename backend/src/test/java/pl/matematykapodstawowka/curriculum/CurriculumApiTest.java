@@ -463,7 +463,12 @@ class CurriculumApiTest {
         List<ExerciseEntity> selected = new java.util.ArrayList<>();
         first.forEach(node -> exerciseRepository.findById(node.get("id").asText()).ifPresent(selected::add));
         List<String> families = selected.stream().map(ExerciseSessionSelector::structureFamily).toList();
-        assertTrue(families.stream().distinct().count() >= 3, "Sesja powinna mieszać różne konstrukcje zadań");
+        assertTrue(families.stream().distinct().count() >= 8,
+                "Pierwsza sesja powinna wykorzystać wszystkie dostępne konstrukcje przed ich powtórzeniem");
+        assertTrue(families.stream().collect(java.util.stream.Collectors.groupingBy(
+                        java.util.function.Function.identity(), java.util.stream.Collectors.counting()))
+                        .values().stream().allMatch(count -> count <= 2),
+                "Jedna konstrukcja nie powinna dominować w sesji");
         for (int index = 1; index < families.size(); index++) {
             assertFalse(families.get(index).equals(families.get(index - 1)),
                     "Dwa bezpośrednio kolejne zadania nie powinny mieć tej samej konstrukcji");
@@ -545,6 +550,8 @@ class CurriculumApiTest {
                     () -> "Każda lekcja powinna mieć osiem konstrukcji: " + lesson.getId());
             assertTrue(generated.stream().map(ExerciseEntity::getReasoningKind).distinct().count() >= 6,
                     () -> "Za mało sposobów rozumowania w lekcji: " + lesson.getId());
+            assertTrue(generated.stream().map(ExerciseEntity::getInstruction).distinct().count() >= 20,
+                    () -> "Polecenia są zbyt powtarzalne w lekcji: " + lesson.getId());
             assertTrue(generated.stream().anyMatch(exercise -> "ERROR".equals(exercise.getReasoningKind())),
                     () -> "Brakuje zadań wykrywających błąd w lekcji: " + lesson.getId());
             assertTrue(generated.stream().anyMatch(exercise -> Set.of("MODEL", "UNITS", "MULTISTEP", "DATA")

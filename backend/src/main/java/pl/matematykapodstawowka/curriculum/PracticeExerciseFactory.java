@@ -265,9 +265,10 @@ class PracticeExerciseFactory {
         if (lesson.contains("mieszan") || lesson.contains("niewłaści")) {
             int whole = value(seed, 1, 5);
             int numerator = whole * d1 + n1;
+            String answer = whole + " " + fraction(n1, d1);
             return exercise("Zamień ułamek niewłaściwy na liczbę mieszaną.", numerator + "/" + d1 + " = ?", difficulty,
-                    "Podziel licznik przez mianownik. Iloraz to część całkowita, a reszta to nowy licznik.", answers(numerator + "/" + d1),
-                    numerator + " : " + d1 + " = " + whole + " reszty " + n1 + ", czyli " + whole + " " + n1 + "/" + d1 + ".");
+                    "Podziel licznik przez mianownik. Iloraz to część całkowita, a reszta to nowy licznik.", answers(answer),
+                    numerator + " : " + d1 + " = " + whole + " reszty " + n1 + ", czyli " + answer + ".");
         }
         int common = lcm(d1, d2);
         int left = n1 * (common / d1);
@@ -289,7 +290,7 @@ class PracticeExerciseFactory {
         }
         if (variant % 4 == 3) {
             return exercise("Oblicz pozostałą część.",
-                    "Z odcinka długości " + n1 + "/" + d1 + " m odcięto " + n2 + "/" + d2 + " m. Ile metra zostało?", difficulty,
+                    "Z odcinka długości " + n1 + "/" + d1 + " m odcięto " + n2 + "/" + d2 + " m. Ile metrów zostało?", difficulty,
                     "Sprowadź ułamki do wspólnego mianownika i odejmij.", answers(answer),
                     "Po rozszerzeniu: " + left + "/" + common + " − " + right + "/" + common + " = " + answer + ".");
         }

@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -36,6 +37,8 @@ class DiverseExerciseFactoryTest {
                     () -> "Każda lekcja powinna mieć osiem konstrukcji: " + lessonId);
             assertTrue(bank.stream().map(DiverseExerciseFactory.Draft::reasoning).distinct().count() >= 6,
                     () -> "Za mało sposobów rozumowania dla " + lessonId);
+            assertTrue(bank.stream().map(draft -> draft.exercise().instruction()).distinct().count() >= 20,
+                    () -> "Polecenia są zbyt powtarzalne dla " + lessonId);
             assertEquals(Set.of("EASY", "MEDIUM", "HARD"), bank.stream()
                     .map(draft -> draft.exercise().difficulty()).collect(Collectors.toSet()),
                     () -> "Brak pełnego zakresu trudności dla " + lessonId);
@@ -54,6 +57,17 @@ class DiverseExerciseFactoryTest {
                 String calculated = BankNumber.evaluate(draft.calculation(), Map.of()).toString();
                 assertEquals(Set.of(calculated), draft.exercise().acceptedAnswers(),
                         () -> "Błędna odpowiedź w " + draft.id() + ": " + draft.calculation());
+                var exercise = draft.exercise();
+                assertFalse(exercise.instruction().equals("Przeczytaj pytanie i wpisz odpowiedź."),
+                        () -> "Ogólne, powtarzalne polecenie w " + draft.id());
+                for (String text : List.of(exercise.instruction(), exercise.question(), exercise.hint(), exercise.explanation())) {
+                    assertEquals(text.trim(), text, () -> "Zbędne odstępy w " + draft.id());
+                    assertFalse(text.matches(".*\\s{2,}.*"), () -> "Podwójna spacja w " + draft.id());
+                    assertFalse(text.matches(".*[.!?]{2,}.*"), () -> "Podwójna interpunkcja w " + draft.id());
+                    assertTrue(text.matches("(?s).*[.!?]$"), () -> "Brak końca zdania w " + draft.id() + ": " + text);
+                }
+                assertTrue(exercise.acceptedAnswers().stream().allMatch(exercise.explanation()::contains),
+                        () -> "Wyjaśnienie nie zawiera odpowiedzi w " + draft.id());
             }
         }
     }

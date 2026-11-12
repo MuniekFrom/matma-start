@@ -36,6 +36,7 @@ public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
         Map<String, TopicEntity> topics = topicRepository.findAll().stream().collect(Collectors.toMap(TopicEntity::getId, Function.identity()));
         Map<Integer, Integer> byGrade = new TreeMap<>();
         int added = 0;
+        int refreshed = 0;
         for (LessonEntity lesson : lessonRepository.findAll()) {
             if (lesson.isAdminManaged() || !exerciseFactory.supportedLessons().contains(lesson.getId())) continue;
             TopicEntity topic = topics.get(lesson.getTopicId());
@@ -45,6 +46,8 @@ public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
             if (bank.size() < 24) throw new IllegalStateException("Too few authored exercises: " + lesson.getId() + " (" + bank.size() + ")");
             List<ExerciseEntity> existing = exerciseRepository.findByLesson_IdAndExerciseTypeOrderBySortOrderAsc(lesson.getId(), ExerciseType.PRACTICE);
             Set<String> ids = existing.stream().map(ExerciseEntity::getId).collect(Collectors.toSet());
+            Map<String, ExerciseEntity> existingById = existing.stream()
+                    .collect(Collectors.toMap(ExerciseEntity::getId, Function.identity()));
             Map<String, ExerciseEntity> existingByQuestion = existing.stream()
                     .collect(Collectors.toMap(
                             exercise -> ExerciseSimilarity.exact(exercise.getQuestion()),
@@ -54,7 +57,16 @@ public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
             int order = existing.stream().mapToInt(ExerciseEntity::getSortOrder).max().orElse(0) + 1;
             List<ExerciseEntity> additions = new ArrayList<>();
             for (var draft : bank) {
-                if (ids.contains(draft.id())) continue;
+                if (ids.contains(draft.id())) {
+                    ExerciseEntity current = existingById.get(draft.id());
+                    var generated = draft.exercise();
+                    if (current != null && current.refreshGeneratedContent(
+                            generated.instruction(), generated.question(), generated.difficulty(), generated.hint(),
+                            generated.acceptedAnswers(), generated.explanation(), draft.family(), draft.reasoning())) {
+                        refreshed++;
+                    }
+                    continue;
+                }
                 String normalizedQuestion = ExerciseSimilarity.exact(draft.exercise().question());
                 ExerciseEntity matching = existingByQuestion.get(normalizedQuestion);
                 if (matching != null && !matching.getId().startsWith("practice-auto-")) {
@@ -76,6 +88,7 @@ public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
             added += additions.size();
             byGrade.merge(topic.getGradeNumber(), additions.size(), Integer::sum);
         }
-        LOGGER.info("Bank ćwiczeń v2: dodano {} zadań, według klas: {}. Zachowano historię i treści administratora.", added, byGrade);
+        LOGGER.info("Bank ćwiczeń v2: dodano {} i odświeżono {} zadań, według klas: {}. Zachowano historię i treści administratora.",
+                added, refreshed, byGrade);
     }
 }

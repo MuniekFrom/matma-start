@@ -82,7 +82,7 @@ export const extraMaturaPractices: Record<string, PracticeTuple[]> = {
     ["Odległość punktów (0,0) i (6,8) wynosi:", ["10", "12", "14"], "10", "√(6² + 8²) = √100 = 10."],
   ],
   "objetosc-walca": [
-    ["Walec ma r=1 i h=8. Jaka jest objętość?", ["8π", "9π", "16π"], "8π", "V = π · 1² · 8 = 8π."],
+    ["Walec ma promień 1 cm i wysokość 8 cm. Jaka jest jego objętość?", ["8π cm³", "9π cm³", "16π cm³"], "8π cm³", "Korzystamy ze wzoru V = πr²h, więc V = π · 1² · 8 = 8π cm³."],
     ["Po podwojeniu promienia walca przy tej samej wysokości objętość:", ["rośnie 2 razy", "rośnie 4 razy", "rośnie 8 razy"], "rośnie 4 razy", "Promień występuje we wzorze w drugiej potędze."],
   ],
   "tozsamosci-trygonometryczne": [

@@ -62,9 +62,11 @@ public class ExerciseSessionSelector {
         }
 
         String stableSessionKey = sessionKey == null || sessionKey.isBlank() ? "preview" : sessionKey.trim();
-        Set<String> recentlyAttempted = recentExerciseIds(principal, lessonId);
+        RecentUsage recentUsage = recentUsage(principal, lessonId, published);
+        Set<String> recentlyAttempted = recentUsage.exerciseIds();
         Comparator<ExerciseEntity> order = Comparator
                 .comparingInt((ExerciseEntity exercise) -> recentlyAttempted.contains(exercise.getId()) ? 1 : 0)
+                .thenComparingInt(exercise -> recentUsage.familyCounts().getOrDefault(structureFamily(exercise), 0))
                 .thenComparingInt(exercise -> exercise.getStructureFamily() == null ? 1 : 0)
                 .thenComparingLong(exercise -> stableHash(stableSessionKey + ":" + exercise.getId()));
         List<ExerciseEntity> ordered = candidates.stream().sorted(order).toList();
@@ -119,7 +121,7 @@ public class ExerciseSessionSelector {
             if (selectedIds.contains(candidate.getId())) continue;
             if (difficulty != null && !difficulty.equals(candidate.getDifficulty())) continue;
             String family = structureFamily(candidate);
-            if (strictDiversity && (family.equals(previousFamily) || familyCounts.getOrDefault(family, 0) >= 2)) {
+            if (family.equals(previousFamily) || familyCounts.getOrDefault(family, 0) >= 2) {
                 continue;
             }
             if (strictDiversity && selected.stream().anyMatch(previous ->
@@ -140,21 +142,34 @@ public class ExerciseSessionSelector {
         familyCounts.merge(structureFamily(exercise), 1, Integer::sum);
     }
 
-    private Set<String> recentExerciseIds(String principal, String lessonId) {
-        if (principal == null) return Set.of();
+    private RecentUsage recentUsage(String principal, String lessonId, List<ExerciseEntity> published) {
+        if (principal == null) return RecentUsage.empty();
+        Map<String, String> familyByExerciseId = new HashMap<>();
+        for (ExerciseEntity exercise : published) {
+            familyByExerciseId.put(exercise.getId(), structureFamily(exercise));
+        }
         return userRepository.findBySecurityPrincipal(principal)
                 .map(user -> {
                     LinkedHashSet<String> ids = new LinkedHashSet<>();
+                    Map<String, Integer> familyCounts = new HashMap<>();
                     attemptRepository.findLatestCandidatesForLesson(
                                     user.getId(), lessonId,
                                     pl.matematykapodstawowka.curriculum.persistence.ExerciseType.PRACTICE
                             ).stream()
-                            .map(attempt -> attempt.getExerciseId())
                             .limit(30)
-                            .forEach(ids::add);
-                    return Set.copyOf(ids);
+                            .forEach(attempt -> {
+                                String exerciseId = attempt.getExerciseId();
+                                ids.add(exerciseId);
+                                String family = familyByExerciseId.get(exerciseId);
+                                if (family != null) familyCounts.merge(family, 1, Integer::sum);
+                            });
+                    return new RecentUsage(Set.copyOf(ids), Map.copyOf(familyCounts));
                 })
-                .orElseGet(Set::of);
+                .orElseGet(RecentUsage::empty);
+    }
+
+    private record RecentUsage(Set<String> exerciseIds, Map<String, Integer> familyCounts) {
+        static RecentUsage empty() { return new RecentUsage(Set.of(), Map.of()); }
     }
 
     public static boolean matchesMode(ExerciseEntity exercise, String requestedMode) {

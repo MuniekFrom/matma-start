@@ -106,10 +106,10 @@ export const expandedMaturaLessons: MaturaLesson[] = [
   expandedLesson(2, "podstawa", "okrag-i-kolo", "Okrąg i koło",
     "Obliczaj obwód i pole koła oraz długość łuku.",
     "Obwód koła to 2πr, a pole πr².",
-    ["Koło ma promień 4 cm. Oblicz pole.", "Podstaw r=4 do πr².", "π·4²=16π cm².", "16π cm²"], [
+    ["Koło ma promień 4 cm. Oblicz pole.", "Podstaw r = 4 do wzoru P = πr².", "P = π · 4² = 16π cm².", "16π cm²"], [
       ["Jaki obwód ma koło o promieniu 3?", ["3π", "6π", "9π"], "6π", "Obwód to 2πr."],
       ["Średnica koła wynosi 10. Promień to:", ["5", "10", "20"], "5", "Promień jest połową średnicy."],
-      ["Półokrąg o promieniu 6 ma długość łuku:", ["3π", "6π", "12π"], "6π", "Połowa obwodu 2πr to πr=6π."],
+      ["Jaką długość ma łuk półokręgu o promieniu 6 cm?", ["3π cm", "6π cm", "12π cm"], "6π cm", "Połowa obwodu 2πr ma długość πr, zatem łuk ma 6π cm."],
     ]),
   expandedLesson(2, "podstawa", "statystyka-opisowa", "Statystyka opisowa",
     "Obliczaj medianę, dominantę i rozstęp danych.",
@@ -170,19 +170,19 @@ export const expandedMaturaLessons: MaturaLesson[] = [
     ]),
   expandedLesson(3, "podstawa", "objetosc-graniastoslupa", "Objętość graniastosłupa",
     "Łącz pole podstawy z wysokością bryły.",
-    "Objętość każdego graniastosłupa to V=Pp·H.",
+    "Objętość każdego graniastosłupa jest iloczynem pola podstawy i wysokości: V = Pₚ · H.",
     ["Podstawa ma pole 12 cm², wysokość 5 cm. Oblicz V.", "Pomnóż pole podstawy przez wysokość.", "12·5=60 cm³.", "60 cm³"], [
-      ["Pp=20, H=3. Objętość wynosi:", ["23", "40", "60"], "60", "V=20·3."],
-      ["Sześcian o krawędzi 4 ma objętość:", ["16", "48", "64"], "64", "V=4³=64."],
+      ["Pole podstawy graniastosłupa wynosi 20 cm², a jego wysokość 3 cm. Jaka jest objętość bryły?", ["23 cm³", "40 cm³", "60 cm³"], "60 cm³", "Korzystamy ze wzoru V = Pₚ · H, więc V = 20 · 3 = 60 cm³."],
+      ["Sześcian o krawędzi 4 cm ma objętość:", ["16 cm³", "48 cm³", "64 cm³"], "64 cm³", "Objętość sześcianu obliczamy ze wzoru V = a³, więc 4³ = 64 cm³."],
       ["Jednostką objętości jest:", ["cm", "cm²", "cm³"], "cm³", "Objętość mierzymy w jednostkach sześciennych."],
     ]),
   expandedLesson(3, "podstawa", "objetosc-ostroslupa", "Objętość ostrosłupa",
     "Uwzględniaj jedną trzecią objętości odpowiedniego graniastosłupa.",
-    "Objętość ostrosłupa wynosi V=1/3·Pp·H.",
-    ["Pp=18 cm², H=4 cm. Oblicz V.", "Oblicz iloczyn 18·4=72.", "Podziel przez 3: V=24 cm³.", "24 cm³"], [
-      ["Pp=30, H=6. Objętość wynosi:", ["60", "90", "180"], "60", "V=1/3·30·6=60."],
+    "Objętość ostrosłupa stanowi jedną trzecią iloczynu pola podstawy i wysokości: V = ⅓ · Pₚ · H.",
+    ["Pole podstawy ostrosłupa wynosi 18 cm², a wysokość 4 cm. Oblicz objętość.", "Oblicz iloczyn 18 · 4 = 72.", "Podziel wynik przez 3: V = 24 cm³.", "24 cm³"], [
+      ["Pole podstawy ostrosłupa wynosi 30 cm², a wysokość 6 cm. Jaka jest jego objętość?", ["60 cm³", "90 cm³", "180 cm³"], "60 cm³", "V = ⅓ · 30 · 6 = 60 cm³."],
       ["Ostrosłup i graniastosłup mają tę samą podstawę i wysokość. Ostrosłup ma objętość:", ["taką samą", "2 razy mniejszą", "3 razy mniejszą"], "3 razy mniejszą", "We wzorze występuje czynnik 1/3."],
-      ["Jeśli V=40 i Pp=10, wysokość ostrosłupa wynosi:", ["4", "12", "30"], "12", "40=1/3·10·H, więc H=12."],
+      ["Ostrosłup ma objętość 40 cm³ i pole podstawy 10 cm². Jaka jest jego wysokość?", ["4 cm", "12 cm", "30 cm"], "12 cm", "Z równania 40 = ⅓ · 10 · H otrzymujemy H = 12 cm."],
     ]),
   expandedLesson(3, "rozszerzenie", "ciagi-rekurencyjne", "Ciągi rekurencyjne",
     "Wyznaczaj wyrazy ciągu z zależności od poprzednich wyrazów.",
@@ -203,7 +203,7 @@ export const expandedMaturaLessons: MaturaLesson[] = [
   expandedLesson(3, "rozszerzenie", "przekroje-bryl", "Przekroje brył",
     "Rozpoznawaj figury powstające po przecięciu bryły płaszczyzną.",
     "Przekrój zawiera wszystkie punkty wspólne bryły i płaszczyzny; jego wymiary wyznaczamy z geometrii ścian.",
-    ["Przekrój osiowy walca ma wymiary 2r i h. Dla r=3,h=5 oblicz pole.", "Szerokość prostokąta to średnica 6.", "Pole wynosi 6·5=30.", "30"], [
+    ["Walec ma promień 3 cm i wysokość 5 cm. Oblicz pole jego przekroju osiowego.", "Przekrój osiowy jest prostokątem o bokach równych średnicy i wysokości walca.", "Średnica wynosi 6 cm, więc pole przekroju to 6 · 5 = 30 cm².", "30 cm²"], [
       ["Przekrój osiowy walca jest:", ["kołem", "prostokątem", "trójkątem"], "prostokątem", "Płaszczyzna przechodzi przez oś i dwie tworzące."],
       ["Przekrój sześcianu płaszczyzną równoległą do ściany jest:", ["kwadratem", "trójkątem", "kołem"], "kwadratem", "Ma taki sam kształt jak równoległa ściana."],
       ["Przekrój osiowy stożka jest:", ["prostokątem", "trójkątem równoramiennym", "kołem"], "trójkątem równoramiennym", "Dwie tworzące są ramionami, a średnica podstawą."],
@@ -243,10 +243,10 @@ export const expandedMaturaLessons: MaturaLesson[] = [
     ]),
   expandedLesson(4, "podstawa", "stereometria-powtorka", "Stereometria — powtórka",
     "Rozróżniaj pola i objętości podstawowych brył.",
-    "W objętości graniastosłupa używamy Pp·H, a dla ostrosłupa dodajemy czynnik 1/3.",
+    "Objętość graniastosłupa obliczamy ze wzoru V = Pₚ · H, a w przypadku ostrosłupa wynik dzielimy jeszcze przez 3.",
     ["Prostopadłościan ma krawędzie 2,3,5. Oblicz V.", "Pomnóż trzy wymiary.", "2·3·5=30.", "30"], [
       ["Kula o promieniu r ma objętość:", ["4πr²", "4/3·πr³", "πr²"], "4/3·πr³", "To wzór na objętość kuli."],
-      ["Stożek o Pp=12 i h=6 ma objętość:", ["24", "36", "72"], "24", "V=1/3·12·6."],
+      ["Pole podstawy stożka wynosi 12 cm², a wysokość 6 cm. Jaka jest jego objętość?", ["24 cm³", "36 cm³", "72 cm³"], "24 cm³", "Korzystamy ze wzoru V = ⅓ · Pₚ · h, więc V = ⅓ · 12 · 6 = 24 cm³."],
       ["Pole powierzchni sześcianu o krawędzi 3 wynosi:", ["18", "27", "54"], "54", "Sześć ścian po 3² daje 6·9."],
     ]),
   expandedLesson(4, "rozszerzenie", "permutacje-i-wariacje", "Permutacje i wariacje",

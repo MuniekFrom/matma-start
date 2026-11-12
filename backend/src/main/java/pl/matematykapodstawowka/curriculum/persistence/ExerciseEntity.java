@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Set;
 
 @Entity
@@ -77,6 +78,43 @@ public class ExerciseEntity {
     public void describeGeneratedStructure(String family, String reasoning) {
         this.structureFamily = family;
         this.reasoningKind = reasoning;
+    }
+
+    public boolean refreshGeneratedContent(
+            String instruction,
+            String question,
+            String difficulty,
+            String hint,
+            Set<String> acceptedAnswers,
+            String explanation,
+            String family,
+            String reasoning
+    ) {
+        if (adminManaged) return false;
+        boolean answersChanged = !Objects.equals(this.acceptedAnswers, acceptedAnswers);
+        boolean changed = !Objects.equals(this.instruction, instruction)
+                || !Objects.equals(this.question, question)
+                || !Objects.equals(this.difficulty, difficulty)
+                || !Objects.equals(this.hint, hint)
+                || answersChanged
+                || !Objects.equals(this.explanation, explanation)
+                || !Objects.equals(this.structureFamily, family)
+                || !Objects.equals(this.reasoningKind, reasoning)
+                || qualityStatus != ExerciseQualityStatus.PUBLISHED;
+        if (!changed) return false;
+        this.instruction = instruction;
+        this.question = question;
+        this.difficulty = difficulty;
+        this.hint = hint;
+        if (answersChanged) {
+            this.acceptedAnswers.clear();
+            this.acceptedAnswers.addAll(acceptedAnswers);
+        }
+        this.explanation = explanation;
+        this.structureFamily = family;
+        this.reasoningKind = reasoning;
+        this.qualityStatus = ExerciseQualityStatus.PUBLISHED;
+        return true;
     }
 
     public void retireLegacyGeneratedExercise() {
