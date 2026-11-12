@@ -70,8 +70,13 @@ public class PracticeExerciseExpansionSeeder implements ApplicationRunner {
                 String normalizedQuestion = ExerciseSimilarity.exact(draft.exercise().question());
                 ExerciseEntity matching = existingByQuestion.get(normalizedQuestion);
                 if (matching != null && !matching.getId().startsWith("practice-auto-")) {
-                    if (!matching.isAdminManaged() && matching.getStructureFamily() == null) {
-                        matching.describeGeneratedStructure(draft.family(), draft.reasoning());
+                    if (!matching.isAdminManaged()) {
+                        var generated = draft.exercise();
+                        if (matching.refreshGeneratedContent(
+                                generated.instruction(), generated.question(), generated.difficulty(), generated.hint(),
+                                generated.acceptedAnswers(), generated.explanation(), draft.family(), draft.reasoning())) {
+                            refreshed++;
+                        }
                     }
                     continue;
                 }

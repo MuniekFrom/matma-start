@@ -64,6 +64,8 @@ class DiverseExerciseFactoryTest {
                     assertEquals(text.trim(), text, () -> "Zbędne odstępy w " + draft.id());
                     assertFalse(text.matches(".*\\s{2,}.*"), () -> "Podwójna spacja w " + draft.id());
                     assertFalse(text.matches(".*[.!?]{2,}.*"), () -> "Podwójna interpunkcja w " + draft.id());
+                    assertFalse(text.matches("(?s).*\\b[234] (?:dziesiątek|setek|tysięcy)\\b.*"),
+                            () -> "Niepoprawna odmiana liczebnika w " + draft.id() + ": " + text);
                     assertTrue(text.matches("(?s).*[.!?]$"), () -> "Brak końca zdania w " + draft.id() + ": " + text);
                 }
                 assertTrue(exercise.acceptedAnswers().stream().allMatch(exercise.explanation()::contains),

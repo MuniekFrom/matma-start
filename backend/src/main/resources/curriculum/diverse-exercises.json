@@ -3211,7 +3211,7 @@
           "reasoning": "MODEL",
           "difficulty": "EASY",
           "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
-          "question": "Utwórz liczbę z {a} dziesiątek i {b} jedności.",
+          "question": "Utwórz liczbę, zapisując {a} jako cyfrę dziesiątek, a {b} jako cyfrę jedności.",
           "answer": "=10*a+b",
           "hint": "Zapisz wartość obu rzędów.",
           "explanation": "{a}·10+{b}={10*a+b}."
@@ -3221,7 +3221,7 @@
           "reasoning": "INVERSE",
           "difficulty": "MEDIUM",
           "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
-          "question": "Liczba {10*a+b} ma {b} jedności. Ile ma dziesiątek?",
+          "question": "W liczbie {10*a+b} cyfra jedności to {b}. Jaka jest cyfra dziesiątek?",
           "answer": "=a",
           "hint": "Odejmij jedności i policz grupy po 10.",
           "explanation": "({10*a+b}−{b}):10={a}."
@@ -3251,20 +3251,20 @@
           "reasoning": "ERROR",
           "difficulty": "MEDIUM",
           "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
-          "question": "Uczeń zapisał {a} dziesiątek jako {a}. Popraw jego zapis liczby.",
+          "question": "Uczeń miał zapisać {a} pełnych grup po 10, ale zapisał tylko {a}. Popraw jego zapis.",
           "answer": "=10*a",
           "hint": "Nie pomijaj zera na miejscu jedności.",
-          "explanation": "{a} dziesiątek to {a}·10={10*a}."
+          "explanation": "{a} pełnych grup po 10 to {a}·10={10*a}."
         },
         {
           "id": "bundle",
           "reasoning": "CONSTRAINT",
           "difficulty": "HARD",
           "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
-          "question": "Masz {a} pełnych paczek po 10 patyczków i {b+10} luźnych. Ile pełnych dziesiątek możesz ułożyć łącznie?",
+          "question": "Liczba pełnych paczek po 10 patyczków wynosi {a}, a luźnych patyczków jest {b+10}. Ile pełnych dziesiątek można ułożyć łącznie?",
           "answer": "=a+1",
           "hint": "Z 10 luźnych patyczków zrób dodatkową paczkę.",
-          "explanation": "Luźne patyczki tworzą 1 dziesiątkę i {b} jedności. Łącznie {a}+1={a+1} dziesiątek."
+          "explanation": "Z luźnych patyczków powstaje jeszcze jedna pełna paczka i zostaje {b} pojedynczych patyczków. Liczba pełnych paczek to {a}+1={a+1}."
         }
       ]
     },
