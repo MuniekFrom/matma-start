@@ -61,6 +61,13 @@ public class ExerciseSessionSelector {
                     .orElseGet(List::of);
         }
 
+        List<ExerciseEntity> authoredCandidates = candidates.stream()
+                .filter(exercise -> exercise.getId().startsWith("practice-v2-"))
+                .toList();
+        if (authoredCandidates.size() >= SESSION_SIZE) {
+            candidates = authoredCandidates;
+        }
+
         String stableSessionKey = sessionKey == null || sessionKey.isBlank() ? "preview" : sessionKey.trim();
         RecentUsage recentUsage = recentUsage(principal, lessonId, published);
         Set<String> recentlyAttempted = recentUsage.exerciseIds();

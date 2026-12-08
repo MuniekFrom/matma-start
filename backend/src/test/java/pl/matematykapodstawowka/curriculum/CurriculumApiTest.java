@@ -459,6 +459,8 @@ class CurriculumApiTest {
         assertEquals(10, first.size());
         assertEquals(first, repeated, "Odświeżenie nie może zmieniać trwającej sesji");
         assertFalse(first.equals(different), "Nowa sesja powinna otrzymać inny zestaw lub inną kolejność");
+        first.forEach(node -> assertTrue(node.get("id").asText().startsWith("practice-v2-"),
+                "Automatyczna sesja powinna korzystać z dopracowanego banku v2"));
 
         List<ExerciseEntity> selected = new java.util.ArrayList<>();
         first.forEach(node -> exerciseRepository.findById(node.get("id").asText()).ifPresent(selected::add));
