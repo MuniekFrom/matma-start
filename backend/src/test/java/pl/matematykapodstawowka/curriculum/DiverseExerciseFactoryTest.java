@@ -66,6 +66,8 @@ class DiverseExerciseFactoryTest {
                     assertFalse(text.matches(".*[.!?]{2,}.*"), () -> "Podwójna interpunkcja w " + draft.id());
                     assertFalse(text.matches("(?s).*\\b[234] (?:dziesiątek|setek|tysięcy)\\b.*"),
                             () -> "Niepoprawna odmiana liczebnika w " + draft.id() + ": " + text);
+                    assertFalse(text.matches("(?s).*\\b[234] pełnych\\b.*"),
+                            () -> "Niepoprawna odmiana przymiotnika w " + draft.id() + ": " + text);
                     assertTrue(text.matches("(?s).*[.!?]$"), () -> "Brak końca zdania w " + draft.id() + ": " + text);
                 }
                 assertTrue(exercise.acceptedAnswers().stream().allMatch(exercise.explanation()::contains),

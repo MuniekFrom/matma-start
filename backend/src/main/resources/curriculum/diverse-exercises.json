@@ -3251,10 +3251,10 @@
           "reasoning": "ERROR",
           "difficulty": "MEDIUM",
           "instruction": "Przeczytaj pytanie i wpisz odpowiedź.",
-          "question": "Uczeń miał zapisać {a} pełnych grup po 10, ale zapisał tylko {a}. Popraw jego zapis.",
+          "question": "Uczeń miał zapisać wynik mnożenia {a}·10, ale zapisał tylko {a}. Popraw jego zapis.",
           "answer": "=10*a",
           "hint": "Nie pomijaj zera na miejscu jedności.",
-          "explanation": "{a} pełnych grup po 10 to {a}·10={10*a}."
+          "explanation": "Mnożenie {a} przez 10 daje {a}·10={10*a}."
         },
         {
           "id": "bundle",
