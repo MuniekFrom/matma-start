@@ -1,12 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "./AuthContext";
 
+import { LessonSearch } from "./LessonSearch";
+import { useClientReady } from "./useClientReady";
+import { StudyIcon, Wordmark } from "./StudyIcon";
+
+const primary = [
+  ["/#klasy", "Klasy 1–8"], ["/matura", "Matura"], ["/minigry", "Minigry"],
+  ["/laboratorium", "Laboratorium"], ["/zadanie-dnia", "Zadanie dnia"],
+];
+
 export function LearningHeader() {
+  const ready = useClientReady();
   const router = useRouter();
+  const path = usePathname();
+  const navRef = useRef<HTMLDivElement>(null);
   const { user, loading, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -18,12 +30,16 @@ export function LearningHeader() {
   const closeAccountMenu = () => setAccountMenuOpen(false);
 
   useEffect(() => {
-    if (!accountMenuOpen) return;
+    if (!accountMenuOpen && !mobileMenuOpen) return;
     const closeOutside = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) closeMobileMenu();
       if (!accountMenuRef.current?.contains(event.target as Node)) closeAccountMenu();
     };
     const closeWithEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeAccountMenu();
+      if (event.key !== "Escape") return;
+      (mobileMenuOpen ? navRef : accountMenuRef).current?.querySelector("button")?.focus();
+      closeMobileMenu();
+      closeAccountMenu();
     };
     document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("keydown", closeWithEscape);
@@ -31,7 +47,7 @@ export function LearningHeader() {
       document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("keydown", closeWithEscape);
     };
-  }, [accountMenuOpen]);
+  }, [accountMenuOpen, mobileMenuOpen]);
 
   const signOut = async () => {
     setLoggingOut(true);
@@ -52,25 +68,42 @@ export function LearningHeader() {
     <header className="edu-header">
       <div className="edu-header-inner">
         <Link className="edu-brand" href="/" aria-label="Matma Start — strona główna">
-          <span className="edu-brand-mark">π</span>
-          <span><strong>Matma</strong> Start</span>
+          <Wordmark />
         </Link>
-        <nav className="edu-nav" aria-label="Główna nawigacja">
-          <Link href="/zadanie-dnia">Zadanie dnia 🔥</Link>
-          {user && <Link className="edu-today-nav-link" href="/dzisiaj">Dzisiaj</Link>}
-          {user && <Link href="/mapa-postepu">Mapa postępu</Link>}
-          {user && <Link href="/medale">Medale</Link>}
-          <Link href="/#klasy">Klasy 1–8</Link>
-          <Link href="/matura">Matma Start Matura</Link>
-          <Link href="/diagnoza">Diagnoza</Link>
-          <Link href="/pomoc-zadanie">Pomoc z zadaniem</Link>
-          {user && <Link href="/zeszyt-bledow">Zeszyt błędów</Link>}
-          <Link href="/minigry">Minigry</Link>
-          <Link href="/laboratorium">Laboratorium</Link>
-          <Link href="/aplikacja">Pobierz aplikację</Link>
-          <Link href="/#metoda">Jak się uczymy</Link>
-          {user?.role === "ADMIN" && <Link className="edu-admin-nav-link" href="/admin">Administracja</Link>}
-        </nav>
+        <div className="study-nav" ref={navRef} onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeMobileMenu();
+        }}>
+          <nav className="study-main-links" aria-label="Główna nawigacja">
+            {primary.map(([href, label]) => (
+              <Link key={href} href={href} prefetch={false}
+                aria-current={path === href ? "page" : undefined}
+                className={href === "/#klasy" && /^\/(klasa|dzial|lekcja|cwiczenia|zadania)\//.test(path) || href === "/matura" && path.startsWith("/matura/") ? "is-section" : undefined}>
+                {href === "/zadanie-dnia" && <StudyIcon name="flame" size={18} />}{label}
+              </Link>
+            ))}
+          </nav>
+          <button type="button" className="study-menu-toggle" disabled={!ready} aria-expanded={mobileMenuOpen} aria-controls="study-navigation"
+            onClick={() => { setMobileMenuOpen(current => !current); closeAccountMenu(); }}>
+            <span>Więcej <StudyIcon name="down" size={16} /></span>
+            <span><i /><i /><i /><span className="sr-only">{mobileMenuOpen ? "Zamknij menu nawigacji" : "Otwórz menu nawigacji"}</span></span>
+          </button>
+          <nav id="study-navigation" className="study-menu" hidden={!mobileMenuOpen} aria-label="Skróty" onClick={closeMobileMenu}>
+            {primary.map(([href, label]) => <Link className="study-small-link" key={href} href={href} prefetch={false}>{label}</Link>)}
+            {user && <>
+              <Link href="/dzisiaj">Dzisiaj</Link>
+              <Link href="/mapa-postepu">Mapa postępu</Link>
+              <Link href="/medale">Medale</Link>
+              <Link href="/punkty">Punkty i poziom</Link>
+              <Link href="/zeszyt-bledow">Zeszyt błędów</Link>
+            </>}
+            <Link href="/diagnoza">Diagnoza</Link>
+            <Link href="/pomoc-zadanie">Pomoc z zadaniem</Link>
+            <Link href="/aplikacja">Pobierz aplikację</Link>
+            <Link href="/#metoda">Jak się uczymy</Link>
+            {user?.role === "ADMIN" && <Link href="/admin">Administracja</Link>}
+          </nav>
+        </div>
+        <LessonSearch ready={ready} />
         {user ? (
           <div className="edu-account-menu" ref={accountMenuRef}>
             <button
@@ -79,6 +112,7 @@ export function LearningHeader() {
               aria-haspopup="menu"
               aria-expanded={accountMenuOpen}
               aria-controls="account-navigation"
+              aria-label={`Menu konta, ${user.nickname}`}
               onClick={() => {
                 setAccountMenuOpen((current) => !current);
                 setMobileMenuOpen(false);
@@ -116,30 +150,10 @@ export function LearningHeader() {
             )}
           </div>
         ) : (
-          <Link className="edu-header-action" href="/logowanie">
-            {loading ? "Konto" : "Zaloguj się"} <span>→</span>
+          <Link className="edu-header-action" href="/logowanie" aria-busy={loading}>
+            <StudyIcon name="user" size={18} /> Zaloguj się
           </Link>
         )}
-        <div className={`edu-mobile-nav ${mobileMenuOpen ? "is-open" : ""}`}>
-          <button type="button" aria-label={mobileMenuOpen ? "Zamknij menu nawigacji" : "Otwórz menu nawigacji"} aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" onClick={() => { setMobileMenuOpen((current) => !current); setAccountMenuOpen(false); }}><i /><i /><i /></button>
-          {mobileMenuOpen && <nav id="mobile-navigation" aria-label="Nawigacja mobilna">
-            <Link href="/zadanie-dnia" onClick={closeMobileMenu}>Zadanie dnia 🔥</Link>
-            {user && <Link className="edu-today-nav-link" href="/dzisiaj" onClick={closeMobileMenu}>Dzisiaj</Link>}
-            {user && <Link href="/mapa-postepu" onClick={closeMobileMenu}>Mapa postępu</Link>}
-            {user && <Link href="/medale" onClick={closeMobileMenu}>Medale</Link>}
-            {user && <Link href="/punkty" onClick={closeMobileMenu}>Punkty i poziom</Link>}
-            <Link href="/#klasy" onClick={closeMobileMenu}>Klasy 1–8</Link>
-            <Link href="/matura" onClick={closeMobileMenu}>Matma Start Matura</Link>
-            <Link href="/diagnoza" onClick={closeMobileMenu}>Diagnoza</Link>
-            <Link href="/pomoc-zadanie" onClick={closeMobileMenu}>Pomoc z zadaniem</Link>
-            {user && <Link href="/zeszyt-bledow" onClick={closeMobileMenu}>Zeszyt błędów</Link>}
-            <Link href="/minigry" onClick={closeMobileMenu}>Minigry</Link>
-            <Link href="/laboratorium" onClick={closeMobileMenu}>Laboratorium</Link>
-            <Link href="/aplikacja" onClick={closeMobileMenu}>Pobierz aplikację</Link>
-            <Link href="/#metoda" onClick={closeMobileMenu}>Jak się uczymy</Link>
-            {user?.role === "ADMIN" && <Link href="/admin" onClick={closeMobileMenu}>Administracja</Link>}
-          </nav>}
-        </div>
       </div>
     </header>
   );

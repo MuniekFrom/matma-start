@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "MatmaStart",
+    "slug": "matmastart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "matmastart",
+    "icon": "./assets/icon-appstore-v2.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "pl.matmastart.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "pl.matmastart.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#14233D",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F5F7FB",
+          "image": "./assets/splash-logo-v2.png",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "601f7971-8309-46d9-bba9-7c19859a4e23"
+      }
+    },
+    "owner": "matmastart"
+  }
+}

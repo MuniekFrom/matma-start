@@ -9,7 +9,9 @@ export type PublicStatistics = {
 
 export async function getPublicStatistics(): Promise<PublicStatistics | null> {
   try {
-    const response = await fetch(`${API_URL}/api/statistics`, { cache: "no-store" });
+    const response = await fetch(`${API_URL}/api/statistics`, {
+      cache: "no-store", signal: AbortSignal.timeout(1200),
+    });
     if (!response.ok) return null;
 
     return await response.json() as PublicStatistics;

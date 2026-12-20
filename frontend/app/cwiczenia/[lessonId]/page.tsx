@@ -66,22 +66,84 @@ function difficultyLabel(difficulty: string) {
 }
 
 export default function PracticePage() {
-  const params = useParams<{ lessonId: string }>();
+  const { lessonId } = useParams<{ lessonId: string }>();
+  return <main className="edu-app edu-session-page edu-practice-page">
+    <LearningHeader />
+    <PracticeLesson key={lessonId} lessonId={lessonId} />
+  </main>;
+}
+
+function PracticeLesson({ lessonId }: { lessonId: string }) {
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const { user } = useAuth();
-  const initialMode = parseMode(searchParams.get("poziom"));
+  const started = Boolean(searchParams.get("poziom"));
+  const mode = parseMode(searchParams.get("poziom"));
   const sessionKey = searchParams.get("sesja") ?? "preview";
   const requestedExerciseId = searchParams.get("zadanie") ?? "";
-  const notebookEntryId = Number(searchParams.get("zeszyt") ?? "0");
   const fromDailyPlan = searchParams.get("plan") === "dzienny";
-
-  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [lessonData, setLessonData] = useState<Lesson | null>(null);
   const [topic, setTopic] = useState<Topic | null>(null);
-  const [topicLessons, setTopicLessons] = useState<Lesson[]>([]);
-  const [allExercises, setAllExercises] = useState<Exercise[]>([]);
-  const [mode, setMode] = useState<PracticeMode>(initialMode);
-  const [started, setStarted] = useState(Boolean(searchParams.get("poziom")));
+  const [nextLesson, setNextLesson] = useState<Lesson | null>();
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    api<Lesson>(`/api/lessons/${lessonId}`, { signal })
+      .then(async lesson => {
+        if (signal.aborted) return;
+        setLessonData(lesson);
+        const topic = await api<Topic>(`/api/topics/${lesson.topicId}`, { signal });
+        if (!signal.aborted) setTopic(topic);
+      })
+      .catch(reason => {
+        if (!signal.aborted) setError(reason instanceof Error ? reason.message : "Nie udało się pobrać lekcji.");
+      });
+    return () => controller.abort();
+  }, [lessonId]);
+
+  // The next lesson is only needed in the summary. Never delay the first question for it.
+  useEffect(() => {
+    if (!started || !lessonData || fromDailyPlan || nextLesson !== undefined) return;
+    const controller = new AbortController();
+    api<Lesson[]>(`/api/topics/${lessonData.topicId}/lessons`, { signal: controller.signal })
+      .then(lessons => {
+        if (controller.signal.aborted) return;
+        const index = lessons.findIndex(item => item.id === lessonData.id);
+        if (index >= 0) setNextLesson(lessons[index + 1] ?? null);
+      })
+      .catch(() => { /* The summary links back to the topic if the list is unavailable. */ });
+    return () => controller.abort();
+  }, [started, lessonData, fromDailyPlan, nextLesson]);
+
+  if (error) return <div className="edu-container"><div role="alert" className="edu-alert">{error}</div></div>;
+  return <PracticeSession
+    key={JSON.stringify([started, mode, sessionKey, requestedExerciseId])}
+    lessonId={lessonId} lesson={lessonData} topic={topic} nextLesson={nextLesson}
+    mode={mode} sessionKey={sessionKey} started={started}
+    requestedExerciseId={requestedExerciseId} fromDailyPlan={fromDailyPlan}
+  />;
+}
+
+type PracticeSessionProps = {
+  lessonId: string;
+  lesson: Lesson | null;
+  topic: Topic | null;
+  nextLesson: Lesson | null | undefined;
+  mode: PracticeMode;
+  sessionKey: string;
+  started: boolean;
+  requestedExerciseId: string;
+  fromDailyPlan: boolean;
+};
+
+function PracticeSession({
+  lessonId, lesson, topic, nextLesson, mode, sessionKey, started, requestedExerciseId, fromDailyPlan,
+}: PracticeSessionProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { user } = useAuth();
+  const notebookEntryId = Number(searchParams.get("zeszyt") ?? "0");
+  const [exercises, setExercises] = useState<Exercise[]>([]);
   const [answerDrafts, setAnswerDrafts] = useState<Record<string, string>>({});
   const [fractionDrafts, setFractionDrafts] = useState<Record<string, FractionAnswer>>({});
   const [feedback, setFeedback] = useState<Record<string, AnswerResult>>({});
@@ -100,7 +162,6 @@ export default function PracticePage() {
   const [sessionReward, setSessionReward] = useState<LearningReward | null>(null);
 
   const requestedNumber = Number(searchParams.get("nr") ?? "1");
-  const exercises = allExercises;
   const currentIndex = Math.min(Math.max(requestedNumber - 1, 0), Math.max(exercises.length - 1, 0));
   const exercise = exercises[currentIndex];
   const answer = exercise ? answerDrafts[exercise.id] ?? "" : "";
@@ -127,10 +188,6 @@ export default function PracticePage() {
     [exercises, revealedSolutions, results],
   );
   const progressPercent = exercises.length ? Math.round(((currentIndex + 1) / exercises.length) * 100) : 0;
-  const nextLesson = useMemo(() => {
-    const currentLessonIndex = topicLessons.findIndex((item) => item.id === lesson?.id);
-    return currentLessonIndex >= 0 ? topicLessons[currentLessonIndex + 1] ?? null : null;
-  }, [lesson?.id, topicLessons]);
 
   const isFractionAnswer = exercise?.answerType === "FRACTION";
   const submittedAnswer = isFractionAnswer
@@ -141,31 +198,28 @@ export default function PracticePage() {
     : Boolean(answer.trim());
 
   useEffect(() => {
-    const query = new URLSearchParams({ mode: initialMode, session: sessionKey });
+    if (!started) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const query = new URLSearchParams({ mode, session: sessionKey });
     if (requestedExerciseId) query.set("exerciseId", requestedExerciseId);
-    Promise.all([
-      api<Lesson>(`/api/lessons/${params.lessonId}`),
-      api<Exercise[]>(`/api/lessons/${params.lessonId}/exercises?${query.toString()}`),
-    ])
-      .then(async ([lessonData, exerciseData]) => {
-        setMode(initialMode);
-        setLesson(lessonData);
-        setAllExercises(exerciseData);
-        const [topicData, lessonsData] = await Promise.all([
-          api<Topic>(`/api/topics/${lessonData.topicId}`),
-          api<Lesson[]>(`/api/topics/${lessonData.topicId}/lessons`),
-        ]);
-        setTopic(topicData);
-        setTopicLessons(lessonsData);
+    api<Exercise[]>(`/api/lessons/${lessonId}/exercises?${query.toString()}`, { signal })
+      .then(items => {
+        if (signal.aborted) return;
+        if (!items.length) setError("Brak ćwiczeń w tym trybie. Wybierz inny sposób nauki.");
+        else setExercises(items);
       })
-      .catch((reason) => setError(reason instanceof Error ? reason.message : "Nie udało się pobrać ćwiczeń."));
-  }, [params.lessonId, initialMode, sessionKey, requestedExerciseId]);
+      .catch(reason => {
+        if (!signal.aborted) setError(reason instanceof Error ? reason.message : "Nie udało się pobrać ćwiczeń.");
+      });
+    return () => controller.abort();
+  }, [started, lessonId, mode, sessionKey, requestedExerciseId]);
 
   useEffect(() => {
-    if (!user || !started || finished || !exercise || exercises.length === 0 || fromDailyPlan) return;
+    if (!user || !topic || !started || finished || !exercise || exercises.length === 0 || fromDailyPlan) return;
 
     const saveTimer = window.setTimeout(() => {
-      api(`/api/progress/resume/lessons/${params.lessonId}`, {
+      api(`/api/progress/resume/lessons/${lessonId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -180,28 +234,9 @@ export default function PracticePage() {
     }, 250);
 
     return () => window.clearTimeout(saveTimer);
-  }, [user, started, finished, exercise, currentIndex, exercises.length, mode, params.lessonId, fromDailyPlan]);
-
-  const resetSession = () => {
-    setFeedback({});
-    setResults({});
-    setAttempts({});
-    setSolvedOnAttempt({});
-    setHintUsed({});
-    setRevealedSolutions({});
-    setAnswerDrafts({});
-    setFractionDrafts({});
-    setFurthestIndex(0);
-    setProgressSaved(false);
-    setSessionReward(null);
-    setFinished(false);
-    setError(null);
-  };
+  }, [user, topic, started, finished, exercise, currentIndex, exercises.length, mode, lessonId, fromDailyPlan]);
 
   const startSession = (selectedMode: PracticeMode) => {
-    resetSession();
-    setMode(selectedMode);
-    setStarted(true);
     const nextSessionKey = crypto.randomUUID();
     const query = new URLSearchParams({
       poziom: selectedMode.toLowerCase(),
@@ -210,7 +245,7 @@ export default function PracticePage() {
     });
     if (fromDailyPlan) query.set("plan", "dzienny");
     if (requestedExerciseId) query.set("zadanie", requestedExerciseId);
-    router.replace(`/cwiczenia/${params.lessonId}?${query.toString()}`);
+    router.replace(`/cwiczenia/${lessonId}?${query.toString()}`);
   };
 
   const sessionUrl = (index: number) => {
@@ -221,7 +256,7 @@ export default function PracticePage() {
     });
     if (fromDailyPlan) query.set("plan", "dzienny");
     if (requestedExerciseId) query.set("zadanie", requestedExerciseId);
-    return `/cwiczenia/${params.lessonId}?${query.toString()}`;
+    return `/cwiczenia/${lessonId}?${query.toString()}`;
   };
 
   const goTo = (index: number) => {
@@ -241,7 +276,7 @@ export default function PracticePage() {
     if (user && !fromDailyPlan) {
       setSavingProgress(true);
       try {
-        const completion = await api<LessonProgressItem>(`/api/progress/lessons/${params.lessonId}/complete`, {
+        const completion = await api<LessonProgressItem>(`/api/progress/lessons/${lessonId}/complete`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -353,18 +388,17 @@ export default function PracticePage() {
   };
 
   const changeMode = () => {
-    resetSession();
-    setStarted(false);
-    router.replace(`/cwiczenia/${params.lessonId}${fromDailyPlan ? "?plan=dzienny" : ""}`);
+    router.replace(`/cwiczenia/${lessonId}${fromDailyPlan ? "?plan=dzienny" : ""}`);
   };
 
   return (
-    <main className="edu-app edu-session-page edu-practice-page">
-      <LearningHeader />
-      {error && <div className="edu-container"><div className="edu-alert"><strong>Wystąpił problem.</strong><p>{error}</p></div></div>}
-      {(!lesson || !topic || allExercises.length === 0) && !error && <div className="edu-state">Przygotowuję ćwiczenia…</div>}
+    <>
+      {error && <div className="edu-container"><div role="alert" className="edu-alert"><strong>Wystąpił problem.</strong><p>{error}</p>
+        {!exercises.length && <button type="button" className="edu-button" onClick={changeMode}>Wróć do wyboru trybu</button>}
+      </div></div>}
+      {(!lesson || !topic || (started && !exercises.length)) && !error && <div className="edu-state" role="status">Przygotowuję ćwiczenia…</div>}
 
-      {lesson && topic && allExercises.length > 0 && (
+      {lesson && topic && (!started || exercises.length > 0) && (
         <div className="edu-container edu-session-shell">
           <header className="edu-session-header">
             <div>
@@ -538,6 +572,6 @@ export default function PracticePage() {
           )}
         </div>
       )}
-    </main>
+    </>
   );
 }

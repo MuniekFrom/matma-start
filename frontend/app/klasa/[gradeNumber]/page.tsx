@@ -1,50 +1,32 @@
-"use client";
-
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
 import { LearningHeader } from "../../../components/LearningHeader";
-import { api, Topic } from "../../../lib/api";
+import { getGradeTopics } from "../../../lib/curriculum-seo";
 
-export default function GradePage() {
-  const params = useParams<{ gradeNumber: string }>();
-  const gradeNumber = Number(params.gradeNumber);
-  const [loadState, setLoadState] = useState<{ gradeNumber: number; topics: Topic[]; error: string | null } | null>(null);
-  const isCurrentGradeLoaded = loadState?.gradeNumber === gradeNumber;
-  const topics = useMemo(() => isCurrentGradeLoaded ? loadState?.topics ?? [] : [], [isCurrentGradeLoaded, loadState]);
-  const loading = !isCurrentGradeLoaded;
-  const error = isCurrentGradeLoaded ? loadState.error : null;
-  const totals = useMemo(() => ({
+export default async function GradePage({ params }: { params: Promise<{ gradeNumber: string }> }) {
+  const gradeNumber = Number((await params).gradeNumber);
+  const result = await getGradeTopics(gradeNumber);
+  const topics = result ?? [];
+  const totals = {
     lessons: topics.reduce((sum, topic) => sum + topic.lessonCount, 0),
     tests: topics.reduce((sum, topic) => sum + topic.exerciseCount, 0),
-  }), [topics]);
-
-  useEffect(() => {
-    api<Topic[]>(`/api/grades/${gradeNumber}/topics`)
-      .then((data) => setLoadState({ gradeNumber, topics: data, error: null }))
-      .catch((reason) => setLoadState({
-        gradeNumber,
-        topics: [],
-        error: reason instanceof Error ? reason.message : "Nie udało się pobrać działów.",
-      }));
-  }, [gradeNumber]);
+  };
 
   return (
     <main className="edu-app">
       <LearningHeader />
       <section className="edu-subhero">
         <div className="edu-container">
-          <nav className="edu-breadcrumbs" aria-label="Okruszki"><Link href="/">Start</Link><span>›</span><b>Klasa {gradeNumber}</b></nav>
+          <nav className="edu-breadcrumbs dark" aria-label="Okruszki"><Link href="/">Start</Link><span>›</span><b>Klasa {gradeNumber}</b></nav>
           <div className="edu-subhero-grid">
             <div>
               <span className="edu-eyebrow light"><i /> Program nauki</span>
               <h1>Matematyka<br /><em>klasa {gradeNumber}</em></h1>
               <p>Wybierz dział, a następnie konkretną lekcję. Każda lekcja prowadzi od wyjaśnienia do samodzielnych ćwiczeń.</p>
             </div>
-            <div className="edu-grade-summary">
+            {result && <div className="edu-grade-summary">
               <span className="edu-grade-summary-number">{gradeNumber}</span>
               <div><small>W tej klasie</small><p><strong>{topics.length}</strong> działów</p><p><strong>{totals.lessons}</strong> lekcji</p><p><strong>{totals.tests}</strong> pytań testowych</p></div>
-            </div>
+            </div>}
           </div>
         </div>
       </section>
@@ -59,8 +41,7 @@ export default function GradePage() {
             <div><span className="edu-eyebrow"><i /> Spis treści</span><h2>Działy w klasie {gradeNumber}</h2></div>
             <p>Zacznij od pierwszego działu lub wybierz materiał, który chcesz teraz powtórzyć.</p>
           </div>
-          {loading && <div className="edu-state">Przygotowuję program klasy…</div>}
-          {error && <div className="edu-alert"><strong>Nie udało się otworzyć programu.</strong><p>{error}</p></div>}
+          {!result && <div className="edu-alert" role="alert"><strong>Nie udało się pobrać działów.</strong><p>Odśwież stronę, aby spróbować ponownie.</p></div>}
           <div className="edu-topic-grid">
             {topics.map((topic, index) => (
               <Link className="edu-topic-card" href={`/dzial/${topic.id}`} key={topic.id}>

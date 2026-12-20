@@ -301,9 +301,61 @@ test("daily challenge: retry, one completion, reload and a second device view", 
   await otherTab.close();
 });
 
+test("strona główna pozwala poprawić odpowiedź i znaleźć lekcję po temacie z klasą", async ({ page }) => {
+  const lesson = await scenario(page);
+  await page.goto("/");
+  const warmup = page.locator(".warmup");
+  await warmup.getByRole("button", { name: "6", exact: true }).click();
+  await expect(warmup).toContainText("Spróbuj jeszcze raz");
+  for (const [index, answer] of ["9", "9", "15"].entries()) {
+    if (index) await warmup.getByRole("button", { name: "Kolejne pytanie" }).click();
+    await warmup.getByRole("button", { name: answer, exact: true }).click();
+    await expect(warmup).toContainText("Brawo!");
+  }
+  await expect(warmup.getByRole("link", { name: "Zagraj w minigry" })).toHaveAttribute("href", "/minigry");
+  await page.getByRole("button", { name: "Szukaj lekcji" }).click();
+  const search = page.getByRole("dialog");
+  await search.getByRole("searchbox").fill(lesson.lessonTitle + ", klasa " + lesson.gradeNumber);
+  await search.getByRole("link", { name: new RegExp(escapeRegExp(lesson.lessonTitle)) }).click();
+  await expect(page).toHaveURL("/lekcja/" + lesson.lessonId);
+});
+
 test("daily challenge explains sign-in requirement to guests", async ({ page }) => {
   await page.goto("/zadanie-dnia");
   await expect(page.getByRole("heading", { name: "Zadanie dnia", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Zaloguj się i zacznij" })).toBeVisible();
   await expect(page.getByLabel("Twoja odpowiedź", { exact: true })).toHaveCount(0);
+});
+
+test("ćwiczenia pobierają zadania dopiero po wyborze trybu i nie czekają na listę lekcji", async ({ page }) => {
+  const { lessonId, topicId } = await scenario(page);
+  const lesson = `${BACKEND_URL}/api/lessons/${lessonId}`;
+  const topic = `${BACKEND_URL}/api/topics/${topicId}`;
+  const sessions: URL[] = [];
+  let listRequests = 0;
+  page.on("request", request => {
+    if (request.url().startsWith(`${lesson}/exercises?`)) sessions.push(new URL(request.url()));
+  });
+  // A failure in the optional next-lesson suggestion must not block practice.
+  await page.route(`${topic}/lessons`, route => {
+    listRequests++;
+    return route.abort();
+  });
+  await page.goto(`/cwiczenia/${lessonId}?nr=1`);
+  const choose = page.getByRole("button", { name: /Pełna ścieżka/ });
+  await expect(choose).toBeVisible();
+  expect(sessions).toHaveLength(0);
+  expect(listRequests).toBe(0);
+
+  await choose.click();
+  await expect(page.getByRole("button", { name: "Sprawdź odpowiedź" })).toBeVisible();
+  await expect.poll(() => listRequests).toBeGreaterThan(0);
+  expect(sessions.length).toBeGreaterThan(0);
+  const sessionId = new URL(page.url()).searchParams.get("sesja");
+  expect(sessionId).toBeTruthy();
+  expect(sessions.every(url => url.searchParams.get("session") === sessionId)).toBe(true);
+  const before = sessions.length;
+  await page.getByRole("button", { name: "Zmień tryb" }).click();
+  await expect(choose).toBeVisible();
+  expect(sessions).toHaveLength(before);
 });

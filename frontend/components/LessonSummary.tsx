@@ -14,7 +14,7 @@ type LessonSummaryProps = {
   progressSaved: boolean;
   signedIn: boolean;
   fromDailyPlan: boolean;
-  nextLesson: Lesson | null;
+  nextLesson: Lesson | null | undefined;
   topicId: string;
   reward: LearningReward | null;
   onRepeat: () => void;
@@ -63,14 +63,16 @@ export function LessonSummary({
       ? `/lekcja/${lesson.id}`
       : nextLesson
         ? `/lekcja/${nextLesson.id}`
-        : `/zadania/${topicId}?nr=1`;
+        : nextLesson === null ? `/zadania/${topicId}?nr=1` : `/dzial/${topicId}`;
   const continueDescription = fromDailyPlan
     ? "Wróć do planu i wykonaj następny krok na dziś."
     : reviewCount > 0
       ? "Najpierw wróć do krótkiej teorii i przykładów z tej lekcji."
       : nextLesson
         ? `Następna lekcja: ${nextLesson.title}`
-        : "Masz za sobą ostatnią lekcję. Czas na test całego działu.";
+        : nextLesson === null
+          ? "Masz za sobą ostatnią lekcję. Czas na test całego działu."
+          : "Wróć do działu i wybierz kolejny temat.";
 
   return (
     <section className={`edu-lesson-summary reward-${sessionMedal.tone}`} aria-labelledby="lesson-summary-title">

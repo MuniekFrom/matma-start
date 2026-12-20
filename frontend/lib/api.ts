@@ -67,11 +67,16 @@ export type AuthUser = {
   publicProfileEnabled: boolean;
 };
 
+async function responseError(response: Response, fallback: string) {
+  const body: unknown = await response.json().catch(() => null);
+  const message = body && typeof body === "object" && "message" in body ? body.message : null;
+  return new Error(typeof message === "string" && message.trim() ? message : fallback);
+}
+
 export async function downloadAccountData(): Promise<Blob> {
   const response = await fetch(`${API_URL}/api/profile/data-export`, { credentials: "include" });
   if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    throw new Error(body?.message ?? "Nie udało się przygotować danych.");
+    throw await responseError(response, "Nie udało się przygotować danych.");
   }
   return response.blob();
 }
@@ -508,8 +513,7 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
     credentials: "include",
   });
   if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    throw new Error(body?.message ?? "Nie udało się wykonać operacji.");
+    throw await responseError(response, "Nie udało się wykonać operacji.");
   }
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MinigameCompletion } from "./MoreMinigames";
+import { MinigameCompletion } from "./MinigameUI";
 import { roundProof, useMinigameRounds } from "./useMinigameRounds";
 
 export function ResultHunter() {

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import "./redesign.css";
+import "./study.css";
 import { AuthProvider } from "../components/AuthContext";
 import { LegalFooter } from "../components/LegalFooter";
 import { getSiteUrl } from "../lib/site-url";

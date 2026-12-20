@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { LearningHeader } from "../../components/LearningHeader";
 import { MathLabGallery } from "../../components/InteractiveMathLab";

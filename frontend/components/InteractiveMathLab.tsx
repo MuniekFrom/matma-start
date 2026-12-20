@@ -1,8 +1,7 @@
 "use client";
 
 import { CSSProperties, PointerEvent as ReactPointerEvent, useRef, useState } from "react";
-
-export type MathLabKind = "fractions" | "number-line" | "coordinates" | "figures" | "area-perimeter" | "clock" | "money" | "graph" | "prism-net";
+import type { MathLabKind } from "../lib/math-lab";
 
 export const LAB_OPTIONS: { kind: MathLabKind; label: string; short: string }[] = [
   { kind: "fractions", label: "Kolorowe ułamki", short: "Ułamki" },
@@ -27,24 +26,6 @@ const LAB_COPY: Record<MathLabKind, { eyebrow: string; title: string; descriptio
   graph: { eyebrow: "Od wzoru do obrazu", title: "Zmieniaj wzór i obserwuj wykres", description: "Suwaki zmieniają nachylenie i położenie prostej. Punkt pokazuje konkretną parę x oraz y." },
   "prism-net": { eyebrow: "Od płaskiej siatki do bryły", title: "Złóż siatkę graniastosłupa", description: "Rozłóż bryłę na ściany, policz je, a następnie uruchom składanie." },
 };
-
-function normalize(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-export function detectMathLab(lessonId: string, topicId: string, lessonTitle: string): MathLabKind | null {
-  const source = normalize(`${lessonId} ${topicId} ${lessonTitle}`);
-  if (/(siatk|graniast|prostopadlosc|szescian|ostroslup|bryl|solid|prism)/.test(source)) return "prism-net";
-  if (/(wspolrzed|coordinate|punkt.*uklad)/.test(source)) return "coordinates";
-  if (/(wykres|diagram|funkcj|statyst|graph)/.test(source)) return "graph";
-  if (/(monet|banknot|pieniadz|zakup|money)/.test(source)) return "money";
-  if (/(zegar|godzin|czas|clock)/.test(source)) return "clock";
-  if (/(obwod|pole figur|pole prost|pole kwadrat|area|perimeter)/.test(source)) return "area-perimeter";
-  if (/(os liczbow|number.line|liczb.*osi|porownywanie liczb calkow)/.test(source)) return "number-line";
-  if (/(ulam|fraction)/.test(source)) return "fractions";
-  if (/(figur|trojkat|czworokat|wielokat|prostokat|kwadrat|geometry)/.test(source)) return "figures";
-  return null;
-}
 
 function FractionValue({ numerator, denominator }: { numerator: number; denominator: number }) {
   return <span className="edu-lab-fraction" aria-label={`${numerator} przez ${denominator}`}><b>{numerator}</b><i /><b>{denominator}</b></span>;
@@ -95,7 +76,9 @@ function CoordinateLab() {
     const rect = event.currentTarget.getBoundingClientRect();
     const rawX = ((event.clientX - rect.left) / rect.width * 360 - 30) / 30 - 5;
     const rawY = 5 - ((event.clientY - rect.top) / rect.height * 360 - 30) / 30;
-    setPoint({ x: Math.max(-5, Math.min(5, Math.round(rawX))), y: Math.max(-5, Math.min(5, Math.round(rawY))) });
+    const x = Math.max(-5, Math.min(5, Math.round(rawX)));
+    const y = Math.max(-5, Math.min(5, Math.round(rawY)));
+    setPoint(current => current.x === x && current.y === y ? current : { x, y });
   };
   const grid = Array.from({ length: 11 }, (_, index) => 30 + index * 30);
   return (
@@ -250,9 +233,8 @@ function LabShell({ kind, compact = false }: { kind: MathLabKind; compact?: bool
   );
 }
 
-export function InteractiveMathLab({ lessonId, topicId, lessonTitle }: { lessonId: string; topicId: string; lessonTitle: string }) {
-  const kind = detectMathLab(lessonId, topicId, lessonTitle);
-  return kind ? <LabShell kind={kind} compact /> : null;
+export function InteractiveMathLab({ kind }: { kind: MathLabKind }) {
+  return <LabShell kind={kind} compact />;
 }
 
 export function MathLabGallery() {

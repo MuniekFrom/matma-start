@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { LearningHeader } from "../../components/LearningHeader";
 import { ResultHunter } from "../../components/ResultHunter";
-import { MoreMinigames, MinigameCompletion } from "../../components/MoreMinigames";
+import { MoreMinigames } from "../../components/MoreMinigames";
+import { MinigameCompletion } from "../../components/MinigameUI";
 
 export default function Minigry() {
   const [run, setRun] = useState(0);
   return <main className="edu-app"><LearningHeader/><section className="edu-container" style={{ paddingTop: 48, paddingBottom: 80 }}>
     <span className="edu-eyebrow">Minigry matematyczne</span>
-    <h1>Graj, ucz się i zdobywaj medale</h1>
+    <h1 className="study-games-title">Graj, ucz się i zdobywaj medale</h1>
     <p>Ukończ minigry, aby rozwijać swoją kolekcję medali.</p>
     <PlaceValueGame key={run} onAgain={() => setRun(value => value + 1)} />
     <ResultHunter />

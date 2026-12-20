@@ -4,7 +4,7 @@ import { API_URL, Lesson, Topic } from "./api";
 export type SeoIndex = {
   grades: number[];
   topics: { id: string; gradeNumber: number }[];
-  lessons: { id: string; topicId: string; gradeNumber: number }[];
+  lessons: { id: string; topicId: string; gradeNumber: number; title: string }[];
 };
 
 async function publicApi<T>(path: string): Promise<T | null> {

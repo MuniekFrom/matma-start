@@ -1,9 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LearningHeader } from "../../../components/LearningHeader";
-import { InteractiveMathLab, detectMathLab } from "../../../components/InteractiveMathLab";
+import { InteractiveMathLab } from "../../../components/InteractiveMathLab";
+import { detectMathLab } from "../../../lib/math-lab";
 import { MathText } from "../../../components/MathText";
 import { SolutionSteps } from "../../../components/SolutionSteps";
 import type { Lesson, Topic } from "../../../lib/api";
@@ -29,7 +28,7 @@ export default function LessonView({ lesson, topic, heading, introduction, child
   const error = !lesson || !topic ? "Spróbuj odświeżyć stronę za chwilę." : null;
 
   const examples = lesson ? (lesson.examples?.length ? lesson.examples : [lesson.example]) : [];
-  const hasLab = Boolean(lesson && detectMathLab(lesson.id, lesson.topicId, lesson.title));
+  const lab = lesson && detectMathLab(lesson.id, lesson.topicId, lesson.title);
 
   return (
     <main className="edu-app edu-lesson-page">
@@ -58,7 +57,7 @@ export default function LessonView({ lesson, topic, heading, introduction, child
 
             <div className="edu-lesson-layout">
               <article className="edu-lesson-content">
-                {hasLab && lesson && <InteractiveMathLab lessonId={lesson.id} topicId={lesson.topicId} lessonTitle={lesson.title} />}
+                {lab && <InteractiveMathLab kind={lab} />}
                 <section className="edu-learning-block edu-concept-block" id="pojecie">
                   <div className="edu-block-heading"><span>01</span><div><small>Zacznij od sensu</small><h2>Zrozum pojęcie</h2><p>Zanim użyjesz wzoru lub algorytmu, zobacz, co naprawdę oznacza ten temat.</p></div></div>
                   <div className="edu-concept-explanation"><span>Najprościej mówiąc</span><p><MathText text={lesson.conceptExplanation} /></p></div>
@@ -114,7 +113,7 @@ export default function LessonView({ lesson, topic, heading, introduction, child
               </article>
 
               <aside className="edu-lesson-aside">
-                <div className="edu-lesson-nav-card"><small>W tej lekcji</small>{hasLab && <a href="#laboratorium"><span>00</span>Zobacz działanie</a>}<a href="#pojecie"><span>01</span>Wyjaśnienie</a><a href="#metoda"><span>02</span>Metoda</a><a href="#przyklady"><span>03</span>Przykłady</a>{children && <a href="#rozszerzenie"><span>+</span>Dodatkowe zadania</a>}<a href="#zapamietaj"><span>04</span>Sprawdzenie</a></div>
+                <div className="edu-lesson-nav-card"><small>W tej lekcji</small>{lab && <a href="#laboratorium"><span>00</span>Zobacz działanie</a>}<a href="#pojecie"><span>01</span>Wyjaśnienie</a><a href="#metoda"><span>02</span>Metoda</a><a href="#przyklady"><span>03</span>Przykłady</a>{children && <a href="#rozszerzenie"><span>+</span>Dodatkowe zadania</a>}<a href="#zapamietaj"><span>04</span>Sprawdzenie</a></div>
                 <div className="edu-practice-card"><span className="edu-aside-icon">✎</span><small>Teraz Twoja kolej</small><h2>Sprawdź, czy już umiesz</h2><p>Masz {lesson.exerciseCount} zadań z podpowiedziami i pełnym wyjaśnieniem.</p><Link className="edu-button edu-button-primary full" href={`/cwiczenia/${lesson.id}?nr=1`}>Rozpocznij ćwiczenia <span>→</span></Link></div>
               </aside>
             </div>

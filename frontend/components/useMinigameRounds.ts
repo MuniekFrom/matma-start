@@ -20,7 +20,8 @@ export function useMinigameRounds(gameId: string) {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
+    const { signal } = controller;
     const key = "minigame-recent-" + gameId;
     let previous: string[] = [];
     try {
@@ -30,14 +31,18 @@ export function useMinigameRounds(gameId: string) {
       previous = [];
     }
     const exclude = previous.filter(value => typeof value === "string").slice(0, 40).join(",");
-    api<MinigameRound[]>("/api/minigames/" + gameId + "/rounds?exclude=" + encodeURIComponent(exclude))
+    api<MinigameRound[]>("/api/minigames/" + gameId + "/rounds?exclude=" + encodeURIComponent(exclude), { signal })
       .then(result => {
-        if (!active) return;
+        if (signal.aborted) return;
+        if (!result.length) {
+          setError(true);
+          return;
+        }
         setRounds(result);
         try { sessionStorage.setItem(key, JSON.stringify(result.map(round => round.id))); } catch { /* Pamięć przeglądarki może być wyłączona. */ }
       })
-      .catch(() => { if (active) setError(true); });
-    return () => { active = false; };
+      .catch(() => { if (!signal.aborted) setError(true); });
+    return () => controller.abort();
   }, [gameId]);
 
   return { rounds, error };

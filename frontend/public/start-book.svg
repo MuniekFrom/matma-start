@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="cover" x2=".8" y2="1">
+      <stop stop-color="#508aff"/><stop offset="1" stop-color="#2356ec"/>
+    </linearGradient>
+    <linearGradient id="spine" x2="1" y2=".1">
+      <stop stop-color="#1746c9"/><stop offset="1" stop-color="#3261ed"/>
+    </linearGradient>
+    <path id="spark" d="M0-19Q2-2 17 0Q2 2 0 19Q-2 2-17 0Q-2-2 0-19Z"/>
+    <g id="plus" stroke-linecap="round" stroke-width="8"><path d="M-12 0H12M0-12V12"/></g>
+  </defs>
+  <path fill="#dbe7ff" d="M129 164C155 55 304 15 433 66c117 46 149 180 91 267-50 74-173 86-286 52C112 346 67 247 129 164Z"/>
+  <path d="M73 287C42 254 62 206 130 172 267 104 537 106 576 194c34 77-89 149-244 169-79 10-172 5-224-26" stroke="#88a8ef" stroke-width="2.5" stroke-dasharray="7 9" stroke-linecap="round"/>
+  <ellipse cx="322" cy="435" rx="143" ry="12" fill="#2044ad" opacity=".11"/>
+  <g stroke="#142960" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A set square and a pencil -->
+    <g transform="translate(85 97) rotate(-17)">
+      <path d="M0 5Q0-3 7 3L88 81Q94 88 86 88H5Q0 88 0 83Z M23 45V67H46Z" fill="#2fb59b" fill-rule="evenodd"/>
+      <path d="M0 0Q0-8 7-2L88 76Q94 83 86 83H5Q0 83 0 78Z M23 40V62H46Z" fill="#5be0bf" fill-rule="evenodd"/>
+      <path d="M11 83V74M23 83V77M35 83V74M47 83V77M59 83V74" stroke-width="2.4"/>
+    </g>
+    <g transform="translate(571 262) rotate(34)">
+      <path d="M-16 0V119L0 155 16 119V0Q16-9 7-9H-7Q-16-9-16 0Z" fill="#ffb02c"/>
+      <path d="M-13 22H1V119H-13Z" fill="#ffdf61" stroke="none"/>
+      <path d="M-16 0Q-16-9-7-9H7Q16-9 16 0V15H-16Z" fill="#ff847a"/>
+      <path d="M-17 12H17V25H-17Z" fill="#fff"/>
+      <path d="M-16 119L-7 115 0 119 8 115 16 119 0 155Z" fill="#ffdfb4"/>
+      <path d="M-5 143H5L0 154Z" fill="#142960"/>
+    </g>
+    <!-- Arms and legs -->
+    <g stroke-width="16">
+      <path d="M245 243Q174 248 145 300M422 218Q483 223 494 142M294 325Q275 379 210 369M364 315Q370 359 403 385"/>
+    </g>
+    <g transform="translate(219 371) rotate(20)">
+      <path d="M2-20L-2 10Q-13 40-48 38L-54-29Q-38-38-27-12Z" fill="#ffbd37"/>
+      <path d="M-50 37Q-62 13-59-23Q-58-34-49-33L-39 37Q-47 41-50 37Z" fill="#fff"/>
+      <path d="M-26-12L-16-3M-14-14L-5-7" stroke-width="3"/>
+      <path d="M0-20L9-16L1 12L-10 9Z" fill="#fff"/>
+    </g>
+    <g transform="translate(403 382) rotate(-17)">
+      <path d="M-17-2Q-22 19-16 33H61Q68 7 44 2Q35 0 20 4L12-10Z" fill="#ffc33b"/>
+      <path d="M-19 26H62Q68 27 64 37Q36 44-21 38Z" fill="#fff"/>
+      <path d="M21 5L17 14M34 3L30 12" stroke-width="3"/>
+      <path d="M-20 1L-22-9 10-19 15-8Z" fill="#fff"/>
+    </g>
+    <g transform="translate(139 302) rotate(18)">
+      <rect x="-16" y="-13" width="36" height="14" rx="6" fill="white"/>
+      <path d="M-13 0C-41 12-29 36-19 35Q-11 45-3 38Q10 43 12 27C29 32 32 16 15 1Z" fill="white"/>
+      <path d="M-19 35L-18 25M-3 38L-2 28" stroke-width="3"/>
+    </g>
+    <!-- Book with a stitched spine and ribbon -->
+    <g transform="rotate(-11 322 224)">
+      <rect x="213" y="106" width="219" height="236" rx="17" fill="#173ba0"/>
+      <path d="M227 296H424V334H227Q205 334 205 315Q205 296 227 296Z" fill="#fff"/>
+      <path d="M230 317H421M309 325H421" stroke="#b6caf1" stroke-width="3"/>
+      <path d="M355 316H389V364L372 353 355 364Z" fill="#ffb733"/>
+      <path d="M227 88H414Q430 88 430 104V299Q430 308 421 308H227Q205 308 205 327V110Q205 88 227 88Z" fill="url(#cover)" stroke-width="5"/>
+      <path d="M240 89V307H224Q205 309 205 327V109Q205 89 226 89Z" fill="url(#spine)"/>
+      <path d="M252 102H408Q417 102 417 111V151" stroke="#8eb8ff" stroke-width="4"/>
+      <path d="M222 110V282" stroke="#86a8ff" stroke-width="3" stroke-dasharray="6 9"/>
+      <rect x="270" y="119" width="120" height="37" rx="9" fill="#f3f8ff" stroke-width="3.5"/>
+      <path d="M285 137H298M291.5 130.5V143.5M310 137H323M337 132L347 142M337 142L347 132M361 134H375M361 141H375" stroke="#2245ab" stroke-width="4"/>
+      <g fill="#102453" stroke="none">
+        <ellipse cx="292" cy="207" rx="10" ry="16"/><ellipse cx="369" cy="207" rx="10" ry="16"/>
+        <g fill="white"><circle cx="295" cy="201" r="3.5"/><circle cx="372" cy="201" r="3.5"/></g>
+        <g fill="#ff9796"><ellipse cx="272" cy="229" rx="12" ry="7"/><ellipse cx="389" cy="229" rx="12" ry="7"/></g>
+      </g>
+      <path d="M306 232Q329 238 352 232C349 274 310 269 306 232Z" fill="#142960"/>
+      <path d="M314 252Q327 239 345 252Q330 271 314 252Z" fill="#ff908d" stroke-width="2"/>
+    </g>
+    <!-- Waving glove -->
+    <g transform="translate(493 136) rotate(17)">
+      <path d="M-13 2C-47-10-47-47-32-40L-23-33-36-66C-39-79-25-83-19-71L-5-46-3-83C-1-96 15-94 15-81L14-49 25-71C32-82 45-74 41-63L31-34 40-44C51-54 61-42 54-32L37-8Q29 3 16 4Z" fill="white"/>
+      <path d="M-23-33Q3-38 7-17M-12-29Q-4-22-9-15" stroke-width="3"/>
+      <rect x="-18" y="-2" width="42" height="15" rx="7" fill="#fff"/>
+    </g>
+    <path d="M546 111L563 104M542 91L555 77M533 75L537 60M139 364L118 372M146 378L136 389" stroke="#315ee7" stroke-width="4"/>
+  </g>
+  <use href="#spark" transform="translate(194 73) scale(1.05)" fill="#ffb621" stroke="#f4a300" stroke-width="2"/>
+  <use href="#spark" transform="translate(461 301)" fill="#ffb621"/>
+  <use href="#spark" transform="translate(79 258) scale(.7)" fill="#3665ec"/>
+  <use href="#spark" transform="translate(330 396) scale(.6)" fill="#285ced"/>
+  <use href="#plus" transform="translate(398 46) rotate(18)" stroke="#ff765b"/>
+  <use href="#plus" transform="translate(584 204) rotate(30)" stroke="#386af4"/>
+  <use href="#plus" transform="translate(82 347) rotate(44)" stroke="#ff896c"/>
+  <g stroke-linecap="round" stroke="#5279ed" stroke-width="4">
+    <path d="M228 35L236 55M246 32L247 50M263 38L258 52"/>
+    <path d="M79 204L105 212M75 217L101 225" stroke-width="7"/>
+  </g>
+  <circle cx="552" cy="165" r="5" fill="#ffb324"/>
+  <circle cx="282" cy="400" r="6" fill="#ff896c"/>
+  <circle cx="163" cy="210" r="6" fill="#38bda3"/>
+</svg>

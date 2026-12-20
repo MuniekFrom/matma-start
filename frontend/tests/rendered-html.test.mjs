@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { detectMathLab } from "../lib/math-lab.ts";
+
+test("dobiera laboratorium do tematu i nie myli dziesiątek z siatkami brył", () => {
+  assert.equal(detectMathLab("l2-tens-ones", "g2-numbers", "Dziesiątki i jedności"), null);
+  assert.equal(detectMathLab("l3-hundreds-tens-ones", "g3-numbers", "Setki, dziesiątki i jedności"), null);
+  assert.equal(detectMathLab("l5", "g5", "Siatki brył"), "prism-net");
+  assert.equal(detectMathLab("l4", "g4", "Ułamki zwykłe"), "fractions");
+});
 
 const templateRoot = new URL("../", import.meta.url);
 const testApiUrl = process.env.NEXT_PUBLIC_API_URL;
