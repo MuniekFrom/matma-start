@@ -39,7 +39,7 @@ public class SeoIndexService {
                         .comparingInt((pl.matematykapodstawowka.curriculum.persistence.LessonEntity lesson) -> lesson.getGradeNumber())
                         .thenComparing(lesson -> lesson.getTopicId())
                         .thenComparingInt(lesson -> lesson.getSortOrder()))
-                .map(lesson -> new SeoLessonEntry(lesson.getId(), lesson.getTopicId(), lesson.getGradeNumber()))
+                .map(lesson -> new SeoLessonEntry(lesson.getId(), lesson.getTopicId(), lesson.getGradeNumber(), lesson.getTitle()))
                 .toList();
 
         return new SeoIndexResponse(grades, topics, lessons);

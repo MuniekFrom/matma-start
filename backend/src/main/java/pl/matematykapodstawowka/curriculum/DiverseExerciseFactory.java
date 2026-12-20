@@ -45,7 +45,7 @@ class DiverseExerciseFactory {
                     if (!questions.add(normalized) || shapes.getOrDefault(shape, 0) >= VARIANTS_PER_RECIPE) continue;
                     String answer = recipe.answer().startsWith("=")
                             ? BankNumber.evaluate(recipe.answer().substring(1), values).toString() : render(recipe.answer(), values);
-                    String explanation = finishExplanation(render(recipe.explanation(), values), answer, variant);
+                    String explanation = finishExplanation(render(recipe.explanation(), values), answer);
                     String id = ID_PREFIX + lesson.getId() + "-" + profileKey + "-" + recipe.id() + "-" + variant;
                     if (id.length() > 100) throw new IllegalStateException("Exercise id too long: " + id);
                     var exercise = new PracticeExerciseFactory.GeneratedExercise(
@@ -70,88 +70,27 @@ class DiverseExerciseFactory {
 
     private String variedInstruction(String reasoning, int variant) {
         List<String> choices = switch (reasoning) {
-            case "CALCULATE" -> List.of(
-                    "Oblicz dokładnie i wpisz wynik.",
-                    "Wyznacz wartość, zapisując potrzebne działanie.",
-                    "Wykonaj obliczenia i sprawdź otrzymany wynik.",
-                    "Policz uważnie. Zwróć uwagę na kolejność działań."
-            );
-            case "INVERSE" -> List.of(
-                    "Pracuj od wyniku do brakującej wartości.",
-                    "Znajdź brakującą liczbę za pomocą działania odwrotnego.",
-                    "Ustal niewiadomą i sprawdź ją w treści zadania.",
-                    "Odtwórz brakującą wartość krok po kroku."
-            );
-            case "ERROR" -> List.of(
-                    "Sprawdź rozumowanie i wskaż poprawną odpowiedź.",
-                    "Znajdź błąd, a następnie podaj prawidłowy wynik.",
-                    "Oceń rozwiązanie. Popraw krok, w którym pojawił się błąd.",
-                    "Zdecyduj, czy rozwiązanie jest poprawne, i uzasadnij wybór."
-            );
-            case "MODEL" -> List.of(
-                    "Zapisz sytuację matematycznie i oblicz wynik.",
-                    "Dobierz działanie do treści, a potem odpowiedz na pytanie.",
-                    "Utwórz model zadania i wykorzystaj go w obliczeniach.",
-                    "Przełóż opis na działanie lub równanie i rozwiąż je."
-            );
-            case "MULTISTEP" -> List.of(
-                    "Zaplanuj kolejne kroki i rozwiąż zadanie.",
-                    "Podziel rozwiązanie na etapy. Zapisz wynik końcowy.",
-                    "Wykonaj działania w logicznej kolejności.",
-                    "Rozwiąż zadanie etapami i sprawdź, czy wynik pasuje do treści."
-            );
-            case "COMPARE" -> List.of(
-                    "Porównaj dane i wybierz właściwą odpowiedź.",
-                    "Ustal relację między wielkościami.",
-                    "Wskaż większą, mniejszą albo równą wartość.",
-                    "Porównaj obie wartości, korzystając z jednej wspólnej postaci."
-            );
-            case "UNITS" -> List.of(
-                    "Oblicz i zapisz odpowiedź z właściwą jednostką.",
-                    "Najpierw sprowadź jednostki do wspólnej postaci, a potem wykonaj obliczenia.",
-                    "Zwróć uwagę na jednostki i podaj pełną odpowiedź.",
-                    "Przelicz potrzebne jednostki przed rozwiązaniem zadania."
-            );
-            case "CLASSIFY" -> List.of(
-                    "Rozpoznaj własność i przyporządkuj poprawną odpowiedź.",
-                    "Zaklasyfikuj obiekt na podstawie podanych cech.",
-                    "Wybierz kategorię, która spełnia wszystkie warunki.",
-                    "Sprawdź cechy po kolei i wskaż właściwą klasę."
-            );
-            case "DATA" -> List.of(
-                    "Odczytaj potrzebne dane i odpowiedz na pytanie.",
-                    "Wybierz informacje potrzebne do obliczenia wyniku.",
-                    "Przeanalizuj dane, a następnie wyciągnij wniosek.",
-                    "Uporządkuj podane informacje i wykonaj obliczenia."
-            );
-            case "CONSTRAINT" -> List.of(
-                    "Uwzględnij wszystkie warunki i znajdź rozwiązanie.",
-                    "Sprawdź, która odpowiedź spełnia każdy podany warunek.",
-                    "Odrzuć wartości niespełniające ograniczeń.",
-                    "Połącz podane warunki i wyznacz dopuszczalny wynik."
-            );
-            case "ORDER" -> List.of(
-                    "Ułóż wartości we właściwej kolejności.",
-                    "Uporządkuj dane od najmniejszej wartości do największej.",
-                    "Porównaj elementy i zapisz poprawną kolejność.",
-                    "Znajdź regułę porządkującą i zastosuj ją do wszystkich danych."
-            );
-            default -> List.of("Przeczytaj uważnie treść i podaj odpowiedź.");
+            case "CALCULATE" -> List.of("Oblicz wynik.", "Policz i sprawdź wynik.", "Wykonaj obliczenia.", "Policz krok po kroku.");
+            case "INVERSE" -> List.of("Znajdź brakującą liczbę.", "Zacznij od wyniku.", "Spróbuj odwrócić działanie.", "Sprawdź, czy liczba pasuje do zadania.");
+            case "ERROR" -> List.of("Sprawdź rozwiązanie.", "Poszukaj błędu.", "Porównaj zapis ze swoim wynikiem.", "Sprawdź każdy krok.");
+            case "MODEL" -> List.of("Dobierz działanie do opisu.", "Pomyśl, jak to obliczyć.", "Możesz pomóc sobie rysunkiem.", "Ustal, co trzeba policzyć.");
+            case "MULTISTEP" -> List.of("Rozwiąż zadanie etapami.", "Zacznij od pierwszego kroku.", "Ustal kolejność działań.", "Zapisz w zeszycie wyniki kolejnych działań.");
+            case "COMPARE" -> List.of("Porównaj podane wartości.", "Sprawdź, czym różnią się dane.", "Przyjrzyj się liczbom.", "Zastanów się, co porównujesz.");
+            case "UNITS" -> List.of("Zwróć uwagę na jednostki.", "Sprawdź, w jakiej jednostce podać wynik.", "Wpisz samą wartość liczbową.", "Pamiętaj o jednostkach podczas obliczeń.");
+            case "CLASSIFY" -> List.of("Przypomnij sobie zasadę.", "Przyjrzyj się podanym informacjom.", "Zastanów się, jaka reguła tu pasuje.", "Sprawdź, co wynika z opisu.");
+            case "DATA" -> List.of("Odczytaj potrzebne dane.", "Wybierz przydatne informacje.", "Sprawdź, o co chodzi w pytaniu.", "Uporządkuj dane.");
+            case "CONSTRAINT" -> List.of("Uwzględnij wszystkie warunki.", "Sprawdź, czy wynik pasuje do opisu.", "Przeczytaj uważnie warunki zadania.", "Sprawdź każdy warunek po kolei.");
+            case "ORDER" -> List.of("Sprawdź kolejność.", "Przyjrzyj się kolejnym liczbom.", "Zwróć uwagę na porządek liczb.", "Porównaj sąsiednie liczby.");
+            default -> List.of("Przeczytaj zadanie i wpisz odpowiedź.");
         };
         return choices.get(Math.floorMod(variant, choices.size()));
     }
 
-    private String finishExplanation(String explanation, String answer, int variant) {
+    private String finishExplanation(String explanation, String answer) {
         String base = sentence(explanation);
-        String closing = switch (Math.floorMod(variant, 6)) {
-            case 0 -> "Odpowiedź: " + answer + ".";
-            case 1 -> "Zatem poprawny wynik to " + answer + ".";
-            case 2 -> "Po sprawdzeniu otrzymujemy " + answer + ".";
-            case 3 -> "Wynik końcowy: " + answer + ".";
-            case 4 -> "Ostatecznie otrzymujemy " + answer + ".";
-            default -> "Poprawna odpowiedź to " + answer + ".";
-        };
-        return base + " " + closing;
+        // Keep the reduced fraction when the worked example ends with an equivalent unsimplified form.
+        if (base.matches("(?s).*(?<![\\d/−-])" + Pattern.quote(answer) + "(?:\\s*(?:[a-zA-Z²³°%]+))?[.!]$")) return base;
+        return base + " Odpowiedź: " + answer + ".";
     }
 
     private String sentence(String value) {

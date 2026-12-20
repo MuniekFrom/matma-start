@@ -68,6 +68,12 @@ class DiverseExerciseFactoryTest {
                             () -> "Niepoprawna odmiana liczebnika w " + draft.id() + ": " + text);
                     assertFalse(text.matches("(?s).*\\b[234] pełnych\\b.*"),
                             () -> "Niepoprawna odmiana przymiotnika w " + draft.id() + ": " + text);
+                    assertFalse(text.matches("(?s).*\\b[234] uczniów (?:podało|zamieniło)\\b.*"),
+                            () -> "Niepoprawna odmiana podmiotu w " + draft.id() + ": " + text);
+                    assertFalse(text.matches("(?s).*\\b(?:5|6|7|8|9|10) (?:godziny|tygodnie|rzędy|kąty|paczki|sztuki|osoby)\\b.*"),
+                            () -> "Niepoprawna odmiana rzeczownika w " + draft.id() + ": " + text);
+                    assertFalse(text.contains("Ile minut mają") || text.contains("Ile dni mają"),
+                            () -> "Nienaturalna konstrukcja pytania w " + draft.id() + ": " + text);
                     assertTrue(text.matches("(?s).*[.!?]$"), () -> "Brak końca zdania w " + draft.id() + ": " + text);
                 }
                 assertTrue(exercise.acceptedAnswers().stream().allMatch(exercise.explanation()::contains),

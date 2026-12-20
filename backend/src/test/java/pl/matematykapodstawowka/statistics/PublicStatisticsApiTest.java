@@ -43,6 +43,7 @@ class PublicStatisticsApiTest {
                 .andExpect(jsonPath("$.topics.length()").value(68))
                 .andExpect(jsonPath("$.lessons.length()").value(294))
                 .andExpect(jsonPath("$.topics[0].id").isNotEmpty())
+                .andExpect(jsonPath("$.lessons[0].title").isNotEmpty())
                 .andExpect(jsonPath("$.lessons[0].topicId").isNotEmpty());
     }
 
